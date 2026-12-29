@@ -11,8 +11,8 @@ export default function TransportPage() {
       categorySlug="transport"
       breadcrumbLabel="Transport"
       badge="Transport"
-      title="Move around with clearer rights and fewer nasty surprises"
-      subtitle="Trains, buses, driving, taxis, flying, and scooter rules — practical steps for Passenger Assist, refusals, parking disputes, and airline battery checks."
+      title="Planning a journey"
+      subtitle="Find out how to book assistance and what you can do if the arrangements fall through."
       quickActions={[
         { label: "Trains & Passenger Assist", href: "/advice/trains-and-passenger-assistance" },
         { label: "Flying with a wheelchair", href: "/advice/flying-with-a-wheelchair-uk" },

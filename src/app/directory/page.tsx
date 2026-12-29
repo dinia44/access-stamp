@@ -47,16 +47,6 @@ export default function DirectoryPage() {
             </p>
           </div>
 
-          <Card className="border-blue-pale bg-blue-pale/30 p-4 text-sm text-text">
-            Missing a service or organisation?{" "}
-            <a
-              href={`mailto:${CONTACT_EMAIL}?subject=Directory%20suggestion`}
-              className="font-semibold underline"
-            >
-              Suggest it to Access Stamp.
-            </a>
-          </Card>
-
           <Card className="p-5">
             <div className="grid gap-3 md:grid-cols-[1fr_260px]">
               <label className="text-sm font-semibold text-muted">
@@ -83,19 +73,33 @@ export default function DirectoryPage() {
             </div>
           </Card>
 
+          <p role="status" className="text-sm">
+            {filtered.length} {filtered.length === 1 ? "contact" : "contacts"}
+            {cat !== "All" ? " for " + cat : ""}.{" "}
+            {q || cat !== "All" ? (
+              <button
+                className="ml-2 py-3 underline"
+                onClick={() => {
+                  setCat("All");
+                  setQ("");
+                }}
+              >
+                Clear filters
+              </button>
+            ) : null}
+          </p>
           <div className="grid gap-3 md:grid-cols-2">
             {filtered.map((e) => (
               <Card key={e.name} className="p-5">
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <div className="text-sm font-semibold text-heading">
+                    <h2 className="text-xl font-semibold text-heading">
                       {e.name}
-                    </div>
+                    </h2>
                     <div className="mt-1 text-xs font-semibold text-muted">
                       {e.category} · {e.area}
                     </div>
                   </div>
-                  <Badge tone="blue">{e.category}</Badge>
                 </div>
                 {e.notes ? (
                   <p className="mt-3 text-sm text-muted">{e.notes}</p>
@@ -132,7 +136,7 @@ export default function DirectoryPage() {
                           rel="noopener noreferrer"
                           className="font-semibold text-blue underline-offset-2 hover:underline"
                         >
-                          {new URL(e.website).hostname.replace(/^www\./, "")}
+                          {e.name} website
                         </a>
                       </dd>
                     </div>
@@ -147,6 +151,16 @@ export default function DirectoryPage() {
               No matches. Try a different search or category.
             </p>
           ) : null}
+          <p className="text-sm">
+            Review dates are unavailable for these contacts. Check the
+            organisation’s website before calling.{" "}
+            <a
+              href={`mailto:${CONTACT_EMAIL}?subject=Directory%20suggestion`}
+              className="underline"
+            >
+              Suggest a change to the directory
+            </a>
+          </p>
         </div>
       </Container>
     </div>

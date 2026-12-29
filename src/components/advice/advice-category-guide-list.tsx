@@ -1,19 +1,10 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { AdviceArticleCard } from "@/components/advice/advice-article-card";
+import Link from "next/link";
 import type { AdviceArticle } from "@/lib/content/types";
 
 const PAGE_SIZE = 9;
-
-function readMinutes(article: AdviceArticle) {
-  const words = article.sections
-    .map((s) => (s.type === "ul" ? s.items.join(" ") : "text" in s ? s.text : ""))
-    .join(" ")
-    .split(/\s+/)
-    .filter(Boolean).length;
-  return Math.max(2, Math.round(words / 180));
-}
 
 type Props = {
   articles: AdviceArticle[];
@@ -22,24 +13,23 @@ type Props = {
 /** Paginated topic guide list — Load more instead of dumping the full index. */
 export function AdviceCategoryGuideList({ articles }: Props) {
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
-  const visible = useMemo(() => articles.slice(0, visibleCount), [articles, visibleCount]);
+  const visible = useMemo(
+    () => articles.slice(0, visibleCount),
+    [articles, visibleCount],
+  );
   const remaining = Math.max(0, articles.length - visibleCount);
 
   return (
     <div className="space-y-4">
-      <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+      <div className="topic-index">
         {visible.map((a) => (
-          <AdviceArticleCard
-            key={a.slug}
-            article={a}
-            badgeTone="blue"
-            tagLimit={2}
-            meta={
-              <div className="mt-2 text-xs font-semibold text-muted">
-                {readMinutes(a)} min read · Updated {a.updated}
-              </div>
-            }
-          />
+          <Link key={a.slug} href={"/advice/" + a.slug}>
+            <span>
+              {a.title}
+              <small>{a.quickAnswer ?? a.excerpt}</small>
+            </span>
+            <span aria-hidden>→</span>
+          </Link>
         ))}
       </div>
       {remaining > 0 ? (

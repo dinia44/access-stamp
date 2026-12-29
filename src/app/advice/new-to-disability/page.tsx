@@ -53,9 +53,11 @@ export default async function NewToDisabilityPage() {
       <SetChatContext page={{ kind: "advice" }} />
       <PageHero
         badge={<Badge tone="blue">New to disability</Badge>}
-        title="A calm starting point when everything feels too much"
-        subtitle="If you are newly disabled, newly using a wheelchair, or supporting someone whose needs have changed, this page helps you get oriented without pretending the system is simple."
+        title="Where can I start?"
+        subtitle="Choose one task for this week, from organising paperwork to getting help at home."
       />
+      <a href="#topic-guides" className="inline-block py-3 font-semibold underline">All guides in this section ↓</a>
+
 
       <Card className="p-5 sm:p-6">
         <div className="grid gap-5 lg:grid-cols-[1.2fr_.9fr] lg:items-start">
@@ -112,7 +114,7 @@ export default async function NewToDisabilityPage() {
         ))}
       </section>
 
-      <section className="space-y-3">
+      <section id="topic-guides" className="scroll-mt-28 space-y-3">
         <PageSectionTitle
           title="New to disability guides"
           description="Practical routes for the early stage: paperwork, home access, services, family, and confidence outside."

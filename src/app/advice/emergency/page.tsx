@@ -11,8 +11,8 @@ export default function EmergencyPage() {
       categorySlug="emergency"
       breadcrumbLabel="Emergency & Quick Help"
       badge="Emergency & Quick Help"
-      title="When things go wrong fast — routes that still work"
-      subtitle="Breakdowns, urgent NHS choices, mental health crisis lines, power cuts with medical equipment, and simple planning so other people can help you communicate."
+      title="Urgent help"
+      subtitle="Choose the problem you’re facing to find the next step and who to contact."
       quickActions={[
         { label: "Wheelchair breakdown", href: "/advice/wheelchair-breakdown-what-to-do" },
         { label: "111 vs 999", href: "/advice/nhs-111-and-999-how-to-choose" },

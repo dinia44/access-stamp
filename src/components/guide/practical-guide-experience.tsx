@@ -19,6 +19,21 @@ export function PracticalGuideExperience({
 }) {
   const title = workflow.displayTitle ?? article.title;
   const onward = guideJumps[article.slug];
+  const term = article.slug.startsWith("pip-")
+    ? "PIP"
+    : (
+        {
+          "nhs-wheelchair-services": "NHS wheelchair services",
+          "nhs-wheelchair-services-equipment": "NHS wheelchair services",
+          "ehc-plan-basics": "EHC Plan",
+          "request-ehcp-needs-assessment": "EHC Plan",
+          motability: "Motability",
+          wavs: "WAV",
+          "reasonable-adjustments": "Reasonable adjustment",
+          "reasonable-adjustments-at-work": "Reasonable adjustment",
+          respite: "Respite / short breaks",
+        } as Record<string, string>
+      )[article.slug];
   const urgent =
     article.categorySlug === "emergency" ||
     [
@@ -161,6 +176,14 @@ export function PracticalGuideExperience({
         guideAnchor="guide-steps"
       />
 
+      {term && (
+        <Link
+          className="inline-block py-3 font-semibold underline"
+          href={`/glossary#${term.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
+        >
+          What does “{term}” mean?
+        </Link>
+      )}
       {onward && (
         <p className="p-5 border-l-4 border-current bg-white">
           <Link

@@ -111,7 +111,7 @@ body:has(.help-cards-page) .site-utility-dock {
   margin: 0 0 10pt;
 }
 
-.help-card-document h2:not(.help-card-document__title) {
+.help-card-document h2 {
   margin: 0 0 4pt;
   color: var(--help-card-rust);
   font-family: var(--font-body), "Plus Jakarta Sans", sans-serif;

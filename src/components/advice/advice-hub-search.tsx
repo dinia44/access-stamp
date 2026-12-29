@@ -1,8 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useMemo, useRef, useState, type FormEvent } from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type FormEvent,
+} from "react";
+import { usePathname, useSearchParams } from "next/navigation";
 import type { AdviceArticle, AdviceCategorySlug } from "@/lib/content/types";
 import { ADVICE_TOPICS, adviceTopicLabel } from "@/lib/advice-topics";
 import {
@@ -30,7 +37,6 @@ function isNationFilter(value: string | null): value is NationFilter {
 }
 
 export function AdviceHubSearch({ articles }: AdviceHubSearchProps) {
-  const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
@@ -65,21 +71,29 @@ export function AdviceHubSearch({ articles }: AdviceHubSearchProps) {
       else params.delete("nation");
 
       const qs = params.toString();
-      router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+      window.history.replaceState(
+        null,
+        "",
+        qs ? `${pathname}?${qs}` : pathname,
+      );
     },
-    [nation, pathname, query, router, searchParams, topicSlug],
+    [nation, pathname, query, searchParams, topicSlug],
   );
 
-  const [previousSearch, setPreviousSearch] = useState(searchParams.toString());
-  if (previousSearch !== searchParams.toString()) {
-    setPreviousSearch(searchParams.toString());
-    const q = searchParams.get("q") ?? "";
-    const topic = searchParams.get("topic");
-    const nationValue = searchParams.get("nation");
-    setQuery(q);
-    setTopicSlug(isTopicSlug(topic) ? topic : null);
-    setNation(isNationFilter(nationValue) ? nationValue : null);
-  }
+  // A delayed URL update must never replace newer text the visitor has typed.
+  useEffect(() => {
+    function restoreFilters() {
+      const params = new URLSearchParams(window.location.search);
+      const topic = params.get("topic");
+      const region = params.get("nation");
+      setQuery(params.get("q") ?? "");
+      setTopicSlug(isTopicSlug(topic) ? topic : null);
+      setNation(isNationFilter(region) ? region : null);
+      setLimit(VISIBLE_RESULTS);
+    }
+    window.addEventListener("popstate", restoreFilters);
+    return () => window.removeEventListener("popstate", restoreFilters);
+  }, []);
 
   const results = useMemo(
     () => searchAdviceGuides(articles, { query, topicSlug, nation }),
@@ -104,7 +118,7 @@ export function AdviceHubSearch({ articles }: AdviceHubSearchProps) {
     setQuery("");
     setTopicSlug(null);
     setNation(null);
-    router.replace(pathname, { scroll: false });
+    window.history.replaceState(null, "", pathname);
   }
 
   return (
@@ -124,14 +138,17 @@ export function AdviceHubSearch({ articles }: AdviceHubSearchProps) {
             id="advice-hub-search"
             type="search"
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={(event) => {
+              setQuery(event.target.value);
+              setLimit(VISIBLE_RESULTS);
+            }}
             placeholder={`Try "PIP renewal" or "Blue Badge"`}
-            className="min-h-[44px] w-full rounded-full border border-[var(--color-border)] bg-[var(--color-canvas)] px-4 text-base text-[var(--color-ink)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-brand)] focus:outline-none focus:ring-2 focus:ring-[var(--color-focus-ring)]"
+            className="min-h-[44px] w-full rounded-none border border-[var(--color-border)] bg-[var(--color-canvas)] px-4 text-base text-[var(--color-ink)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-brand)] focus:outline-none focus:ring-2 focus:ring-[var(--color-focus-ring)]"
           />
         </div>
         <button
           type="submit"
-          className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-full bg-[var(--color-brand)] px-6 text-sm font-semibold text-white transition hover:bg-[var(--color-brand-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus-ring)] focus-visible:ring-offset-2"
+          className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-none bg-[var(--color-brand)] px-6 text-sm font-semibold text-white transition hover:bg-[var(--color-brand-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus-ring)] focus-visible:ring-offset-2"
         >
           Search
         </button>

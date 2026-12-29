@@ -100,7 +100,7 @@ export default function AccessibilityStatementPage() {
           </p>
 
           <p className="text-base leading-8 text-[#435e54]">
-            The automated checks cover the redesigned homepage, Ask, guide and venue journeys. The manual record below predates this redesign. Screen reader, keyboard and physical device checks still need repeating.
+            The automated checks cover the homepage, Ask, guides, venue comparisons and saved reading preferences. The manual checks below predate this redesign. We still need to repeat keyboard, screen reader and physical device tests with visitors.
           </p>
 
           <h3 className="text-lg font-semibold text-[#092e28]">
@@ -121,7 +121,7 @@ export default function AccessibilityStatementPage() {
           </p>
 
           <h3 className="text-lg font-semibold text-[#092e28]">
-            Manual keyboard testing
+            Previous manual keyboard checks
           </h3>
           <p className="text-base leading-8 text-[#435e54]">
             Date: {ACCESSIBILITY_TESTING.manual.keyboard.date}. Scope:{" "}
@@ -129,7 +129,7 @@ export default function AccessibilityStatementPage() {
           </p>
 
           <h3 className="text-lg font-semibold text-[#092e28]">
-            Screen reader spot checks
+            Previous screen reader checks
           </h3>
           <p className="text-base leading-8 text-[#435e54]">
             Date: {ACCESSIBILITY_TESTING.manual.screenReader.date}. Tools:{" "}

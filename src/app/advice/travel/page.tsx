@@ -11,8 +11,8 @@ export default function TravelPage() {
       categorySlug="travel"
       breadcrumbLabel="Travel"
       badge="Travel"
-      title="Holidays and trips without gambling on “accessible” labels"
-      subtitle="Ask accommodation the boring-but-critical questions, insure equipment properly, plan airport battery rules, and understand ferry and coach limits before you pay."
+      title="Planning a trip away"
+      subtitle="Check a room, plan a flight or ask how your equipment will be handled."
       quickActions={[
         { label: "Accessible accommodation", href: "/advice/booking-accessible-accommodation" },
         { label: "Travel insurance", href: "/advice/travel-insurance-and-medical-equipment" },

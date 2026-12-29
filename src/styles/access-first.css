@@ -613,3 +613,34 @@
 main article :where(p, li, pre) {
   overflow-wrap: anywhere;
 }
+
+.topic-index h2 {
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  margin-bottom: 1rem;
+}
+.topic-index a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--color-border);
+  font-size: 1.12rem;
+  line-height: 1.35;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.topic-index small {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  max-width: 68ch;
+}
+.topic-index a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}

@@ -9,31 +9,13 @@
  */
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AdviceArticleCard } from "@/components/advice/advice-article-card";
-import { AdviceManualCard } from "@/components/advice/advice-manual-card";
+import { AdviceCategoryGuideList } from "@/components/advice/advice-category-guide-list";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { Container } from "@/components/container";
-import { Badge, Button, Card } from "@/components/ui";
+import { Button, Card } from "@/components/ui";
 import { SetChatContext } from "@/components/chat/set-context";
 import { getAdviceArticles } from "@/lib/content/advice";
 import { adviceCategoryMetadata } from "@/lib/seo/advice-categories";
-
-const FEATURED = [
-  "personal-budgets-and-direct-payments",
-  "employing-a-personal-assistant-basics",
-  "care-act-assessments-and-eligibility",
-  "when-care-plans-break-down",
-] as const;
-
-const QUICK_ACTIONS = [
-  { label: "Direct payments & budgets", href: "/advice/personal-budgets-and-direct-payments" },
-  { label: "Employing a PA", href: "/advice/employing-a-personal-assistant-basics" },
-  { label: "PA pack (PDF)", href: "/api/downloads/pa-recruitment-pack/pdf" },
-  { label: "Care Act assessments", href: "/advice/care-act-assessments-and-eligibility" },
-  { label: "When care breaks down", href: "/advice/when-care-plans-break-down" },
-  { label: "Respite & carer breaks", href: "/advice/respite-carer-breaks-and-funded-support" },
-  { label: "Advocacy & complaints", href: "/advice/advocacy-social-care-complaints-and-ombudsman" },
-] as const;
 
 const PATHWAYS = [
   {
@@ -110,9 +92,9 @@ const SCENARIOS = [
 
 const PAPERWORK_HABITS = [
   "After every phone call, email a three-line summary: what was agreed, by whom, by when.",
-  "Keep one chronology file with dates — councils respond better to timelines than anger alone.",
+  "Keep a dated record of what you asked for and the reply.",
   "Store care plans, medication charts, and hoist instructions where relief carers can find them.",
-  "Photograph unsafe conditions only where lawful and safe — evidence wins disputes.",
+  "Keep a record of unsafe conditions when it is safe to do so.",
 ];
 
 /** Avoid stale CDN/HTML cache hiding fresh deploys of this hub. */
@@ -122,11 +104,9 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = adviceCategoryMetadata("care");
 
 export default async function CarePage() {
-  const articles = (await getAdviceArticles()).filter((a) => a.categorySlug === "care").sort((a, b) =>
-    a.title.localeCompare(b.title),
-  );
-  const featured = FEATURED.map((slug) => articles.find((a) => a.slug === slug)).filter(Boolean);
-
+  const articles = (await getAdviceArticles())
+    .filter((a) => a.categorySlug === "care")
+    .sort((a, b) => a.title.localeCompare(b.title));
   return (
     <div className="bg-background" data-access-stamp-care-hub="expanded">
       <SetChatContext page={{ kind: "advice" }} />
@@ -140,193 +120,159 @@ export default async function CarePage() {
             ]}
           />
 
-          <div className="max-w-4xl space-y-4">
-            <Badge tone="blue" className="w-fit">
-              Care & Support
-            </Badge>
-            <h1 className="font-[var(--font-heading)] text-4xl leading-tight text-heading sm:text-5xl">
-              Care and support that survives councils, agencies, and exhausted families
-            </h1>
-            <p className="max-w-[82ch] text-base leading-7 text-muted">
-              Personal budgets, employing PAs, Care Act assessments, respite, advocacy, and escalation when packages
-              fail — practical routes for disabled people and carers navigating stretched systems in England (similar
-              frameworks apply elsewhere in the UK with different names).
+          <header className="index-head" id="care-start">
+            <p className="field-label">Care and support</p>
+            <h1>Arranging care at home</h1>
+            <p>
+              Find help with assessments, budgets and employing personal
+              assistants. These guides focus on England. Check the rules for
+              your nation.
             </p>
-          </div>
-
-          <Card className="overflow-hidden border-navy/10 p-0 shadow-[var(--shadow-soft)]">
-            <div
-              className="border-b border-border px-6 py-5 sm:px-8 sm:py-6"
-              style={{
-                background:
-                  "linear-gradient(135deg, var(--blue-pale) 0%, var(--background-2) 45%, var(--amber-pale) 100%)",
-              }}
-            >
-              <p className="text-sm font-semibold text-navy">
-                Start here — pick the pressure point that matches your week, not a perfect legal category.
-              </p>
+            <nav aria-label="Care guide shortcuts">
+              <a href="#care-guides">All care guides ↓</a>
+              <a href="#care-admin">Paperwork ↓</a>
+              <a href="/api/downloads/pa-recruitment-pack/pdf">
+                PA recruitment pack (PDF)
+              </a>
+            </nav>
+          </header>
+          <section className="topic-index border-l-4 border-current bg-white px-5 py-4">
+            <h2>Has your care fallen through?</h2>
+            <Link href="/advice/when-care-plans-break-down">
+              My care plan has broken down →
+            </Link>
+            <Link href="/advice/continuity-when-agency-or-worker-changes">
+              My agency or PA has changed →
+            </Link>
+            <Link href="/advice/emergency">I need urgent help →</Link>
+          </section>
+          <section className="topic-index">
+            <h2>Finding and organising support</h2>
+            {[...PATHWAYS, ...MORE_TOPICS]
+              .filter((t) => !t.href.match(/break-down|continuity-/))
+              .map((t) => (
+                <Link key={t.href} href={t.href}>
+                  <span>
+                    {t.title}
+                    <small>{t.desc}</small>
+                  </span>
+                  <span aria-hidden>→</span>
+                </Link>
+              ))}
+          </section>
+          <details className="border-t border-current">
+            <summary className="cursor-pointer py-4 text-xl font-semibold">
+              Common situations
+            </summary>
+            <div className="topic-index">
+              {SCENARIOS.map((s) => (
+                <Link key={s.title} href={s.href}>
+                  <span>
+                    {s.title}
+                    <small>{s.body}</small>
+                  </span>
+                  <span aria-hidden>→</span>
+                </Link>
+              ))}
             </div>
-            <div className="grid gap-6 p-6 sm:p-8 lg:grid-cols-[1.35fr_1fr]">
-              <div className="space-y-5">
-                <div className="space-y-3">
-                  <div className="text-sm font-semibold uppercase tracking-wide text-muted">Quick actions</div>
-                  <div className="flex flex-wrap gap-2">
-                    {QUICK_ACTIONS.map((item) => (
-                      <Button key={item.href} href={item.href} variant="ghost" className="border border-border bg-card">
-                        {item.label}
-                      </Button>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="rounded-[var(--radius-card)] border border-border bg-background-2 p-4">
-                  <div className="text-sm font-semibold text-heading">Guides people open first</div>
-                  <div className="mt-3 grid gap-2 sm:grid-cols-2">
-                    {featured.map((a) => (
-                      <Link
-                        key={a!.slug}
-                        href={`/advice/${a!.slug}`}
-                        className="rounded-[var(--radius-ui)] border border-border bg-card px-3 py-3 text-sm font-semibold text-heading transition-colors hover:bg-blue-pale hover:text-blue"
-                      >
-                        {a!.title}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              <div className="rounded-[var(--radius-card)] border border-border bg-amber-pale p-5">
-                <div className="text-sm font-semibold text-heading">Paperwork habits that actually help</div>
-                <ul className="mt-3 space-y-3 text-sm leading-6 text-text">
-                  {PAPERWORK_HABITS.map((item, index) => (
-                    <li key={item} className="flex gap-3">
-                      <span className="inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-card text-xs font-semibold text-warning">
-                        {index + 1}
-                      </span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-                <Button href="/ai" variant="secondary" className="mt-5 w-full sm:w-auto">
-                  Talk it through with the AI
-                </Button>
-              </div>
-            </div>
-          </Card>
-
+          </details>
+          <section id="care-admin" className="scroll-mt-28">
+            <h2 className="text-2xl font-semibold">Care paperwork</h2>
+            <ul className="my-4 list-disc space-y-2 pl-5">
+              {PAPERWORK_HABITS.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </section>
           <Card className="border border-border bg-background-2 p-5 sm:p-6">
-            <div className="text-sm font-semibold text-heading">UK hubs for PA recruitment & direct payment tools</div>
+            <div className="text-sm font-semibold text-heading">
+              UK hubs for PA recruitment & direct payment tools
+            </div>
             <p className="mt-2 text-sm leading-6 text-text">
               Many people use{" "}
-              <a href="https://www.independentlives.org/" className="font-semibold text-blue hover:underline" target="_blank" rel="noreferrer">
+              <a
+                href="https://www.independentlives.org/"
+                className="font-semibold text-blue hover:underline"
+                target="_blank"
+                rel="noreferrer"
+              >
                 independentlives.org
               </a>{" "}
               (direct payment support and recruitment information) and{" "}
-              <a href="https://pa-pages.org/" className="font-semibold text-blue hover:underline" target="_blank" rel="noreferrer">
+              <a
+                href="https://pa-pages.org/"
+                className="font-semibold text-blue hover:underline"
+                target="_blank"
+                rel="noreferrer"
+              >
                 pa-pages.org
               </a>{" "}
-              (PA matching and employer tools). Access Stamp is not affiliated — we cite them as useful inspiration alongside our own mock templates in the{" "}
-              <Link href="/advice/employing-a-personal-assistant-basics" className="font-semibold text-blue hover:underline">
+              (PA matching and employer tools). Access Stamp is not affiliated —
+              we cite them as useful inspiration alongside our own mock
+              templates in the{" "}
+              <Link
+                href="/advice/employing-a-personal-assistant-basics"
+                className="font-semibold text-blue hover:underline"
+              >
                 employing a PA guide
               </Link>
               .
             </p>
           </Card>
 
-          <section className="space-y-4">
-            <div>
-              <h2 className="font-[var(--font-heading)] text-2xl text-heading sm:text-3xl">Pick your pathway</h2>
-              <p className="mt-1 max-w-[75ch] text-sm text-muted">
-                Four common routes through social care — each links to a focused guide you can read in one sitting.
-              </p>
-            </div>
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {PATHWAYS.map((item) => (
-                <AdviceManualCard
-                  key={item.href}
-                  href={item.href}
-                  title={item.title}
-                  description={item.desc}
-                  categorySlug="care"
-                  cta="Open guide"
-                />
-              ))}
-            </div>
-          </section>
-
-          <section className="space-y-4">
-            <div>
-              <h2 className="font-[var(--font-heading)] text-2xl text-heading sm:text-3xl">More support topics</h2>
-              <p className="mt-1 text-sm text-muted">Respite, advocacy, continuity when staff churn, and unpaid carers.</p>
-            </div>
-            <div className="grid gap-3 md:grid-cols-2">
-              {MORE_TOPICS.map((item) => (
-                <AdviceManualCard
-                  key={item.href}
-                  href={item.href}
-                  title={item.title}
-                  description={item.desc}
-                  categorySlug="care"
-                  cta="Read guide"
-                />
-              ))}
-            </div>
-          </section>
-
-          <section className="space-y-4">
-            <div>
-              <h2 className="font-[var(--font-heading)] text-2xl text-heading sm:text-3xl">Common situations</h2>
-              <p className="mt-1 text-sm text-muted">Short routes when you do not have bandwidth for a long read.</p>
-            </div>
-            <div className="grid gap-3 sm:grid-cols-2">
-              {SCENARIOS.map((s) => (
-                <AdviceManualCard
-                  key={s.title}
-                  href={s.href}
-                  title={s.title}
-                  description={s.body}
-                  categorySlug="care"
-                  cta={s.cta}
-                  variant="explore"
-                />
-              ))}
-            </div>
-          </section>
-
           <Card className="border-blue-pale bg-blue-pale/35 p-6 sm:p-7">
             <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-center">
               <div>
-                <div className="text-sm font-semibold uppercase tracking-wide text-muted">Also useful</div>
-                <h3 className="mt-2 font-[var(--font-heading)] text-xl text-heading">Related elsewhere on Access Stamp</h3>
+                <div className="text-sm font-semibold uppercase tracking-wide text-muted">
+                  Also useful
+                </div>
+                <h3 className="mt-2 font-[var(--font-heading)] text-xl text-heading">
+                  Related elsewhere on Access Stamp
+                </h3>
                 <p className="mt-2 text-sm text-text">
-                  Benefits, home adaptations, and equipment sit in other hubs — they often intersect with care packages.
+                  Benefits, home adaptations, and equipment sit in other hubs —
+                  they often intersect with care packages.
                 </p>
                 <ul className="mt-4 grid gap-2 text-sm font-semibold text-blue">
                   <li>
-                    <Link href="/advice/carers-allowance" className="hover:underline">
+                    <Link
+                      href="/advice/carers-allowance"
+                      className="hover:underline"
+                    >
                       Carer’s Allowance: eligibility and trade-offs →
                     </Link>
                   </li>
                   <li>
-                    <Link href="/advice/home-equipment-and-adaptations" className="hover:underline">
+                    <Link
+                      href="/advice/home-equipment-and-adaptations"
+                      className="hover:underline"
+                    >
                       Home equipment and adaptations →
                     </Link>
                   </li>
                   <li>
-                    <Link href="/advice/family-support-after-disability" className="hover:underline">
+                    <Link
+                      href="/advice/family-support-after-disability"
+                      className="hover:underline"
+                    >
                       Family support when needs change →
                     </Link>
                   </li>
                 </ul>
               </div>
               <div className="rounded-[var(--radius-card)] border border-border bg-card p-5">
-                <div className="text-sm font-semibold text-heading">If care feels unsafe right now</div>
+                <div className="text-sm font-semibold text-heading">
+                  If care feels unsafe right now
+                </div>
                 <p className="mt-2 text-sm text-muted">
-                  Write who is at risk, what care was promised, and what failed. Safeguarding is for harm risk, not
-                  inconvenience — use it when the threshold is met.
+                  Write who is at risk, what care was promised, and what failed.
+                  Safeguarding is for harm risk, not inconvenience — use it when
+                  the threshold is met.
                 </p>
                 <div className="mt-4 flex flex-wrap gap-2">
-                  <Button href="/advice/when-care-plans-break-down">Escalation guide</Button>
+                  <Button href="/advice/when-care-plans-break-down">
+                    Escalation guide
+                  </Button>
                   <Button href="/advice/emergency" variant="secondary">
                     Emergency & quick help
                   </Button>
@@ -335,30 +281,23 @@ export default async function CarePage() {
             </div>
           </Card>
 
-          <section className="space-y-3">
-            <div>
-              <h2 className="font-[var(--font-heading)] text-2xl text-heading">All Care & Support guides</h2>
-              <p className="text-sm text-muted">Alphabetical list — every article in this section.</p>
-            </div>
-            <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-              {articles.map((a) => (
-                <AdviceArticleCard key={a.slug} article={a} badgeTone="blue" tagLimit={4} showReadCta={false} />
-              ))}
-            </div>
+          <section id="care-guides" className="scroll-mt-28 space-y-4">
+            <h2 className="text-2xl font-semibold">
+              All care and support guides
+            </h2>
+            <AdviceCategoryGuideList articles={articles} />
+            <nav
+              className="flex flex-wrap gap-x-6 underline"
+              aria-label="More care help"
+            >
+              <a className="py-3" href="#care-start">
+                Back to the top ↑
+              </a>
+              <Link className="py-3" href="/ask">
+                Ask about care arrangements
+              </Link>
+            </nav>
           </section>
-
-          <Card className="p-6">
-            <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-              <div>
-                <div className="text-sm font-semibold text-heading">Still stuck in the maze?</div>
-                <p className="mt-1 text-sm text-muted">
-                  Describe your council area, what you have been promised, and what fell apart — the assistant can help
-                  you phrase complaints and plan next steps.
-                </p>
-              </div>
-              <Button href="/ai">Ask Access Stamp AI</Button>
-            </div>
-          </Card>
         </div>
       </Container>
     </div>

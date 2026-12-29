@@ -81,12 +81,13 @@ export default async function EquipmentPage() {
               Equipment
             </Badge>
             <h1 className="font-[var(--font-heading)] text-4xl leading-tight text-heading sm:text-5xl">
-              Equipment that actually works in real life
+              Choosing equipment and adaptations
             </h1>
             <p className="max-w-[82ch] text-base leading-7 text-muted">
               Wheelchairs, home adaptations, assistive technology, vehicle adaptations, pressure care, and the
               practical checks that matter before you buy, accept, or request equipment.
             </p>
+            <a href="#topic-guides" className="inline-block py-3 font-semibold underline">All guides in this section ↓</a>
           </div>
 
           <Card className="p-6 sm:p-7">
@@ -153,7 +154,7 @@ export default async function EquipmentPage() {
             </div>
           </section>
 
-          <section className="space-y-3">
+          <section id="topic-guides" className="scroll-mt-28 space-y-3">
             <div>
               <h2 className="font-[var(--font-heading)] text-2xl text-heading">Equipment guides</h2>
               <p className="text-sm text-muted">
