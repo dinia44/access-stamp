@@ -11,11 +11,16 @@ import { JsonLdScript } from "@/components/seo/json-ld-script";
 import { buildOrganizationJsonLd } from "@/lib/seo/organization-jsonld";
 import { getSiteUrl, shouldNoIndexDeployment } from "@/lib/seo/site-url";
 import { defaultOgImageUrl } from "@/lib/seo/default-images";
+import { SITE_LOGO_ICON } from "@/lib/site";
 
 const previewNoIndex = shouldNoIndexDeployment();
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
+  icons: {
+    icon: [{ url: "/icon.svg", sizes: "any", type: "image/svg+xml" }],
+    apple: [{ url: SITE_LOGO_ICON, sizes: "512x512", type: "image/png" }],
+  },
   title: {
     default: "Access Stamp",
     template: "%s · Access Stamp",

@@ -4,6 +4,7 @@ import Link from "next/link";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { SiteUtilityDock } from "@/components/site-utility-dock";
+import { SiteLogo } from "@/components/site-logo";
 import { Button } from "@/components/ui/Button";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { MainNavigation } from "@/components/layout/MainNavigation";
@@ -55,7 +56,7 @@ export function SiteHeader() {
           aria-label="Access Stamp — home"
           onClick={() => setMobileOpen(false)}
         >
-          Access Stamp
+          <SiteLogo priority />
         </Link>
         <MainNavigation onNavigate={closeMobileMenu} />
 

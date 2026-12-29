@@ -1,16 +1,11 @@
-import { CLOUDINARY_MEDIA } from "@/lib/cloudinary-media";
-
 export type NavItem = { label: string; href: string; description?: string };
 
-/** Access Stamp brand logo. Override with NEXT_PUBLIC_LOGO_URL if needed. */
-export const SITE_LOGO_SRC =
-  typeof process.env.NEXT_PUBLIC_LOGO_URL === "string" && process.env.NEXT_PUBLIC_LOGO_URL.trim().length > 0
-    ? process.env.NEXT_PUBLIC_LOGO_URL.trim()
-    : CLOUDINARY_MEDIA.siteLogo;
-
-/** Intrinsic SVG dimensions (400×537) — header sizes by width so the portrait mark stays readable. */
-export const SITE_LOGO_WIDTH = 400;
-export const SITE_LOGO_HEIGHT = 537;
+/** Open Door artwork. The two wordmarks share the same viewBox. */
+export const SITE_LOGO_SRC = process.env.NEXT_PUBLIC_LOGO_URL?.trim() || "/logo.svg";
+export const SITE_LOGO_REVERSE_SRC = "/logo-reverse.svg";
+export const SITE_LOGO_WIDTH = 1028;
+export const SITE_LOGO_HEIGHT = 134;
+export const SITE_LOGO_ICON = "/access-stamp-logo-2026.png";
 
 /** Access Stamp Venue Finder promo (16:9, Cloudinary). */
 export const VENUE_FINDER_PROMO_VIDEO_SRC =

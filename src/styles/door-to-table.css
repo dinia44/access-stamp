@@ -11,7 +11,6 @@
   min-height: 5rem;
 }
 .field-header nav,
-.field-logo,
 .door-home :is(h1, h2, dt),
 .door-home dd:first-of-type,
 .door-home .field-actions a,
@@ -20,11 +19,21 @@
   font-family: var(--font-heading);
 }
 .field-logo {
-  font-size: 1.875rem;
-  line-height: 1.15;
-  letter-spacing: -0.06em;
-  font-weight: 700;
-  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 44px;
+  width: min(100%, 16rem);
+}
+.field-logo img {
+  width: 100%;
+  height: auto;
+}
+.field-header .field-logo {
+  width: clamp(12rem, 25vw - 4rem, 16rem);
+}
+.footer-brand .field-logo:focus-visible {
+  outline-color: var(--mint);
 }
 .field-header nav[aria-label="Primary navigation"] > :is(a, div > button) {
   font-size: 1rem;
@@ -347,9 +356,6 @@ body[data-line-spacing="wide"] main :is(p, li, dt, dd, h1, h2) {
   .field-header .field-wrap {
     min-height: 4.1rem;
   }
-  .field-logo {
-    font-size: 1.55rem;
-  }
   .question-draft {
     padding: 1.25rem;
   }
@@ -443,8 +449,8 @@ body[data-line-spacing="wide"] main :is(p, li, dt, dd, h1, h2) {
   }
 }
 @media (max-width: 23rem) {
-  .field-logo {
-    font-size: 1.3rem;
+  .field-header .field-logo {
+    width: 9.25rem;
   }
   .field-actions > * {
     width: 100%;
