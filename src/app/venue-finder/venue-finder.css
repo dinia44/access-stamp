@@ -4,5 +4,6 @@
 }
 
 .vf-page :where(a, button, input, textarea, select):focus-visible {
-  outline: none;
+  outline: 3px solid var(--color-brand);
+  outline-offset: 3px;
 }

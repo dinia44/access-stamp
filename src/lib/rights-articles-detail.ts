@@ -12,6 +12,45 @@ type RightsSeed = {
   customSections?: AdviceArticle["sections"];
 };
 
+// Example questions only. Never presume a diagnosis, experience or entitlement.
+const exampleRequests: Record<string, string> = {
+  "blue-badge": "I can describe the walk from the car park to my appointment. Which parts of that journey would help you assess my application?",
+  motability: "Can I bring my chair to try the transfer and check the boot space before I order? Please include the cost of any adaptations in the quote.",
+  "vehicle-tax-exemption": "Which documents do you need to check the vehicle tax for this car, and where should I send them?",
+  "parking-rights": "Could you confirm the time limit and charges for Blue Badge holders in this particular bay?",
+  wavs: "Can we try the ramp on my driveway and check headroom with me seated in my chair?",
+  "licence-conditions": "Please explain the codes on my licence and confirm what I need to do before driving this vehicle.",
+  dfg: "Can someone visit to see how I get into the bathroom? Please tell me which approvals I need before any work starts.",
+  "council-housing-priority": "Please explain how you considered the steps to my front door when deciding my housing priority.",
+  "equipment-through-social-services": "Could we try the equipment in the room where I’ll use it and check there is space to move around it?",
+  "adapting-a-rented-property": "I’d like to install [adaptation] in [room]. Can you confirm in writing what permission you need and who would arrange the work?",
+  "smart-home": "Can I try the controls using my usual device? What can I do if the Wi-Fi goes down?",
+  "housing-register": "Where can I record the doorway widths and turning space I need so they’re considered when I bid for a property?",
+  "uc-lcwra": "Could you confirm you received my evidence on [date] and tell me what you expect me to do while I wait for a decision?",
+  "attendance-allowance": "I’ve kept a diary of the help I need during the day and at night. How can I include it with my claim?",
+  "carers-allowance": "My hours change each week. Which dates and pay records would you like me to provide?",
+  "council-tax-disability-reduction": "We use [room] for [purpose]. What evidence do you need to consider a reduction to our Council Tax bill?",
+  "prescription-exemptions": "How can I check whether my exemption is still valid, and what should I show when I collect my prescription?",
+  "equality-act": "Could you explain how you considered the barrier I reported on [date], and what alternatives you looked at?",
+  "reasonable-adjustments": "When [task] happens, [barrier] makes it difficult. Can we try [change] and agree when to review it?",
+  "formal-complaints": "I raised [problem] on [date]. I’d like [outcome]. Please send the complaint reference and the date I can expect a reply.",
+  eass: "I’ve written down what happened and kept the reply. Can you help me identify which options and time limits I should check?",
+  advocacy: "Could an advocate help me prepare for my meeting on [date] and attend with me?",
+  "public-services": "The online form is inaccessible at [step]. Can I give you the same information another way and get a receipt?",
+  "nhs-wheelchair-services": "Who can refer me to the local wheelchair service, and how can I check that the team has my referral?",
+  "continuing-healthcare-chc": "Please send me a copy of the written decision and tell me who can explain how my care records were considered.",
+  "gp-access": "Could you record that I need [adjustment] and confirm it will be available for my appointment on [date]?",
+  "nhs-complaints": "My concern is about [service] on [date]. Who will handle it and when will I hear back?",
+  "mental-health-crisis": "I need urgent help. I’m at [location]. Please stay with me while we contact someone who can help.",
+  "traveling-with-care": "Who will meet us at [arrival point], and how can we contact them if the journey is delayed?",
+  "disabled-parents": "I’m finding [parenting task] difficult because of [barrier]. Who can help us try equipment or support at home?",
+  childcare: "Could we visit during a normal session to see how you would support [specific need] at drop-off, meals and playtime?",
+  "childrens-benefits": "What examples of the extra help my child needs at home and at school would help you understand a typical day?",
+  respite: "Can you confirm the dates, overnight support and backup arrangements if the planned cover falls through?",
+  "family-activities": "Can we come and see the route from the entrance to the activity space and toilets before booking?",
+  pregnancy: "Can we plan the adjustments I’ll need at appointments and record them so each team can see them?",
+};
+
 function buildRightsSections(seed: RightsSeed): AdviceArticle["sections"] {
   if (seed.customSections?.length) return seed.customSections;
   return [
@@ -25,7 +64,7 @@ function buildRightsSections(seed: RightsSeed): AdviceArticle["sections"] {
       type: "callout",
       tone: "steps",
       title: "One sentence you can use",
-      body: `“I’m requesting support on ${seed.title.toLowerCase()} because this is affecting my day-to-day independence and safety. Please confirm the correct process, required evidence, and response timeline in writing.”`,
+      body: exampleRequests[seed.slug] ?? "Could you tell me who handles [request] and what information they need?",
     },
     {
       type: "callout",
@@ -533,7 +572,7 @@ const RIGHTS_SEEDS: RightsSeed[] = [
   },
   {
     slug: "nhs-wheelchair-services",
-    title: "NHS wheelchair services: referral and what to expect",
+    title: "Starting an NHS wheelchair service referral",
     tags: ["NHS", "Wheelchair service", "Referral"],
     intro: "Wheelchair service pathways vary by area, but clear referral evidence and practical needs framing improves outcomes.",
     checks: [

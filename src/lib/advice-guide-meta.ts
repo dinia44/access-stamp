@@ -95,9 +95,16 @@ export function searchAdviceGuides(
     results = results.filter((article) => guideMatchesNation(article, nation));
   }
 
-  const trimmed = normalizeGuideQuery(query);
+  const terms = normalizeGuideQuery(query);
+  const trimmed = /\b(?:wheelchair|powerchair|chair)\b/.test(terms) &&
+    /\b(?:broken(?: down)?|broke(?: down)?|breaks? down|breakdown|stopped working|won t move)\b/.test(terms)
+    ? "wheelchair breakdown" : terms;
   if (trimmed) {
-    results = results.filter((article) => normalizeGuideQuery(guideSearchHaystack(article)).includes(trimmed));
+    const review = /^(?:my )?pip (?:review|reassessment|renewal)(?: form)?$/.test(trimmed);
+    results = results.filter(article => {
+      const text = normalizeGuideQuery(guideSearchHaystack(article));
+      return text.includes(trimmed) || (review && /\bpip renewal\b/.test(text));
+    });
   }
 
   return results;

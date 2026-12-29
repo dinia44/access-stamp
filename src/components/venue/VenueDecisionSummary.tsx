@@ -3,7 +3,6 @@ import {
   VerificationBadge,
 } from "@/components/verification-badge";
 import type { Venue } from "@/lib/mock-data";
-import { getVenueBySlug } from "@/data/venues";
 import { isDemoVenue } from "@/lib/venue-card";
 import {
   getMeasurementLabel,
@@ -60,34 +59,26 @@ export function VenueDecisionSummary({
   unknownCount,
 }: Props) {
   const demo = isDemoVenue(venue);
-  const canonical = getVenueBySlug(venue.slug);
+
   const measurementLabel = getMeasurementLabel(
     toVerificationType(venue.verificationType ?? venue.verification),
   );
-  const measurements = canonical?.measurements;
-  const rows: Array<{ label: string; value: string; note?: string }> = [];
-  if (measurements?.entranceWidthCm)
-    rows.push({
+  const measurements = venue.measurements;
+  const format = (cm?: number) => (cm && cm > 0 ? `${cm} cm` : "Unknown");
+  const sides = ["Left", "Right"].filter(
+    (side) => venue.features[side + "-side transfer"] === "yes",
+  );
+  const rows: Array<{ label: string; value: string; note?: string }> = [
+    {
       label: "Entrance clear opening",
-      value: `${measurements.entranceWidthCm} cm`,
-      note: measurementLabel,
-    });
-  if (measurements?.toiletDoorWidthCm)
-    rows.push({
+      value: format(measurements?.entranceWidthCm),
+    },
+    {
       label: "Toilet door opening",
-      value: `${measurements.toiletDoorWidthCm} cm`,
-      note: measurementLabel,
-    });
-  if (!rows.length) {
-    const photo = venue.photos?.find((item) => item.measurement);
-    if (photo?.measurement)
-      rows.push({
-        label: photo.label,
-        value: photo.measurement.replace(/^Door width measured:\s*/i, ""),
-        note: measurementLabel,
-      });
-    else rows.push({ label: "Door measurements", value: "Not recorded" });
-  }
+      value: format(measurements?.toiletDoorWidthCm),
+    },
+    { label: "Transfer side", value: sides.join(" and ") || "Unknown" },
+  ];
   for (const feature of ["Step-free entrance", "Accessible toilet"]) {
     const status = venue.features[feature];
     rows.push({
@@ -123,8 +114,8 @@ export function VenueDecisionSummary({
       <h2 id="decision-summary-heading">Accessibility overview</h2>
       <p className="venue-report-muted">
         {demo
-          ? "Example venue report. Measurements and features are illustrative, not verified information."
-          : OUTCOME_COPY[outcome]}
+          ? "Example measurements · unverified"
+          : measurementLabel + " · " + OUTCOME_COPY[outcome]}
       </p>
       <dl id="venue-measurements" className="venue-report-measurements">
         {rows.map((row) => (
@@ -137,6 +128,9 @@ export function VenueDecisionSummary({
           </div>
         ))}
       </dl>
+      <a className="route-link" href="#venue-fit">
+        Compare with my chair <span aria-hidden="true">↓</span>
+      </a>
       <div id="venue-unknowns" className="venue-report-evidence">
         <p className="venue-report-evidence-count">
           <span className="venue-report-status-dot" aria-hidden="true" />

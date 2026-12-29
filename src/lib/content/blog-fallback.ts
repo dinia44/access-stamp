@@ -4,7 +4,7 @@ import type { BlogPost } from "@/lib/content/types";
 export const FALLBACK_BLOG_POSTS: BlogPost[] = [
   {
     slug: "what-i-wish-id-known",
-    title: "What I wish I\u2019d known in my first year as a wheelchair user",
+    title: "Your first year using a wheelchair",
     date: "March 2026",
     excerpt:
       "The things nobody tells you, from choosing the right cushion to dealing with people's reactions.",

@@ -1,32 +1,30 @@
 "use client";
 
 import { TextInput } from "@/components/ui/TextInput";
-import { VF_BTN_PRIMARY, VF_BTN_SECONDARY } from "@/lib/venue-finder-cro";
+import { VF_BTN_PRIMARY } from "@/lib/venue-finder-cro";
 
 type Props = {
   query: string;
   location: string;
-  locating: boolean;
+
   locationError?: string | null;
   onQueryChange: (value: string) => void;
   onLocationChange: (value: string) => void;
   onSearch: () => void;
-  onUseLocation: () => void;
 };
 
 export function VenueSearchPanel({
   query,
   location,
-  locating,
+
   locationError,
   onQueryChange,
   onLocationChange,
   onSearch,
-  onUseLocation,
 }: Props) {
   return (
-    <div className="relative z-20 mx-auto -mt-12 max-w-6xl px-4 sm:px-6 lg:px-8">
-      <div className="rounded-[2rem] border border-border bg-card p-4 shadow-[var(--shadow-lift)]">
+    <div className="field-wrap finder-form">
+      <div>
         <form
           role="search"
           aria-label="Search accessible venues"
@@ -35,7 +33,7 @@ export function VenueSearchPanel({
             onSearch();
           }}
         >
-          <div className="grid gap-3 lg:grid-cols-[1fr_1fr_auto_auto] lg:items-end">
+          <div className="grid gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
             <TextInput
               name="q"
               label="Venue name or category"
@@ -43,7 +41,7 @@ export function VenueSearchPanel({
               onChange={(e) => onQueryChange(e.target.value)}
               placeholder="e.g. Harbour Kitchen or café"
               autoComplete="off"
-              className="h-16 rounded-lg border-border px-5 text-base focus:border-[var(--color-primary)] focus:ring-[var(--color-primary)]/15"
+              className="h-12 rounded-none border-current px-3 text-base focus:border-[var(--color-primary)] focus:ring-[var(--color-primary)]/15"
             />
 
             <TextInput
@@ -54,20 +52,14 @@ export function VenueSearchPanel({
               placeholder="e.g. Liverpool or L1"
               autoComplete="postal-code"
               error={locationError ?? undefined}
-              className="h-16 rounded-lg border-border px-5 text-base focus:border-[var(--color-primary)] focus:ring-[var(--color-primary)]/15"
+              className="h-12 rounded-none border-current px-3 text-base focus:border-[var(--color-primary)] focus:ring-[var(--color-primary)]/15"
             />
 
             <button
-              type="button"
-              className={`${VF_BTN_SECONDARY} h-16 w-full whitespace-nowrap lg:w-auto`}
-              disabled={locating}
-              onClick={onUseLocation}
+              type="submit"
+              className={`${VF_BTN_PRIMARY} h-12 w-full whitespace-nowrap lg:w-auto`}
             >
-              {locating ? "Finding location…" : "Use my location"}
-            </button>
-
-            <button type="submit" className={`${VF_BTN_PRIMARY} h-16 w-full whitespace-nowrap lg:w-auto`}>
-              Search venues →
+              Search examples →
             </button>
           </div>
         </form>

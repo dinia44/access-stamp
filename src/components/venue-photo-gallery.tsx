@@ -16,6 +16,21 @@ type VenuePhoto = {
   label: string;
   measurement?: string;
 };
+const illustrationNotes: Record<string, string> = {
+  "Venue frontage":
+    "The pavement is visible. Check the slope and the lip at the doorway.",
+  "Entrance and threshold":
+    "You can see the threshold. Ask for the clear opening with the door fully open.",
+  "Routes and seating":
+    "A gap is visible between tables. Check its width with the chairs occupied.",
+  "Counter and seating":
+    "The stools show the seating arrangement. Ask how high the counter is.",
+  "Toilet layout":
+    "The floor beside the toilet is visible. The transfer space and doorway width still need measuring.",
+  "Parking bay":
+    "The photo shows bay markings. Check the route from the bay to the entrance.",
+  "Stepped aisle": "The steps are visible. Ask which rows have level access.",
+};
 type Props = {
   photos: VenuePhoto[];
   isExample?: boolean;
@@ -210,12 +225,8 @@ function Gallery({ photos, isExample = false, initialIndex = 0 }: Props) {
                 src={imageSource(current.src, 1600)}
                 alt={current.alt}
                 fill
-                className={
-                  isExample && current.src.endsWith("/seating.webp")
-                    ? "object-cover"
-                    : "object-contain"
-                }
-                sizes="(max-width: 1200px) 100vw, 1180px"
+                className="object-contain"
+                sizes="(max-width: 800px) 100vw, 540px"
                 priority={active === initialIndex}
                 onError={() => markBroken(active)}
               />
@@ -266,11 +277,17 @@ function Gallery({ photos, isExample = false, initialIndex = 0 }: Props) {
         <figcaption className="venue-gallery-caption">
           <span>
             {current.label}
+            {isExample && !broken[active] && (
+              <span className="mt-1 block text-sm leading-5">
+                {illustrationNotes[current.label] ??
+                  "Illustration only. Check the route and clearances with the venue."}
+              </span>
+            )}
             {!isExample && current.measurement ? (
               <small> · {current.measurement}</small>
             ) : null}
           </span>
-          <span>
+          <span className="shrink-0">
             {active + 1} of {photos.length}
           </span>
         </figcaption>

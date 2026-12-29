@@ -15,7 +15,9 @@ export function ToolkitToolShell({
   results,
   resultsRef,
   onPrint,
+  embedded = false,
 }: {
+  embedded?: boolean;
   meta: ToolkitToolMeta;
   children: React.ReactNode;
   results?: React.ReactNode;
@@ -25,27 +27,35 @@ export function ToolkitToolShell({
   return (
     <div className="premium-section-hero min-h-screen">
       <div className="mx-auto max-w-3xl px-4 py-12 md:py-16 lg:px-8">
-        <Breadcrumbs
-          items={[
-            { label: "Home", href: "/" },
-            { label: "Tools", href: "/ai-toolkit" },
-            { label: meta.shortTitle },
-          ]}
-        />
-
-        <FadeIn>
-          <div className="page-hero-panel mt-8 space-y-4">
-            <Badge tone="blue">{meta.badge}</Badge>
-            <h1 className="text-3xl font-bold leading-[1.05] tracking-[-0.03em] text-heading sm:text-4xl">
-              {meta.title}
-            </h1>
-            <p className="text-base leading-7 text-muted">{meta.description}</p>
-          </div>
-        </FadeIn>
+        {!embedded && (
+          <>
+            {" "}
+            <Breadcrumbs
+              items={[
+                { label: "Home", href: "/" },
+                { label: "Tools", href: "/ai-toolkit" },
+                { label: meta.shortTitle },
+              ]}
+            />
+            <FadeIn>
+              <div className="page-hero-panel mt-8 space-y-4">
+                <Badge tone="blue">{meta.badge}</Badge>
+                <h1 className="text-3xl font-bold leading-[1.05] tracking-[-0.03em] text-heading sm:text-4xl">
+                  {meta.title}
+                </h1>
+                <p className="text-base leading-7 text-muted">
+                  {meta.description}
+                </p>
+              </div>
+            </FadeIn>
+          </>
+        )}
 
         <p className="mt-6 text-sm text-muted">
-          Use placeholders for names and contact details. Leave out diagnoses and identifying documents. Submitted text goes to Access Stamp and may be processed by OpenAI outside the UK.{" "}
-          <Link href="/legal/privacy" className="underline">
+          Use placeholders for names and contact details. Leave out diagnoses
+          and identifying documents. Submitted text goes to Access Stamp and may
+          be processed by OpenAI outside the UK.{" "}
+          <Link href="/legal/privacy#ai-data" className="underline">
             Read our Privacy Policy
           </Link>
           .

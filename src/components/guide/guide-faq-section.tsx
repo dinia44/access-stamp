@@ -11,7 +11,9 @@ function FaqPanel({ faq }: { faq: GuideFaq }) {
 
       {faq.whatToDoNext?.length ? (
         <div>
-          <h3 className="text-sm font-bold text-[var(--color-ink)]">What to do next</h3>
+          <h3 className="text-sm font-bold text-[var(--color-ink)]">
+            What to do next
+          </h3>
           <ul className="mt-2 list-disc space-y-2 pl-5">
             {faq.whatToDoNext.map((item) => (
               <li key={item}>{item}</li>
@@ -22,14 +24,18 @@ function FaqPanel({ faq }: { faq: GuideFaq }) {
 
       {faq.exampleWording ? (
         <div className="rounded-xl border border-[var(--color-border)] bg-[var(--background-2)] p-4">
-          <h3 className="text-sm font-bold text-[var(--color-ink)]">Example wording</h3>
+          <h3 className="text-sm font-bold text-[var(--color-ink)]">
+            Example wording
+          </h3>
           <p className="mt-2 whitespace-pre-wrap">{faq.exampleWording}</p>
         </div>
       ) : null}
 
       {faq.evidenceChecklist?.length ? (
         <div>
-          <h3 className="text-sm font-bold text-[var(--color-ink)]">Evidence checklist</h3>
+          <h3 className="text-sm font-bold text-[var(--color-ink)]">
+            Evidence checklist
+          </h3>
           <ul className="mt-2 list-disc space-y-2 pl-5">
             {faq.evidenceChecklist.map((item) => (
               <li key={item}>{item}</li>
@@ -65,7 +71,6 @@ export function GuideFaqSection({
     <AdviceAccordionSection
       headingId={headingId}
       title="Common questions"
-      description="Practical answers you can use straight away — expand any question for next steps, example wording, and related help."
       defaultOpenId={faqs[0]?.id}
       items={faqs.map((faq) => ({
         id: faq.id,

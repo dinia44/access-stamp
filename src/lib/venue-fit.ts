@@ -121,10 +121,16 @@ export function assessChairAgainstVenue(
         ]
       : []),
     `Chair width ${width} cm + planning allowance ${DOOR_CLEARANCE_CM} cm = ${required} cm required clear opening.`,
-    ...audit.openings.map(
-      ({ label, widthCm }) =>
-        `${label}: ${widthCm} cm — ${required <= widthCm ? "within the listed width including allowance" : "insufficient clearance including allowance"}.`,
-    ),
+    ...audit.openings.map(({ label, widthCm }) => {
+      const difference = Number((widthCm - required).toFixed(6));
+      const margin =
+        difference === 0
+          ? "Exactly at the planning allowance"
+          : difference > 0
+            ? difference + " cm to spare after the allowance"
+            : Math.abs(difference) + " cm short of the allowance";
+      return `${label}: ${widthCm} cm — ${difference >= 0 ? "within the listed width including allowance" : "insufficient clearance including allowance"}.\n${margin}.`;
+    }),
     "This checks only the listed widths. Internal routes, turning space, door operation and temporary obstructions still need checking.",
   ];
   if (!audit.openings.length) {

@@ -1,35 +1,30 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import {track} from "@/lib/analytics";
+import { track } from "@/lib/analytics";
 import type { Venue } from "@/lib/mock-data";
-import { assessChairAgainstVenue, DOOR_CLEARANCE_CM } from "@/lib/venue-fit";
+import {
+  assessChairAgainstVenue,
+  DOOR_CLEARANCE_CM,
+  parseVenueAuditMeasurements,
+} from "@/lib/venue-fit";
 import {
   getMeasurementLabel,
   toVerificationType,
 } from "@/lib/venue-verification";
 
-function InlineBold({ text }: { text: string }) {
-  const parts = text.split(/(\*\*.+?\*\*)/g);
+function WidthDetail({ text }: { text: string }) {
+  const [finding, margin] = text.split("\n");
   return (
     <>
-      {parts.map((part, i) => {
-        const m = part.match(/^\*\*(.+)\*\*$/);
-        if (m) {
-          return (
-            <strong key={i} className="text-heading">
-              {m[1]}
-            </strong>
-          );
-        }
-        return <span key={i}>{part}</span>;
-      })}
+      <span>{finding}</span>
+      {margin && <strong className="block text-heading">{margin}</strong>}
     </>
   );
 }
 
 export function WillItFitCard({ venue }: { venue: Venue }) {
-  const [feedback,respond] = useState(false);
+  const [feedback, respond] = useState(false);
   const [widthCm, setWidthCm] = useState("");
 
   const widthNum = Number(widthCm.replace(",", "."));
@@ -38,6 +33,22 @@ export function WillItFitCard({ venue }: { venue: Venue }) {
       return null;
     return assessChairAgainstVenue({ overallWidthCm: widthNum }, venue);
   }, [widthNum, venue]);
+
+  const { openings } = parseVenueAuditMeasurements(venue);
+  const obstacles = openings.filter(
+    (o) => o.widthCm < Number((widthNum + DOOR_CLEARANCE_CM).toFixed(6)),
+  );
+  const topic = obstacles.some((o) => o.label === "Entrance")
+    ? "entrance"
+    : obstacles.some((o) => /toilet/i.test(o.label))
+      ? "toilet"
+      : obstacles.length || !openings.length
+        ? "widths"
+        : !venue.measurements?.entranceWidthCm
+          ? "entrance"
+          : !venue.measurements?.toiletDoorWidthCm
+            ? "toilet"
+            : "turns";
 
   return (
     <div className="venue-report-fit-card">
@@ -75,7 +86,10 @@ export function WillItFitCard({ venue }: { venue: Venue }) {
         max={130}
         step="any"
         value={widthCm}
-        onChange={(e) => { setWidthCm(e.target.value); respond(false); }}
+        onChange={(e) => {
+          setWidthCm(e.target.value);
+          respond(false);
+        }}
         className="mt-2 w-full max-w-xs rounded-[var(--radius-ui)] border border-border bg-card px-3 py-2 text-sm text-heading outline-none ring-blue focus:ring-2"
         placeholder="e.g. 68"
       />
@@ -87,13 +101,13 @@ export function WillItFitCard({ venue }: { venue: Venue }) {
           className="mt-4 space-y-3 text-sm leading-6 text-text"
         >
           <p>
-            <InlineBold text={assessment.summary} />
+            <WidthDetail text={assessment.summary} />
           </p>
           {assessment.detailLines.length ? (
             <ul className="list-disc space-y-1 pl-5 text-muted">
               {assessment.detailLines.map((line) => (
                 <li key={line}>
-                  <InlineBold text={line} />
+                  <WidthDetail text={line} />
                 </li>
               ))}
             </ul>
@@ -104,17 +118,42 @@ export function WillItFitCard({ venue }: { venue: Venue }) {
           Enter a width between 40 and 130 cm.
         </p>
       ) : null}
-      {assessment && <div className="mt-4 border-t border-border pt-3 text-sm">
-        {feedback ? <p role="status">Thank you for the feedback.</p> : <>
-          <p className="font-semibold">Could you make a decision from these widths?</p>
-          <div className="flex flex-wrap gap-x-6">
-            {["Yes", "I still need details"].map((label,i)=><button key={label} className="min-h-11 underline" type="button" onClick={()=>{
-              track("venue_decision_feedback",{category:i?"needs_details":"decision_possible"});respond(true);
-            }}>{label}</button>)}
-          </div>
-        </>}
-        <a href="/ai-toolkit/venue-questions#questions" className="inline-block py-3 underline">Write a question for the venue</a>
-      </div>}
+      {assessment && (
+        <div className="mt-4 border-t border-border pt-3 text-sm">
+          {feedback ? (
+            <p role="status">Thank you for the feedback.</p>
+          ) : (
+            <>
+              <p className="font-semibold">
+                Could you make a decision from these widths?
+              </p>
+              <div className="flex flex-wrap gap-x-6">
+                {["Yes", "I still need details"].map((label, i) => (
+                  <button
+                    key={label}
+                    className="min-h-11 underline"
+                    type="button"
+                    onClick={() => {
+                      track("venue_decision_feedback", {
+                        category: i ? "needs_details" : "decision_possible",
+                      });
+                      respond(true);
+                    }}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </>
+          )}
+          <a
+            href={`/ai-toolkit/venue-questions?topic=${topic}#questions`}
+            className="inline-block py-3 underline"
+          >
+            Write a question for the venue
+          </a>
+        </div>
+      )}
     </div>
   );
 }

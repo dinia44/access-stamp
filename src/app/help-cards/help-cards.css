@@ -18,7 +18,8 @@
 }
 
 .hc-landing :where(a, button, input, summary):focus-visible {
-  outline: 3px solid color-mix(in oklch, var(--color-focus-ring) 70%, transparent);
+  outline: 3px solid
+    color-mix(in oklch, var(--color-focus-ring) 70%, transparent);
   outline-offset: 3px;
 }
 
@@ -110,7 +111,7 @@ body:has(.help-cards-page) .site-utility-dock {
   margin: 0 0 10pt;
 }
 
-.help-card-document h2 {
+.help-card-document h2:not(.help-card-document__title) {
   margin: 0 0 4pt;
   color: var(--help-card-rust);
   font-family: var(--font-body), "Plus Jakarta Sans", sans-serif;
@@ -218,8 +219,8 @@ body:has(.help-cards-page) .site-utility-dock {
   min-height: 100vh;
 }
 
-body:has(.help-card-print-page) header,
-body:has(.help-card-print-page) footer,
+body:has(.help-card-print-page) header:not(.help-card-document__header),
+body:has(.help-card-print-page) footer:not(.help-card-document__footer),
 body:has(.help-card-print-page) nav,
 body:has(.help-card-print-page) .site-utility-dock,
 body:has(.help-card-print-page) .skip-link {
@@ -238,8 +239,8 @@ body:has(.help-card-print-page) .skip-link {
     color: #092e28 !important;
   }
 
-  body:has(.help-card-document) header,
-  body:has(.help-card-document) footer,
+  body:has(.help-card-document) header:not(.help-card-document__header),
+  body:has(.help-card-document) footer:not(.help-card-document__footer),
   body:has(.help-card-document) nav,
   body:has(.help-card-document) .site-utility-dock,
   body:has(.help-card-document) .help-card-web-only,
@@ -277,5 +278,78 @@ body:has(.help-card-print-page) .skip-link {
 
   .help-card-document a[href]::after {
     content: none;
+  }
+}
+
+/* Keep the reviewed document readable on the front and back of one A5 sheet. */
+@media print {
+  .help-card-document {
+    width: 100%;
+    max-width: none;
+    padding: 0;
+    background: white;
+    font-size: 10.5pt;
+    line-height: 1.25;
+  }
+  .help-card-document :is(p, li) {
+    font-size: 10.5pt;
+    line-height: 1.28;
+    margin-block: 0;
+  }
+  .help-card-document li + li {
+    margin-top: 1mm;
+  }
+  .help-card-document .help-card-document__title {
+    font-size: 15pt;
+    line-height: 1.12;
+    margin: 1mm 0;
+  }
+  .help-card-document__live {
+    break-inside: avoid;
+  }
+  .help-card-document .help-card-document__qr-row {
+    margin-top: 1.5mm;
+  }
+  .help-card-document li {
+    padding: 0 0 0 4.5mm;
+  }
+  .help-card-document
+    :is(
+      .help-card-section,
+      .help-card-wording,
+      .help-card-source,
+      .help-card-document__live,
+      .help-card-document__key
+    ) {
+    margin-block: 2mm;
+    padding-block: 0;
+  }
+  .help-card-document :is(.help-card-wording, .help-card-document__key) {
+    padding-block: 1.8mm;
+  }
+  .help-card-document :is(h2, ul) {
+    margin-block: 1mm;
+  }
+  .help-card-document .help-card-document__header {
+    margin: 0 0 2mm;
+    padding-bottom: 1mm;
+    align-items: center;
+  }
+  .help-card-document .help-card-document__brand {
+    display: flex;
+    align-items: baseline;
+    gap: 3mm;
+  }
+  .help-card-document .help-card-document__category,
+  .help-card-document .help-card-document__badge {
+    font-size: 8.5pt;
+  }
+  .help-card-document .help-card-document__footer {
+    margin-top: 2mm;
+    padding-top: 1.5mm;
+    break-inside: avoid;
+  }
+  .help-card-document .help-card-document__footer p {
+    font-size: 9pt;
   }
 }

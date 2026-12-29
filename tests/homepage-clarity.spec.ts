@@ -18,7 +18,7 @@ test("desktop navigation groups resources instead of listing every tool", async 
   await expect(nav.getByRole("button", { name: /^resources$/i })).toBeVisible();
   await expect(nav.getByRole("link", { name: /for venues/i })).toBeVisible();
   await expect(nav.getByRole("link", { name: /^about$/i })).toBeVisible();
-  await expect(page.getByRole("link", { name: /find a venue/i }).first()).toBeVisible();
+  await expect(page.getByRole("link", { name: /explore examples/i }).first()).toBeVisible();
   await expect(nav.getByRole("link", { name: /venue finder/i })).toHaveCount(0);
 
   await nav.getByRole("button", { name: /^resources$/i }).click();
@@ -60,7 +60,7 @@ test("mobile navigation presents resources as an expandable group", async ({ pag
   await menuButton.click();
   const mobile = page.getByRole("navigation", { name: /mobile navigation/i });
   await expect(mobile.getByRole("button", { name: /^resources$/i })).toBeVisible();
-  await expect(mobile.getByRole("link", { name: /find a venue/i })).toBeVisible();
+  await expect(mobile.getByRole("link", { name: /explore examples/i })).toBeVisible();
 
   await mobile.getByRole("button", { name: /^resources$/i }).click();
   await expect(mobile.getByRole("link", { name: /^guides$/i })).toBeVisible();

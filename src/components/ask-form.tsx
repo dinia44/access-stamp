@@ -6,28 +6,35 @@ import { track } from "@/lib/analytics";
 
 type AskMode = "personalise" | "explain" | "draft" | "checklist";
 
-const MODE_FIELDS: Record<AskMode, { label: string; placeholder: string; button: string; loading: string }> = {
+const MODE_FIELDS: Record<
+  AskMode,
+  { label: string; placeholder: string; button: string; loading: string }
+> = {
   personalise: {
     label: "Tell us what’s happening",
-    placeholder: "For example: I asked my employer for changes to my desk, but nothing has happened yet.",
+    placeholder:
+      "For example: I asked my employer for changes to my desk, but nothing has happened yet.",
     button: "Build my plan",
     loading: "Building your plan…",
   },
   explain: {
     label: "What would you like explained?",
-    placeholder: "For example: I don’t understand what counts as a reasonable adjustment or what my employer has to consider.",
+    placeholder:
+      "For example: I don’t understand what counts as a reasonable adjustment or what my employer has to consider.",
     button: "Explain this simply",
     loading: "Preparing a clear explanation…",
   },
   draft: {
     label: "What do you need to write, and who is it for?",
-    placeholder: "For example: I need a short email to my manager asking for an ergonomic mouse and workstation assessment.",
+    placeholder:
+      "For example: I need a short email to my manager asking for an ergonomic mouse and workstation assessment.",
     button: "Draft this for me",
     loading: "Preparing your wording…",
   },
   checklist: {
     label: "Where are you in the process?",
-    placeholder: "For example: I have spoken to my manager but have not made a written request or collected any evidence yet.",
+    placeholder:
+      "For example: I have spoken to my manager but have not made a written request or collected any evidence yet.",
     button: "Build my checklist",
     loading: "Building your checklist…",
   },
@@ -102,8 +109,12 @@ export function AskForm({
       <form onSubmit={submit} className="space-y-5">
         {guideTitle ? (
           <div className="rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface-subtle)] p-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--color-text-muted)]">Using this guide</p>
-            <p className="mt-1 font-semibold text-[var(--color-ink)]">{guideTitle}</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--color-text-muted)]">
+              Using this guide
+            </p>
+            <p className="mt-1 font-semibold text-[var(--color-ink)]">
+              {guideTitle}
+            </p>
           </div>
         ) : null}
         <label className="block font-semibold" htmlFor="ask-situation">
@@ -136,7 +147,7 @@ export function AskForm({
         <p className="text-sm text-muted">
           Avoid sharing information we don’t need to know. Your text may be sent
           to OpenAI to prepare your result.{" "}
-          <Link className="underline" href="/legal/privacy">
+          <Link className="underline" href="/legal/privacy#ai-data">
             Read our Privacy Policy
           </Link>
           .
@@ -149,11 +160,7 @@ export function AskForm({
         </button>
       </form>
       <p role="status" aria-live="polite" className="text-sm">
-        {loading
-          ? copy.loading
-          : result
-            ? "Your result is ready."
-            : ""}
+        {loading ? copy.loading : result ? "Your result is ready." : ""}
       </p>
       {error ? (
         <p role="alert" className="rounded-xl border border-red-700 p-4">
@@ -177,9 +184,18 @@ export function AskForm({
                   ? "Your checklist"
                   : "Your practical plan"}
           </h2>
-          {result.mode === "venue-message" ? <Link className="block py-3 underline" href="/ai-toolkit/venue-questions">Edit a question for the venue</Link> : result.mode === "guide-extracts" ? (
+          {result.mode === "venue-message" ? (
+            <Link
+              className="block py-3 underline"
+              href="/ai-toolkit/venue-questions"
+            >
+              Edit a question for the venue
+            </Link>
+          ) : result.mode === "guide-extracts" ? (
             <p className="text-sm text-muted">
-              {result.sources.length ? "Selected extracts from guides matching your nation." : "No suitable guide with confirmed coverage for this nation."}
+              {result.sources.length
+                ? "Selected extracts from guides matching your nation."
+                : "No suitable guide with confirmed coverage for this nation."}
             </p>
           ) : (
             <p className="text-sm text-muted">
@@ -208,7 +224,9 @@ export function AskForm({
               <li key={i}>{s}</li>
             ))}
           </ul>
-          {result.sources.length > 0 && <h3 className="text-lg font-semibold">Sources and review dates</h3>}
+          {result.sources.length > 0 && (
+            <h3 className="text-lg font-semibold">Sources and review dates</h3>
+          )}
           <ul className="space-y-3">
             {result.sources.map((s) => (
               <li key={s.slug}>

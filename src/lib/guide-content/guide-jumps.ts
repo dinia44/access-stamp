@@ -26,6 +26,7 @@ export const guideJumps: Record<string, [string, string]> = {
     "nhs-wheelchair-services-equipment",
     "Prepare for an equipment assessment",
   ],
+  "nhs-wheelchair-services-equipment": ["nhs-wheelchair-services", "Start a wheelchair service referral"],
   respite: [
     "respite-carer-breaks-and-funded-support",
     "Plan cover for a break",

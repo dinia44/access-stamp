@@ -51,9 +51,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en-GB" className="h-full"
-    >
-      <body className="min-h-full flex flex-col">
+    <html lang="en-GB" className="h-full">
+      <body className="min-h-full flex flex-col" suppressHydrationWarning>
+        {/* Restore the five display choices before any visible content mounts, even if the panel stays closed. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try {
+          const p=JSON.parse(localStorage.getItem("access-stamp-a11y")||"{}");
+          const d=document.body.dataset;
+          if(p.textScale==="large") d.textScale="large";
+          if(p.lineSpacing==="wide") d.lineSpacing="wide";
+          for(const key of ["highContrast","reduceMotion","dyslexiaFont"]) if(p[key]===true)d[key]="on";
+        } catch {}`,
+          }}
+        />
         <JsonLdScript data={buildOrganizationJsonLd()} />
         <a
           href="#main-content"
@@ -63,10 +74,11 @@ export default function RootLayout({
         </a>
         <ChatProvider>
           <SiteChrome>
-            <main id="main-content" className="flex-1">{children}</main>
+            <main id="main-content" className="flex-1">
+              {children}
+            </main>
           </SiteChrome>
           <SiteFooter />
-
         </ChatProvider>
       </body>
     </html>

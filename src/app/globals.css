@@ -3,6 +3,7 @@
 @import "../styles/motion.css";
 @import "../styles/hero-finder.css";
 @import "../styles/door-to-table.css";
+@import "../styles/access-first.css";
 
 /* Door to table. Shared colours across the guide, search, tools and venue templates. */
 :root {
@@ -438,8 +439,8 @@ body[data-dyslexia-font="on"] {
 }
 
 @media print {
-  header,
-  footer,
+  header:not(.article-lead, .help-card-document__header),
+  footer:not(.help-card-document__footer),
   nav,
   .no-print,
   .print\:hidden,

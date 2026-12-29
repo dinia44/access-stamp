@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { AdviceArticleCard } from "@/components/advice/advice-article-card";
+import Link from "next/link";
+import { normalizeGuideQuery } from "@/lib/advice-guide-meta";
 import type { AdviceArticle } from "@/lib/mock-data";
 
 function articleSearchText(a: AdviceArticle): string {
@@ -14,13 +15,19 @@ function articleSearchText(a: AdviceArticle): string {
   return chunks.join(" ").toLowerCase();
 }
 
-export function RightsGuidesExplorer({ articles }: { articles: AdviceArticle[] }) {
+export function RightsGuidesExplorer({
+  articles,
+}: {
+  articles: AdviceArticle[];
+}) {
   const [query, setQuery] = useState("");
 
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = normalizeGuideQuery(query).replace(/^pip review$/, "pip renewal");
     if (!q) return articles;
-    return articles.filter((a) => articleSearchText(a).includes(q));
+    return articles.filter((a) =>
+      normalizeGuideQuery(articleSearchText(a)).includes(q),
+    );
   }, [articles, query]);
 
   return (
@@ -39,14 +46,25 @@ export function RightsGuidesExplorer({ articles }: { articles: AdviceArticle[] }
         Showing {filtered.length} of {articles.length} guides
         {query.trim() ? ` for “${query.trim()}”` : ""}.
       </p>
-      <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+      <ul className="rights-list">
         {filtered.map((a) => (
-          <AdviceArticleCard key={a.slug} article={a} badgeTone="amber" showReadCta={false} />
+          <li key={a.slug}>
+            <Link href={"/advice/" + a.slug}>
+              {a.title}
+              <span aria-hidden="true">↗</span>
+            </Link>
+          </li>
         ))}
-      </div>
-      {filtered.length === 0 ? (
-        <p className="text-sm text-muted">No guides match that search. Try a shorter word or browse the topics above.</p>
-      ) : null}
+      </ul>
+      {filtered.length === 0 && (
+        <p role="status">
+          Try a shorter phrase or{" "}
+          <Link className="underline" href="/advice">
+            search all guides
+          </Link>
+          .
+        </p>
+      )}
     </div>
   );
 }

@@ -124,7 +124,7 @@ export function SubmitVenueForm({
   return (
     <form className="grid gap-5" onSubmit={onSubmit}>
       <div className="rounded-xl border border-[#9abab0] bg-white p-4">
-        <h3 className="text-sm font-semibold text-heading">Venue details</h3>
+        <h2 className="text-sm font-semibold text-heading">Venue details</h2>
         <p className="mt-1 text-sm text-muted">
           Tell us which venue to review. Photos and access details are optional.
         </p>
@@ -180,18 +180,6 @@ export function SubmitVenueForm({
       </label>
 
       <label className="grid gap-1 text-sm font-semibold text-heading">
-        Access features for your listing
-        <textarea
-          name="features"
-          rows={4}
-          value={features}
-          onChange={(event) => setFeatures(event.target.value)}
-          className="form-input px-3 py-2 font-normal"
-          placeholder="Optional: entrances, routes, toilets, parking, or other details you know."
-        />
-      </label>
-
-      <label className="grid gap-1 text-sm font-semibold text-heading">
         Do you own or manage this venue?
         <select
           name="relationship"
@@ -238,8 +226,27 @@ export function SubmitVenueForm({
 
       <details id="quick-scan">
         <summary className="min-h-11 cursor-pointer py-2 font-semibold">
-          Optional: add photos with Quick Feature Scan
+          Add access details or photos (optional)
         </summary>
+        <p className="mb-3 text-sm">
+          If you manage this venue,{" "}
+          <a href="/for-venues/photo-guide" className="underline">
+            see which photos help
+          </a>
+          . Leave uncertain details blank.
+        </p>
+        <label className="grid gap-1 text-sm font-semibold text-heading">
+          Access features for your listing
+          <textarea
+            name="features"
+            rows={4}
+            value={features}
+            onChange={(event) => setFeatures(event.target.value)}
+            className="form-input px-3 py-2 font-normal"
+            placeholder="Optional: entrances, routes, toilets, parking, or other details you know."
+          />
+        </label>
+
         <VenuePhotoScan onScanComplete={onScanComplete} disabled={submitting} />
       </details>
 
@@ -249,7 +256,7 @@ export function SubmitVenueForm({
         </p>
       ) : null}
       <Button type="submit" disabled={submitting}>
-        {submitting ? "Sending…" : "Submit your venue (beta)"}
+        {submitting ? "Sending…" : "Send to Access Stamp"}
       </Button>
     </form>
   );

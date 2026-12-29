@@ -10,6 +10,7 @@ export function HelpCardDownloadDocumentView({
   document: HelpCardDownloadDocument;
   forPrint?: boolean;
 }) {
+  const Title = forPrint ? "h2" : "h1";
   const qr = qrMatrixToSvg(createQrMatrix(document.liveUrl));
 
   return (
@@ -26,7 +27,7 @@ export function HelpCardDownloadDocumentView({
         <p className="help-card-document__badge">Help card</p>
       </header>
 
-      <h1 className="help-card-document__title">{document.title}</h1>
+      <Title className="help-card-document__title">{document.title}</Title>
 
       <section className="help-card-section">
         <h2>Use this when</h2>

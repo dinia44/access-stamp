@@ -1,3 +1,4 @@
+import { AccessExample } from "@/components/access-example";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container } from "@/components/container";
@@ -27,6 +28,7 @@ export default function MethodologyPage() {
           <h1 className="font-[family-name:var(--font-heading)] text-4xl font-medium tracking-[-0.03em] sm:text-5xl">
             How Access Stamp information works
           </h1>
+          <AccessExample />
           <p className="text-base leading-7 text-[#435e54] sm:text-lg">
             How we record venue access information, label sources, show
             unknowns, and handle corrections. Version {METHODOLOGY_VERSION} —
