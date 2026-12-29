@@ -632,6 +632,9 @@ main article :where(p, li, pre) {
   font-weight: 650;
   overflow-wrap: anywhere;
 }
+.topic-index a > span[aria-hidden] {
+  flex: none;
+}
 .topic-index small {
   display: block;
   margin-top: 0.3rem;

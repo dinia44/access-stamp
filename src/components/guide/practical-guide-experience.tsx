@@ -395,9 +395,11 @@ export function PracticalGuideExperience({
               <h3 className="font-semibold text-[var(--color-ink)]">
                 {template.title}
               </h3>
-              <p className="mt-1 text-sm text-[var(--color-text-muted)]">
-                {template.useWhen}
-              </p>
+              {template.useWhen && (
+                <p className="mt-1 text-sm text-[var(--color-text-muted)]">
+                  {template.useWhen}
+                </p>
+              )}
               <pre className="mt-3 whitespace-pre-wrap [overflow-wrap:anywhere] rounded-[var(--radius-md)] bg-[var(--color-surface-subtle)] p-4 font-sans text-sm leading-7">
                 {template.body}
               </pre>

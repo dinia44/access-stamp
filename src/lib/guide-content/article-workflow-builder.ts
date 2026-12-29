@@ -137,8 +137,7 @@ function templatesFromSections(
       if (next?.type === "pre" && next.text.trim()) {
         templates.push({
           title: section.text,
-          useWhen:
-            "When you need wording you can copy and adapt for email, letter, or conversation.",
+          useWhen: "",
           body: next.text.trim(),
         });
       }
@@ -149,8 +148,7 @@ function templatesFromSections(
   if (oneSentence && !templates.some((t) => t.body === oneSentence)) {
     templates.push({
       title: "Example wording you can adapt",
-      useWhen:
-        "When contacting a service, council, employer, or provider in writing.",
+      useWhen: "",
       body: oneSentence,
     });
   }
