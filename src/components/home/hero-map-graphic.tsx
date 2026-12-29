@@ -26,7 +26,7 @@ const FEATURE_LABELS: Record<string, string> = {
 function CollagePhoto({ src, alt, className }: { src: string; alt: string; className?: string }) {
   return (
     <div
-      className={`relative overflow-hidden rounded-[16px] border-[4px] border-white bg-[#FFF3E8] shadow-[0_12px_32px_-16px_rgba(16,33,32,0.28)] ${className ?? ""}`}
+      className={`relative overflow-hidden rounded-[16px] border-[4px] border-white bg-[#e2f1e9] shadow-[0_12px_32px_-16px_rgba(16,33,32,0.28)] ${className ?? ""}`}
     >
       <Image
         src={heroCollageImageUrl(src)}
@@ -84,48 +84,48 @@ export function PlatformHeroGraphic() {
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-5 xl:gap-6">
           <div className="relative w-full min-w-0 lg:max-w-[400px]">
             <article
-              className="rounded-[24px] border border-[#F1D8C7] bg-white p-6 shadow-[0_20px_48px_-24px_rgba(240,74,22,0.16)] sm:p-7 xl:p-8"
+              className="rounded-[24px] border border-[#9abab0] bg-white p-6 shadow-[0_20px_48px_-24px_rgba(7,72,60,0.16)] sm:p-7 xl:p-8"
               aria-label={`Sample access report for ${venue.name}`}
             >
               <div className="flex items-start gap-4 sm:gap-5">
                 <div className="min-w-0 flex-1 pt-1">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#C8430F]">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#07483c]">
                     Access report
                   </p>
-                  <h3 className="mt-1.5 text-lg font-bold tracking-[-0.02em] text-[#13201F] xl:text-xl">
+                  <h3 className="mt-1.5 text-lg font-bold tracking-[-0.02em] text-[#092e28] xl:text-xl">
                     {venue.name}
                   </h3>
-                  <p className="mt-1 text-sm leading-6 text-[#5E6A66]">{venue.town}</p>
+                  <p className="mt-1 text-sm leading-6 text-[#435e54]">{venue.town}</p>
                   <Link
                     href={listingHref}
-                    className="mt-2.5 inline-flex text-xs font-semibold text-[#C8430F] underline-offset-2 transition-colors hover:text-[#A3360C] hover:underline"
+                    className="mt-2.5 inline-flex text-xs font-semibold text-[#07483c] underline-offset-2 transition-colors hover:text-[#A3360C] hover:underline"
                   >
                     View listing
                   </Link>
                 </div>
               </div>
 
-              <ul className="mt-5 divide-y divide-[#F1D8C7] border-y border-[#F1D8C7] sm:mt-6">
+              <ul className="mt-5 divide-y divide-[#9abab0] border-y border-[#9abab0] sm:mt-6">
                 {reportFeatures.map(({ label, value }) => (
                   <li key={label} className="flex items-center justify-between gap-4 py-2.5 first:pt-3 last:pb-3 sm:py-3">
-                    <span className="flex min-w-0 items-center gap-2.5 text-sm text-[#2A3836]">
-                      <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#EFF3E7] text-[#5F7444]">
+                    <span className="flex min-w-0 items-center gap-2.5 text-sm text-[#092e28]">
+                      <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#e2f1e9] text-[#07483c]">
                         <CheckIcon className="h-3 w-3" />
                       </span>
                       {label}
                     </span>
-                    <span className="shrink-0 text-sm font-semibold text-[#13201F]">{value}</span>
+                    <span className="shrink-0 text-sm font-semibold text-[#092e28]">{value}</span>
                   </li>
                 ))}
               </ul>
 
-              <p className="mt-4 text-xs text-[#76808F]">
+              <p className="mt-4 text-xs text-[#435e54]">
                 Example report — demonstration data
               </p>
 
               <Link
                 href={listingHref}
-                className="mt-5 inline-flex h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#EF5B25] text-sm font-semibold text-white shadow-sm shadow-[rgba(122,80,48,0.2)] transition-all duration-200 hover:bg-[#D93E10] sm:mt-6 sm:h-[52px]"
+                className="mt-5 inline-flex h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#07483c] text-sm font-semibold text-white shadow-sm shadow-[rgba(122,80,48,0.2)] transition-all duration-200 hover:bg-[#07483c] sm:mt-6 sm:h-[52px]"
               >
                 Full report
                 <span aria-hidden>→</span>

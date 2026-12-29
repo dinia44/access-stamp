@@ -43,7 +43,6 @@ export function AccessNeedsProfilerTool() {
   const [supportNeeded, setSupportNeeded] = useState("");
   const [alreadyTried, setAlreadyTried] = useState("");
   const [outputType, setOutputType] = useState<ProfilerOutputType>("action plan");
-  const [conditionOrNeeds, setConditionOrNeeds] = useState("");
   const [urgency, setUrgency] = useState("");
 
   async function onSubmit(e: React.FormEvent) {
@@ -54,7 +53,6 @@ export function AccessNeedsProfilerTool() {
       supportNeeded,
       alreadyTried,
       outputType,
-      conditionOrNeeds: conditionOrNeeds || undefined,
       urgency: urgency || undefined,
     });
     resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -145,9 +143,7 @@ export function AccessNeedsProfilerTool() {
             options={OUTPUT_TYPES.map((t) => ({ value: t, label: t.charAt(0).toUpperCase() + t.slice(1) }))}
           />
         </ToolkitField>
-        <ToolkitField label="Condition or access needs (optional)" htmlFor="conditionOrNeeds">
-          <ToolkitTextarea id="conditionOrNeeds" value={conditionOrNeeds} onChange={setConditionOrNeeds} rows={2} />
-        </ToolkitField>
+
         <ToolkitField label="Urgency (optional)" htmlFor="urgency" hint="e.g. appointment next week, rent due, hospital discharge">
           <ToolkitTextarea id="urgency" value={urgency} onChange={setUrgency} rows={2} />
         </ToolkitField>

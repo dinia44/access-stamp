@@ -23,8 +23,9 @@ for (const width of [1280, 390]) {
 
 test("venue report preserves search, filters, view, sort and result position", async ({ page }) => {
   await page.goto("/venue-finder?q=cafe&location=Manchester&filters=Step-free%20entrance&sort=Evidence%20confidence&view=list");
-  await page.getByRole("link", { name: "View report for Gallery Café", exact: true }).click();
+  await page.getByRole("link", { name: "View access details for Gallery Café", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Gallery Café", exact: true })).toBeVisible();
+  expect(new URL(page.url()).search).toBe("");
   await page.getByRole("link", { name: "Back to search →", exact: true }).click();
   await expect(page.getByRole("textbox", { name: "Venue name or category" })).toHaveValue("cafe");
   await expect(page.getByRole("textbox", { name: "Town or postcode" })).toHaveValue("Manchester");
@@ -41,5 +42,5 @@ test("fit result names the toilet barrier and does not claim demo evidence is au
   await expect(page.getByText("Toilet door: 80 cm — insufficient clearance including allowance.", { exact: true })).toBeVisible();
   await expect(page.getByText("Medium confidence", { exact: true })).toHaveCount(0);
   await expect(page.getByText("audited measurements", { exact: true })).toHaveCount(0);
-  await expect(page.getByText("5 to confirm", { exact: true })).toBeVisible();
+  await expect(page.getByText("10 to confirm", { exact: true })).toBeVisible();
 });

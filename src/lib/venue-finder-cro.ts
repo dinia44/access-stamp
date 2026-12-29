@@ -21,7 +21,9 @@ export const VENUE_FINDER_FILTER_GROUPS: VenueFilterGroup[] = [
     title: "Mobility",
     filters: [
       { label: "Step-free entrance", key: "Step-free entrance" },
-      { label: "Wheelchair access", key: "__wheelchair_access" },
+      { label: "Step-free route", key: "__wheelchair_access" },
+      { label: "Turning space 150 cm or more", key: "Turning space (150cm+)" },
+      { label: "Drop-off nearby", key: "Drop-off nearby" },
       { label: "Lift available", key: "Lift access" },
     ],
   },
@@ -30,7 +32,7 @@ export const VENUE_FINDER_FILTER_GROUPS: VenueFilterGroup[] = [
     filters: [
       { label: "Accessible toilet", key: "Accessible toilet" },
       { label: "Blue Badge parking", key: "Nearby Blue Badge parking" },
-      { label: "Seating available", key: "__seating_available" },
+      { label: "Wheelchair seating", key: "__seating_available" },
     ],
   },
   {
@@ -38,7 +40,7 @@ export const VENUE_FINDER_FILTER_GROUPS: VenueFilterGroup[] = [
     filters: [
       { label: "Quiet space", key: "Quiet environment" },
       { label: "Hearing loop", key: "__hearing_loop" },
-      { label: "Staff assistance", key: "Staff disability awareness" },
+      { label: "Staff assistance", key: "Staff assistance" },
     ],
   },
 ];
@@ -46,10 +48,10 @@ export const VENUE_FINDER_FILTER_GROUPS: VenueFilterGroup[] = [
 export const VENUE_FINDER_QUICK_FILTERS: VenueFilterChip[] = [
   { label: "Step-free entrance", key: "Step-free entrance" },
   { label: "Accessible toilet", key: "Accessible toilet" },
-  { label: "Parking/drop-off", key: "Nearby Blue Badge parking" },
+  { label: "Blue Badge parking", key: "Nearby Blue Badge parking" },
   { label: "Wider doorway", key: "Wide doorways (80cm+)" },
   { label: "Quiet space", key: "Quiet environment" },
-  { label: "Staff assistance", key: "Staff disability awareness" },
+  { label: "Staff assistance", key: "Staff assistance" },
   { label: "Wheelchair seating", key: "__seating_available" },
 ];
 
@@ -75,7 +77,7 @@ export const VF_BG_SOFT = "bg-background-2";
 export const VF_BG_TRUST = "bg-verified-pale";
 export const VF_BORDER = "border-border";
 
-export const VF_INPUT = `h-16 min-h-[44px] w-full rounded-2xl border border-border bg-card px-5 text-base text-heading placeholder:text-muted/80 transition-all duration-200 focus:border-[var(--color-primary)] focus:outline-none focus:ring-4 focus:ring-[var(--color-primary)]/15 ${SITE_FOCUS}`;
+export const VF_INPUT = `h-16 min-h-[44px] w-full rounded-lg border border-border bg-card px-5 text-base text-heading placeholder:text-muted/80 transition-all duration-200 focus:border-[var(--color-primary)] focus:outline-none focus:ring-4 focus:ring-[var(--color-primary)]/15 ${SITE_FOCUS}`;
 
 export const VF_BTN_PRIMARY = SITE_BTN_PRIMARY;
 
@@ -102,7 +104,7 @@ export function getAccessScorePresentation(score: number | null): {
     return {
       label: "Not published",
       formatted: "Score not published",
-      textColor: "#76808F",
+      textColor: "#435e54",
       backgroundColor: "#F3F4F6",
       badgeClass: "font-semibold",
     };

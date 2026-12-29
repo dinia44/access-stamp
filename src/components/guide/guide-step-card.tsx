@@ -15,10 +15,10 @@ type GuideStepCardProps = {
 function StatusBadge({ label, status }: { label: string; status: GuideStep["status"] }) {
   const tone =
     status === "completed"
-      ? "bg-[#EDF7ED] text-[#2F7D32] ring-[#C8E6C9]"
+      ? "bg-[#e2f1e9] text-[#2F7D32] ring-[#C8E6C9]"
       : status === "active"
-        ? "bg-[#FFE2D3] text-[#D93E10] ring-[#F1D8C7]"
-        : "bg-[#FFF3E8] text-[#5E6A66] ring-[#F1D8C7]";
+        ? "bg-[#cff6e1] text-[#07483c] ring-[#9abab0]"
+        : "bg-[#e2f1e9] text-[#435e54] ring-[#9abab0]";
 
   return (
     <span className={cn("inline-flex rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ring-1", tone)}>
@@ -41,16 +41,16 @@ export function GuideStepCard({ step, expanded, onToggle, onAskAi }: GuideStepCa
         aria-controls={panelId}
         aria-label={accessibleName}
         onClick={onToggle}
-        className="flex w-full min-h-[88px] items-start gap-4 rounded-2xl border border-[#F1D8C7] bg-white px-4 py-4 text-left shadow-[var(--shadow-soft)] transition-all hover:border-[#E8C4A8] hover:shadow-md focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#F04A16] focus-visible:outline-offset-2 sm:items-center sm:px-5"
+        className="flex w-full min-h-[88px] items-start gap-4 rounded-lg border border-[#9abab0] bg-white px-4 py-4 text-left shadow-[var(--shadow-soft)] transition-all hover:border-[#627d71] hover:shadow-md focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#07483c] focus-visible:outline-offset-2 sm:items-center sm:px-5"
       >
         <span
           className={cn(
             "flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-bold",
             step.status === "completed"
-              ? "bg-[#EDF7ED] text-[#2F7D32]"
+              ? "bg-[#e2f1e9] text-[#2F7D32]"
               : step.status === "active"
-                ? "bg-[#F04A16] text-white"
-                : "border-2 border-[#E8C4A8] bg-white text-muted",
+                ? "bg-[#07483c] text-white"
+                : "border-2 border-[#627d71] bg-white text-muted",
           )}
           aria-hidden
         >
@@ -73,8 +73,8 @@ export function GuideStepCard({ step, expanded, onToggle, onAskAi }: GuideStepCa
   return (
     <article
       className={cn(
-        "overflow-hidden rounded-2xl border bg-white shadow-[var(--shadow-soft)]",
-        step.status === "active" ? "border-[#E8C4A8] shadow-md" : "border-[#F1D8C7]",
+        "overflow-hidden rounded-lg border bg-white shadow-[var(--shadow-soft)]",
+        step.status === "active" ? "border-[#627d71] shadow-md" : "border-[#9abab0]",
       )}
     >
       <button
@@ -84,16 +84,16 @@ export function GuideStepCard({ step, expanded, onToggle, onAskAi }: GuideStepCa
         aria-controls={panelId}
         aria-label={accessibleName}
         onClick={onToggle}
-        className="flex w-full items-start gap-3 border-b border-[#F1D8C7] px-5 py-4 text-left transition-colors hover:bg-[#FFF8F1]/60 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#F04A16] focus-visible:outline-offset-[-2px] sm:px-6"
+        className="flex w-full items-start gap-3 border-b border-[#9abab0] px-5 py-4 text-left transition-colors hover:bg-[#f1f7f3]/60 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#07483c] focus-visible:outline-offset-[-2px] sm:px-6"
       >
         <span
           className={cn(
             "flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-bold",
             step.status === "active"
-              ? "bg-[#F04A16] text-white"
+              ? "bg-[#07483c] text-white"
               : step.status === "completed"
-                ? "bg-[#EDF7ED] text-[#2F7D32]"
-                : "border-2 border-[#E8C4A8] text-muted",
+                ? "bg-[#e2f1e9] text-[#2F7D32]"
+                : "border-2 border-[#627d71] text-muted",
           )}
           aria-hidden
         >
@@ -123,7 +123,7 @@ export function GuideStepCard({ step, expanded, onToggle, onAskAi }: GuideStepCa
           <ul className="mt-3 space-y-2">
             {content.whatThisMeans.map((item) => (
               <li key={item} className="flex items-start gap-2 text-sm leading-6 text-text">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#F04A16]" aria-hidden />
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#07483c]" aria-hidden />
                 {item}
               </li>
             ))}
@@ -145,7 +145,7 @@ export function GuideStepCard({ step, expanded, onToggle, onAskAi }: GuideStepCa
             <ul className="mt-3 space-y-2">
               {section.items.map((item) => (
                 <li key={item} className="flex items-start gap-2 text-sm leading-6 text-text">
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#59682A]" aria-hidden />
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#07483c]" aria-hidden />
                   {item}
                 </li>
               ))}
@@ -155,7 +155,7 @@ export function GuideStepCard({ step, expanded, onToggle, onAskAi }: GuideStepCa
 
         <section
           aria-labelledby={`${step.id}-example`}
-          className="rounded-2xl border border-[#F1D8C7] bg-[#FFFDF9] p-4"
+          className="rounded-lg border border-[#9abab0] bg-[#FFFDF9] p-4"
         >
           <h3 id={`${step.id}-example`} className="text-sm font-bold text-heading">
             {content.exampleLabel ?? "Example"}
@@ -163,7 +163,7 @@ export function GuideStepCard({ step, expanded, onToggle, onAskAi }: GuideStepCa
           <p className="mt-2 whitespace-pre-wrap text-sm leading-7 text-text">{content.example}</p>
         </section>
 
-        <div className="flex flex-col gap-3 rounded-2xl border border-[#F5E6B8] bg-[#FFFBEB] px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 rounded-lg border border-[#F5E6B8] bg-[#FFFBEB] px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm leading-6 text-[#78350F]">
             <span className="font-bold text-[#92400E]">Ask the AI: </span>
             {content.aiPrompt}

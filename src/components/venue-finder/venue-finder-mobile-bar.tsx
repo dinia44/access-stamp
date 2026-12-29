@@ -17,7 +17,7 @@ export function VenueFinderMobileBar({ onOpenChange, filterCount, onSearch }: Pr
       <div className="mx-auto flex max-w-7xl gap-2 px-4 py-3">
         <button
           type="button"
-          className="inline-flex min-h-11 flex-1 items-center justify-center rounded-2xl border border-border bg-card px-4 text-sm font-semibold text-heading shadow-sm"
+          className="inline-flex min-h-11 flex-1 items-center justify-center rounded-lg border border-border bg-card px-4 text-sm font-semibold text-heading shadow-sm"
           onClick={() => onOpenChange(true)}
           aria-controls="vf-filter-drawer-title"
         >

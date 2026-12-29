@@ -29,7 +29,7 @@ export default function ReasonableAdjustmentsFullGuidePage() {
   const title = getGuideFullGuideTitle(markdown);
 
   return (
-    <div className="bg-[#FFF8F1] print:bg-white">
+    <div className="bg-[#f1f7f3] print:bg-white">
       <SetChatContext
         page={{
           kind: "advice-article",

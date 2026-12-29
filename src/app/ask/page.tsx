@@ -5,7 +5,7 @@ import { getAdviceArticleBySlug } from "@/lib/content/advice";
 import { buildPageMetadata } from "@/lib/seo/page-metadata";
 
 export const metadata = buildPageMetadata({
-  title: "Ask Access Stamp",
+  title: "Ask a question",
   description:
     "Turn your situation into practical next steps using Access Stamp guides.",
   path: "/ask",
@@ -45,13 +45,14 @@ export default async function AskPage({
   const { guide, mode } = await searchParams;
   const article = typeof guide === "string" ? await getAdviceArticleBySlug(guide) : undefined;
   const resolvedMode: AskMode = ASK_MODES.includes(mode as AskMode) ? (mode as AskMode) : "personalise";
-  const copy = MODE_COPY[resolvedMode];
+  const copy = article ? MODE_COPY[resolvedMode] : { eyebrow: "Ask Access Stamp", title: "What do you need help with?", description: "Name the topic and choose your UK nation to find relevant guide extracts. Leave out personal details." };
 
   return (
     <Container className="max-w-3xl py-12">
       <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[var(--color-brand)]">{copy.eyebrow}</p>
       <h1 className="mt-2 font-[family-name:var(--font-heading)] text-4xl font-medium tracking-[-0.03em] text-[var(--color-ink)] sm:text-5xl">{copy.title}</h1>
       <p className="my-5 max-w-2xl text-lg leading-8 text-[var(--color-text-muted)]">{copy.description}</p>
+      <Link className="mb-5 inline-block underline" href="/ai-toolkit/venue-questions">Asking a venue? Write a message on this device</Link>
       <AskForm guideSlug={article?.slug} guideTitle={article?.title} mode={resolvedMode} />
       <p className="mt-8 text-sm text-[var(--color-text-muted)]">
         <Link href="/advice" className="font-semibold text-[var(--color-brand)] hover:underline">

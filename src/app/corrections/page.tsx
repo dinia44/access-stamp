@@ -1,3 +1,4 @@
+import {getVenueBySlug} from "@/data/venues";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
@@ -8,7 +9,11 @@ import { staticPageMetadata } from "@/lib/seo/static-pages";
 
 export const metadata: Metadata = staticPageMetadata("corrections");
 
-export default function CorrectionsPage() {
+export default async function CorrectionsPage({searchParams}:{searchParams:Promise<{venue?:string}>}) {
+  const {venue} = await searchParams;
+  const listing = typeof venue === "string" ? getVenueBySlug(venue) : undefined;
+  const subject = "Venue correction" + (listing ? " • " + listing.name : "");
+  const message = ["Venue: " + (listing?.name ?? ""), "Location: " + (listing?.town ?? ""), "Feature or opening: ", "Date checked: ", "Correction and evidence: ", "Please confirm receipt and send a reference."].join("\n");
   return (
     <Container className="py-12 md:py-16">
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Corrections" }]} />
@@ -20,7 +25,8 @@ export default function CorrectionsPage() {
           </p>
         </header>
 
-        <section className="space-y-4 rounded-2xl border border-border bg-card p-6">
+        <section className="space-y-4 rounded-lg border border-border bg-card p-6">
+          {listing && <p className="font-bold">Correcting {listing.name} · {listing.town}</p>}
           <h2 className="text-xl font-semibold text-heading">Who can submit a correction</h2>
           <ul className="list-disc space-y-2 pl-5 text-sm leading-6 text-muted">
             <li>Venue owners or managers updating access details</li>
@@ -29,7 +35,7 @@ export default function CorrectionsPage() {
           </ul>
         </section>
 
-        <section className="space-y-4 rounded-2xl border border-border bg-card p-6">
+        <section className="space-y-4 rounded-lg border border-border bg-card p-6">
           <h2 className="text-xl font-semibold text-heading">What to include</h2>
           <ul className="list-disc space-y-2 pl-5 text-sm leading-6 text-muted">
             <li>Venue name and location</li>
@@ -39,18 +45,19 @@ export default function CorrectionsPage() {
           </ul>
         </section>
 
-        <section className="space-y-4 rounded-2xl border border-border bg-card p-6">
+        <section className="space-y-4 rounded-lg border border-border bg-card p-6">
           <h2 className="text-xl font-semibold text-heading">How to submit</h2>
           <p className="text-sm leading-6 text-muted">
             Email us with the subject line <strong className="text-heading">Venue correction</strong> or use the report
             link on any venue page. We review submissions against our{" "}
-            <Link href="/methodology" className="font-semibold text-[#C8430F] hover:underline">
+            <Link href="/methodology" className="font-semibold text-[#07483c] hover:underline">
               methodology
             </Link>
             .
           </p>
+          <p>This opens an email draft. Send it from your email app and keep the sent copy until the team acknowledges it. Opening the draft does not submit a correction.</p>
           <div className="flex flex-wrap gap-3">
-            <ButtonLink href={`mailto:${CONTACT_EMAIL}?subject=Venue%20correction`}>Email a correction</ButtonLink>
+            <ButtonLink href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`}>Email a correction</ButtonLink>
             <ButtonLink href="/submit-venue" variant="secondary">
               Submit a new venue
             </ButtonLink>

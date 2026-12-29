@@ -44,7 +44,7 @@ export function ToolkitToolShell({
         </FadeIn>
 
         <p className="mt-6 text-sm text-muted">
-          Avoid sharing information we don’t need to know.{" "}
+          Use placeholders for names and contact details. Leave out diagnoses and identifying documents. Submitted text goes to Access Stamp and may be processed by OpenAI outside the UK.{" "}
           <Link href="/legal/privacy" className="underline">
             Read our Privacy Policy
           </Link>
@@ -73,7 +73,7 @@ export function ToolkitToolShell({
                 ) : null}
                 <Link
                   href="/ai-toolkit"
-                  className="inline-flex min-h-[44px] items-center justify-center rounded-2xl px-4 text-sm font-semibold text-blue transition-colors hover:bg-blue-pale"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-lg px-4 text-sm font-semibold text-blue transition-colors hover:bg-blue-pale"
                 >
                   All tools
                 </Link>

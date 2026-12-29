@@ -30,7 +30,7 @@ export function VenueFinderAiCard({ prefill }: Props) {
         Describe your access needs and get personalised venue suggestions.
       </p>
 
-      <div className="mt-4 rounded-2xl bg-card p-4 text-sm leading-6 text-muted">
+      <div className="mt-4 rounded-lg bg-card p-4 text-sm leading-6 text-muted">
         {defaultPrefill}
       </div>
 

@@ -30,8 +30,8 @@ export function FounderStory() {
       <div className="grid gap-10 md:grid-cols-1 md:items-start md:gap-12 lg:gap-16">
         <div className="founder-copy space-y-6">
           <div className="space-y-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#59682A]">Founder-led platform</p>
-            <p className="text-lg font-semibold text-[#13201F]">Allister Diniz · Founder, Access Stamp</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#07483c]">Founder-led platform</p>
+            <p className="text-lg font-semibold text-[#092e28]">Allister Diniz · Founder, Access Stamp</p>
             <h3 className={ABOUT_H2}>
               Built from lived experience, not box-ticking.
             </h3>
@@ -41,7 +41,7 @@ export function FounderStory() {
               layout, staff awareness, pressure care, emergency planning, and knowing what to expect before you risk the
               journey.
             </p>
-            <p className="text-[1rem] leading-[1.7] text-[#5E6A66]">
+            <p className="text-[1rem] leading-[1.7] text-[#435e54]">
               Vague &ldquo;wheelchair accessible&rdquo; claims are not enough. Access Stamp exists because disabled
               people are often expected to discover access barriers alone — at the doorway, in the toilet, at work, or
               on the phone before an appointment. We show practical detail, label what is unknown, and help venues
@@ -55,7 +55,7 @@ export function FounderStory() {
           >
             {CREDIBILITY_CHIPS.map((chip) => (
               <li key={chip}>
-                <span className="inline-flex rounded-full border border-[#E2D4EC] bg-white/80 px-3.5 py-1.5 text-sm font-medium text-[#13201F] shadow-[0_8px_20px_-16px_rgba(89,56,120,0.35)]">
+                <span className="inline-flex rounded-full border border-[#E2D4EC] bg-white/80 px-3.5 py-1.5 text-sm font-medium text-[#092e28] shadow-[0_8px_20px_-16px_rgba(89,56,120,0.35)]">
                   {chip}
                 </span>
               </li>
@@ -72,11 +72,11 @@ export function FounderStory() {
             >
               <p
                 id="founder-insight-heading"
-                className="text-xs font-semibold uppercase tracking-[0.12em] text-[#59682A]"
+                className="text-xs font-semibold uppercase tracking-[0.12em] text-[#07483c]"
               >
                 Founder insight
               </p>
-              <p className="mt-3 text-[1rem] leading-[1.7] text-[#13201F]">
+              <p className="mt-3 text-[1rem] leading-[1.7] text-[#092e28]">
                 Access is rarely one thing. It is the route, the chair, the cushion, the transfer, the toilet, the
                 support, the risk plan, and the information someone has before they leave.
               </p>

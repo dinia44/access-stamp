@@ -13,7 +13,7 @@ function isValidHttpUrl(value: string): boolean {
 
 export function getSiteUrl(): string {
   const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  if (raw && isValidHttpUrl(raw)) return raw.replace(/\/$/, "");
+  if (raw && isValidHttpUrl(raw) && !new URL(raw).hostname.endsWith(".vercel.app")) return new URL(raw).origin;
   return DEFAULT_SITE_URL.replace(/\/$/, "");
 }
 

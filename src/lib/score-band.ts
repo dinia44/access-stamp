@@ -8,7 +8,7 @@ export type ScoreBandStyle = {
 };
 
 const BAND_STYLES: Record<ScoreBandLabel, Omit<ScoreBandStyle, "label">> = {
-  "Excellent access": { text: "#5F7444", background: "#EFF3E7" },
+  "Excellent access": { text: "#07483c", background: "#e2f1e9" },
   "Good access": { text: "#C07F1F", background: "#FBF0DC" },
   "Limited access": { text: "#B0512E", background: "#F8E8E0" },
 };

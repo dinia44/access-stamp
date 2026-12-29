@@ -18,7 +18,7 @@ export function SensitiveDataNotice({ requireAcknowledgement = false, onAcknowle
   }
 
   return (
-    <aside className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-950">
+    <aside className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-950">
       <h2 className="font-semibold">Protect your personal information</h2>
       <p className="mt-2">{SENSITIVE_DATA_NOTICE}</p>
       <p className="mt-2 text-xs text-amber-900">

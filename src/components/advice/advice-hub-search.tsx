@@ -270,7 +270,11 @@ export function AdviceHubSearch({ articles }: AdviceHubSearchProps) {
             </ul>
           ) : (
             <p className="text-sm leading-6 text-[var(--color-text-muted)]">
-              No guides match yet — try a benefit name or topic, or clear filters and browse below.
+              No matching guides for this search. We leave out guides with unconfirmed coverage when you choose a nation.
+              {nation === "Scotland" && /ehc|education|school|send/i.test(query) && <a className="block py-3 underline" href="https://www.mygov.scot/school-dispute-additional-needs">Scotland • Additional support for learning</a>}
+              {nation === "Wales" && /ehc|education|school|send/i.test(query) && <a className="block py-3 underline" href="https://www.gov.wales/additional-learning-needs-aln-decision-making-and-communication-html">Wales • Additional learning needs</a>}
+              {nation === "Northern Ireland" && /ehc|education|school|send/i.test(query) && <a className="block py-3 underline" href="https://send.eani.org.uk/">Northern Ireland • Special educational needs</a>}
+              {nation === "Scotland" && /pip|personal independence/i.test(query) && <a className="block py-3 underline" href="https://www.mygov.scot/adult-disability-payment/how-to-apply">Scotland • Adult Disability Payment</a>}
             </p>
           )}
 

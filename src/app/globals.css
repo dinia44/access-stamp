@@ -2,31 +2,25 @@
 @import "../styles/tokens.css";
 @import "../styles/motion.css";
 @import "../styles/hero-finder.css";
+@import "../styles/door-to-table.css";
 
-/*
- * Access Stamp — Warm Evidence design system
- * Cream canvas · orange actions · sage trust · honest status colours
- */
+/* Door to table. Shared colours across the guide, search, tools and venue templates. */
 :root {
   color-scheme: light;
-
-  /* Foundations (OKLCH) */
-  --color-canvas: oklch(98% 0.018 80);
-  --color-surface: oklch(100% 0 0);
-  --color-surface-subtle: oklch(95% 0.025 80);
-  --color-border: oklch(87% 0.02 80);
-
-  /* Typography */
-  --color-ink: oklch(24% 0.025 185);
-  --color-text-muted: oklch(46% 0.025 185);
-
-  /* Brand action — bright accent for decoration; accessible rust for functional UI */
-  --color-brand-accent: oklch(56% 0.20 35);
-  --color-brand: #b83a12;
-  --color-brand-hover: #9a2f0e;
-  --color-brand-pressed: #7f270c;
-  --color-brand-soft: oklch(94% 0.035 35);
-
+  --font-heading: "Space Grotesk Variable", sans-serif;
+  --font-body: "DM Sans Variable", sans-serif;
+  --color-canvas: #f1f7f3;
+  --color-surface: #fff;
+  --color-surface-subtle: #e2f1e9;
+  --color-border: #afc7ba;
+  --color-ink: #092e28;
+  --color-text-muted: #435e54;
+  --color-brand-accent: #086148;
+  --color-brand: #07483c;
+  --color-brand-hover: #093c33;
+  --color-brand-pressed: #092e28;
+  --color-brand-soft: #cff6e1;
+  --mint: #89efc1;
   /* Confirmed evidence / trust */
   --color-trust: oklch(42% 0.09 145);
   --color-trust-soft: oklch(94% 0.04 145);
@@ -56,9 +50,9 @@
   --space-7: 4rem;
   --space-8: 6rem;
 
-  --radius-sm: 0.5rem;
-  --radius-md: 1rem;
-  --radius-lg: 1.5rem;
+  --radius-sm: 0.2rem;
+  --radius-md: 0.35rem;
+  --radius-lg: 0.6rem;
   --radius-pill: 999px;
 
   /* Legacy aliases — keep existing classnames working */
@@ -73,7 +67,7 @@
   --color-secondary: var(--color-trust);
   --color-secondary-hover: oklch(36% 0.08 145);
   --color-success: var(--color-trust);
-  --color-footer: oklch(18% 0.03 185);
+  --color-footer: #092e28;
 
   /* Venue finder legend tokens */
   --vf-teal: var(--color-trust);
@@ -91,7 +85,7 @@
 
   --color-navy: var(--color-ink);
   --color-card: var(--color-surface);
-  --color-border-mid: oklch(82% 0.03 70);
+  --color-border-mid: #627d71;
   --color-accent: var(--color-trust);
   --color-gold: oklch(72% 0.12 85);
   --color-verified: var(--color-trust);
@@ -99,7 +93,7 @@
 
   --background: var(--color-canvas);
   --background-2: var(--color-surface-subtle);
-  --background-3: oklch(96% 0.03 70);
+  --background-3: #e4f3ec;
   --card: var(--color-surface);
   --heading: var(--color-ink);
   --text: oklch(32% 0.02 185);
@@ -149,7 +143,7 @@
   --color-primary-hover: var(--color-primary-hover);
   --color-warning: var(--color-warning);
   --font-sans: var(--font-body);
-  --font-heading: var(--font-body);
+
 }
 
 html,
@@ -196,7 +190,8 @@ body[data-high-contrast="on"] {
 }
 
 ::selection {
-  background: rgba(240, 74, 22, 0.18);
+  color: #092e28;
+  background: #a6ffcf;
 }
 
 svg[data-as-icon="true"] {
@@ -215,13 +210,6 @@ svg[data-as-icon="true"] {
 :target,
 [id] {
   scroll-margin-top: 6.5rem;
-}
-
-/* Keep the persistent accessibility control clear of venue-finder actions. */
-@media (max-width: 1023px) {
-  body:has(.vf-page) .site-utility-dock {
-    bottom: calc(max(1rem, env(safe-area-inset-bottom, 0px)) + 5rem) !important;
-  }
 }
 
 .form-input {
@@ -293,7 +281,7 @@ svg[data-as-icon="true"] {
 }
 
 .premium-section-hero {
-  background: linear-gradient(180deg, #ffe8d6 0%, #fff8f1 55%, #fff3e8 100%);
+  background: linear-gradient(180deg, #e2f1e9 0%, #f1f7f3 55%, #e2f1e9 100%);
 }
 
 .premium-section-alt {
@@ -322,12 +310,12 @@ svg[data-as-icon="true"] {
 .nav-header {
   background: rgba(255, 248, 241, 0.92);
   border-bottom: 1px solid var(--color-border);
-  box-shadow: 0 1px 0 rgba(240, 74, 22, 0.04);
+  box-shadow: 0 1px 0 rgba(7, 72, 60, 0.04);
   backdrop-filter: blur(14px);
 }
 
 .footer-brand {
-  background: linear-gradient(180deg, #102120 0%, #0a1615 100%);
+  background: #092e28;
   border-top: 1px solid color-mix(in srgb, var(--color-primary) 25%, transparent);
 }
 

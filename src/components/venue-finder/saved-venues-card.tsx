@@ -62,7 +62,7 @@ export function SavedVenuesCard({ venues }: Props) {
       {savedVenues.length > 0 ? (
         <Link
           href={savedVenues[0] ? `/venue/${savedVenues[0].slug}` : "/venue-finder"}
-          className={`mt-4 inline-flex w-full items-center justify-center rounded-2xl border border-border bg-card px-4 py-3 text-sm font-semibold text-heading shadow-sm transition hover:border-[var(--color-border-mid)] hover:bg-background ${SITE_FOCUS}`}
+          className={`mt-4 inline-flex w-full items-center justify-center rounded-lg border border-border bg-card px-4 py-3 text-sm font-semibold text-heading shadow-sm transition hover:border-[var(--color-border-mid)] hover:bg-background ${SITE_FOCUS}`}
         >
           View saved venues
         </Link>

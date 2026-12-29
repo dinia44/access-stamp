@@ -29,14 +29,14 @@ for (const width of [1280, 390]) {
     const gallery = page.getByRole("region", { name: "Venue photo gallery" });
     await expect(
       gallery.getByRole("button", {
-        name: "Show photo: Routes and seating",
+        name: "Show photo: Entrance and threshold",
         exact: true,
       }),
     ).toHaveAttribute("aria-pressed", "true");
     await gallery
       .getByRole("button", { name: "Next photo", exact: true })
       .click();
-    await expect(gallery.getByRole("status")).toContainText("Parking bay");
+    await expect(gallery.getByRole("status")).toContainText("Toilet layout");
     await gallery
       .getByRole("button", { name: "Previous photo", exact: true })
       .click();
@@ -131,7 +131,7 @@ test("save venue persists and does not change demo evidence", async ({
   ).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator("#venue-measurements")).toContainText("92 cm");
   await expect(page.locator("#venue-measurements")).toContainText("80 cm");
-  await expect(page.getByText("5 to confirm", { exact: true })).toBeVisible();
+  await expect(page.getByText("10 to confirm", { exact: true })).toBeVisible();
   await expect(
     page.getByText("Example listing", { exact: true }),
   ).toBeVisible();
@@ -164,7 +164,7 @@ test("missing photo leaves the next and previous controls usable", async ({
   await gallery
     .getByRole("button", { name: "Next photo", exact: true })
     .click();
-  await expect(gallery.getByRole("status")).toContainText("Parking bay");
+  await expect(gallery.getByRole("status")).toContainText("Toilet layout");
 });
 
 test("horizontal touch gesture advances the gallery without opening the viewer", async ({
@@ -174,7 +174,7 @@ test("horizontal touch gesture advances the gallery without opening the viewer",
   await page.goto(report);
   const gallery = page.getByRole("region", { name: "Venue photo gallery" });
   const surface = gallery.getByRole("button", {
-    name: "Expand photo: Routes and seating",
+    name: "Expand photo: Entrance and threshold",
     exact: true,
   });
   await surface.dispatchEvent("pointerdown", {
@@ -187,7 +187,7 @@ test("horizontal touch gesture advances the gallery without opening the viewer",
     clientX: 100,
     clientY: 205,
   });
-  await expect(gallery.getByRole("status")).toContainText("Parking bay");
+  await expect(gallery.getByRole("status")).toContainText("Toilet layout");
   await expect(
     page.getByRole("dialog", { name: "Venue photo viewer" }),
   ).not.toBeVisible();

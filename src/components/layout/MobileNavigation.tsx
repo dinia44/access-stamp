@@ -17,7 +17,7 @@ import { SITE_FOCUS } from "@/lib/site-design";
 import { cn } from "@/lib/utils";
 
 const NAV_ACTIVE =
-  "bg-[#FAF4ED] font-semibold text-[#20242E] underline decoration-[#EF5B25]/75 decoration-2 underline-offset-4";
+  "bg-[#e2f1e9] font-semibold text-[#092e28] underline decoration-[#07483c]/75 decoration-2 underline-offset-4";
 
 type Props = {
   onNavigate: () => void;
@@ -31,14 +31,14 @@ export function MobileNavigation({ onNavigate }: Props) {
   return (
     <nav
       id="site-mobile-nav"
-      className="max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-[#EFE5DA] px-4 pb-5 pt-4 lg:hidden"
+      className="max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-[#9abab0] px-4 pb-5 pt-4 lg:hidden"
       aria-label="Mobile navigation"
     >
       <div className="grid gap-1">
         <button
           type="button"
           className={cn(
-            "flex min-h-[44px] items-center justify-between rounded-xl px-4 py-3.5 text-left text-base font-medium text-[#4A5263] hover:bg-[#FAF4ED] hover:text-[#20242E]",
+            "flex min-h-[44px] items-center justify-between rounded-xl px-4 py-3.5 text-left text-base font-medium text-[#435e54] hover:bg-[#e2f1e9] hover:text-[#092e28]",
             (resourcesOpen || resourcesNavActive(path)) && NAV_ACTIVE,
             SITE_FOCUS,
           )}
@@ -60,7 +60,7 @@ export function MobileNavigation({ onNavigate }: Props) {
         {resourcesOpen ? (
           <div
             id={resourcesId}
-            className="mb-2 ml-2 border-l border-[#EFE5DA] pl-3"
+            className="mb-2 ml-2 border-l border-[#9abab0] pl-3"
           >
             {RESOURCE_NAV_GROUPS.map((group) => (
               <div key={group.label} className="py-1">
@@ -76,7 +76,7 @@ export function MobileNavigation({ onNavigate }: Props) {
                           href={item.href}
                           aria-current={active ? "page" : undefined}
                           className={cn(
-                            "block rounded-xl px-4 py-3 text-base font-medium text-[#4A5263] hover:bg-[#FAF4ED] hover:text-[#20242E]",
+                            "block rounded-xl px-4 py-3 text-base font-medium text-[#435e54] hover:bg-[#e2f1e9] hover:text-[#092e28]",
                             active && NAV_ACTIVE,
                             SITE_FOCUS,
                           )}
@@ -109,7 +109,7 @@ export function MobileNavigation({ onNavigate }: Props) {
               href={link.href}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "rounded-xl px-4 py-3.5 text-base font-medium text-[#4A5263] transition-colors hover:bg-[#FAF4ED] hover:text-[#20242E]",
+                "rounded-xl px-4 py-3.5 text-base font-medium text-[#435e54] transition-colors hover:bg-[#e2f1e9] hover:text-[#092e28]",
                 active && NAV_ACTIVE,
                 SITE_FOCUS,
               )}

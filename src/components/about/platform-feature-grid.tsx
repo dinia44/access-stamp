@@ -55,11 +55,11 @@ export function PlatformFeatureGrid() {
         {FEATURES.map((feature, index) => (
           <FadeIn key={feature.title} delayMs={index * 40}>
             <article className={`flex h-full flex-col p-6 ${ABOUT_PANEL}`}>
-              <h3 className="text-lg font-bold text-[#13201F]">{feature.title}</h3>
+              <h3 className="text-lg font-bold text-[#092e28]">{feature.title}</h3>
               <p className={`mt-3 flex-1 ${ABOUT_BODY} text-base`}>{feature.body}</p>
               <Link
                 href={feature.href}
-                className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-[#F04A16] underline decoration-[#F04A16]/30 underline-offset-4 transition hover:decoration-[#F04A16] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#F04A16]/25 focus-visible:ring-offset-2"
+                className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-[#07483c] underline decoration-[#07483c]/30 underline-offset-4 transition hover:decoration-[#07483c] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#07483c]/25 focus-visible:ring-offset-2"
               >
                 {feature.cta} <span aria-hidden>→</span>
               </Link>

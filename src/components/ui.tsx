@@ -44,14 +44,14 @@ export function Badge({
 }) {
   const resolved = tone === "amber" ? "warning" : tone;
   const toneClass: Record<BadgeTone, string> = {
-    blue: "bg-[#FFE2D3] text-[#D93E10] ring-1 ring-[#F1D8C7]",
-    navy: "bg-[#FFF3E8] text-[var(--color-ink)] ring-1 ring-[var(--color-border)]",
-    neutral: "bg-[#FFF3E8] text-[var(--color-muted)] ring-1 ring-[var(--color-border)]",
-    verified: "bg-[#EDF7ED] text-[#2F7D32] ring-1 ring-[#C8E6C9]",
-    community: "bg-[#FFE2D3] text-[#D93E10] ring-1 ring-[#F1D8C7]",
+    blue: "bg-[#cff6e1] text-[#07483c] ring-1 ring-[#9abab0]",
+    navy: "bg-[#e2f1e9] text-[var(--color-ink)] ring-1 ring-[var(--color-border)]",
+    neutral: "bg-[#e2f1e9] text-[var(--color-muted)] ring-1 ring-[var(--color-border)]",
+    verified: "bg-[#e2f1e9] text-[#2F7D32] ring-1 ring-[#C8E6C9]",
+    community: "bg-[#cff6e1] text-[#07483c] ring-1 ring-[#9abab0]",
     warning: "bg-amber-pale text-warning ring-1 ring-[#fde68a]",
     error: "bg-error-pale text-error ring-1 ring-[#fecaca]",
-    gold: "bg-[#13201F] text-[#f8fafc] ring-1 ring-[color-mix(in_srgb,var(--color-primary)_40%,transparent)]",
+    gold: "bg-[#092e28] text-[#f8fafc] ring-1 ring-[color-mix(in_srgb,var(--color-primary)_40%,transparent)]",
   };
 
   return (

@@ -34,12 +34,9 @@ export function mockAccessNeedsProfiler(input: AccessNeedsProfilerInput): Access
         ? `Build on what you already tried: ${clip(input.alreadyTried, 80)} — note outcomes in writing.`
         : "List what you have already tried so you do not repeat steps without new information.",
     ],
-    evidenceToGather: [
-      "Your own dated diary of typical days (good and bad).",
-      "Letters or emails you already sent or received.",
-      "Fit notes, reports, or support plans (if health or care related).",
-      input.conditionOrNeeds ? `Notes on access needs: ${clip(input.conditionOrNeeds, 80)}` : "Photos or measurements if venue or equipment related.",
-    ],
+    evidenceToGather: input.area === "Venue Visit"
+      ? ["The venue’s reply, with the date of your visit.", "Photos or clear opening widths for the route you plan to use."]
+      : [input.alreadyTried ? "Relevant replies to your earlier request." : "A short example of the barrier and the change you want."],
     suggestedWording: `I am writing about ${input.area.toLowerCase()}. ${clip(input.whatHappened, 150)} I am asking for ${clip(input.supportNeeded, 100)}. Please confirm the next step and any forms I should complete.`,
     relatedGuides: related,
     importantNote: input.urgency
@@ -49,39 +46,31 @@ export function mockAccessNeedsProfiler(input: AccessNeedsProfilerInput): Access
 }
 
 export function mockLetterBuilder(input: LetterBuilderInput): LetterBuilderOutput {
-  const toneIntro =
-    input.tone === "formal"
-      ? "Dear Sir/Madam,"
-      : input.tone === "short"
-        ? "Hello,"
-        : input.tone === "firm"
-          ? "Dear Sir/Madam,"
-          : "Dear Sir/Madam,";
+  const recipient = input.recipient.replace(/\s+/g," ").trim().replace(/[,.:]+$/, "");
+  const toneIntro = recipient ? "Dear " + recipient + "," : "Hello,";
+  const action = input.askingFor.trim().split(/[.!?\n]/)[0].trim();
+  const subject = action && action.length <= 70 ? action : input.letterType === "Other" ? "Request for support" : input.letterType;
 
   const body = `${toneIntro}
 
 I am writing regarding ${input.letterType}.
 
-${clip(input.whatHappened, 400)}
+${input.whatHappened.trim()}
 
-I am asking you to: ${clip(input.askingFor, 300)}
+I am asking you to: ${input.askingFor.trim()}
 
-${input.evidenceExamples ? `Supporting examples: ${clip(input.evidenceExamples, 300)}` : "I can provide supporting examples on request."}
+${input.evidenceExamples ? `Supporting examples: ${input.evidenceExamples.trim()}` : ""}
 
 Please confirm receipt and the next step in your process.
 
-Yours faithfully,
+Kind regards,
 [Your name]
 [Your contact details]`;
 
   return {
-    subjectLine: `${input.letterType} — request for ${clip(input.askingFor, 60)}`,
+    subjectLine: subject,
     draftLetter: body,
-    evidenceToAttach: [
-      "Copies (not originals) of relevant letters or decisions",
-      "Dated diary or examples of daily impact",
-      input.evidenceExamples ? "Items you listed in your form" : "Any official forms already completed",
-    ],
+    evidenceToAttach: input.evidenceExamples?.trim() ? [input.evidenceExamples.trim()] : [],
     followUpReminder:
       "Keep a note of when you sent this. If you do not hear back within a reasonable time, follow up in writing and keep a copy.",
     disclaimer: TOOLKIT_DISCLAIMER,

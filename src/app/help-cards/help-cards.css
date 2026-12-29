@@ -36,8 +36,8 @@ body:has(.help-cards-page) .site-utility-dock {
 }
 
 .help-card-document {
-  --help-card-paper: #fff7ef;
-  --help-card-ink: #13201f;
+  --help-card-paper: #f1f7f3;
+  --help-card-ink: #092e28;
   --help-card-muted: #3f4e4d;
   --help-card-rust: #b83a12;
   --help-card-rule: #e4d4c4;
@@ -234,8 +234,8 @@ body:has(.help-card-print-page) .skip-link {
 
   html,
   body {
-    background: #fff7ef !important;
-    color: #13201f !important;
+    background: #f1f7f3 !important;
+    color: #092e28 !important;
   }
 
   body:has(.help-card-document) header,
@@ -251,8 +251,8 @@ body:has(.help-card-print-page) .skip-link {
   .help-cards-page {
     padding: 0 !important;
     min-height: 0 !important;
-    background: #fff7ef !important;
-    color: #13201f !important;
+    background: #f1f7f3 !important;
+    color: #092e28 !important;
   }
 
   .help-card-document {

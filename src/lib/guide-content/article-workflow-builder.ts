@@ -281,7 +281,7 @@ function parseFreeformFormat(sections: AdviceSection[]): ParsedGuideContent {
 
     const next = sections[idx + 1];
     if (next?.type === "p") {
-      steps.push(`${heading}: ${next.text.slice(0, 160)}${next.text.length > 160 ? "…" : ""}`);
+      steps.push(`${heading}: ${next.text}`);
     } else if (next?.type === "ul") {
       steps.push(heading);
       evidence.push(...next.items.slice(0, 2));
@@ -348,7 +348,7 @@ function shortLabel(text: string, maxWords = 8): string {
   }
   const words = text.replace(/\.$/, "").split(/\s+/);
   if (words.length <= maxWords) return words.join(" ");
-  return `${words.slice(0, maxWords).join(" ")}…`;
+  return text;
 }
 
 function stepTitle(text: string): string {
@@ -368,7 +368,7 @@ function statusLabelForStep(index: number, total: number, title: string): string
 function shortenAction(text: string): string {
   const cleaned = text.replace(/\.$/, "").trim();
   if (cleaned.length <= 110) return cleaned;
-  return `${cleaned.slice(0, 107).replace(/\s+\S*$/, "")}…`;
+  return cleaned;
 }
 
 function interpretMeanings(stepText: string, available: string[], evidence: string[], mistakes: string[], index: number): string[] {
@@ -427,7 +427,7 @@ function buildIntro(stepText: string, title: string, index: number, summary: str
 
   const introExtra =
     index === 0 && summary && summary.length > 40
-      ? [summary.length > 220 ? `${summary.slice(0, 217).replace(/\s+\S*$/, "")}…` : summary]
+      ? [summary]
       : undefined;
 
   return {
@@ -448,9 +448,9 @@ function buildExample(
     return { example: templates[0].body, exampleLabel: templates[0].title };
   }
   if (index === Math.min(2, total - 1) && templates[0]) {
-    const snippet = templates[0].body.slice(0, 280);
+    const snippet = templates[0].body;
     return {
-      example: snippet.length < templates[0].body.length ? `${snippet}…` : snippet,
+      example: snippet,
       exampleLabel: "Example wording",
     };
   }
@@ -521,7 +521,7 @@ function deriveFirstThreeActions(article: AdviceArticle, steps: string[]): strin
 function deriveQuickAnswer(article: AdviceArticle, summary: string): string {
   if (article.quickAnswer) return article.quickAnswer;
   if (summary.length <= 220) return summary;
-  return `${summary.slice(0, 217).replace(/\s+\S*$/, "")}…`;
+  return summary;
 }
 
 function deriveAtAGlance(
@@ -532,7 +532,7 @@ function deriveAtAGlance(
   steps: string[],
 ): string[] {
   const items: string[] = [];
-  if (summary) items.push(summary.length > 140 ? `${summary.slice(0, 137).replace(/\s+\S*$/, "")}…` : summary);
+  if (summary) items.push(summary);
   for (const item of available.slice(0, 2)) items.push(item);
   if (evidence[0]) items.push(`Evidence that helps: ${shortLabel(evidence[0], 12)}`);
   if (mistakes[0]) items.push(`Avoid: ${shortLabel(mistakes[0], 12)}`);

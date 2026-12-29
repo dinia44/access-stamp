@@ -32,7 +32,7 @@ export function VenueDetailActions({
   const { openChat } = useChat();
 
   async function share() {
-    const url = window.location.href;
+    const url = new URL("/venue/" + encodeURIComponent(slug), window.location.origin).href;
     const title = `${venueName} · Access Stamp`;
     if (navigator.share) {
       try {
@@ -40,7 +40,7 @@ export function VenueDetailActions({
       } catch (error) {
         if (!(error instanceof Error && error.name === "AbortError"))
           setMessage(
-            "Sharing is unavailable. Copy the address from your browser.",
+            `Copy this link: ${url}`,
           );
       }
       return;
@@ -50,7 +50,7 @@ export function VenueDetailActions({
       setMessage("Link copied");
     } catch {
       setMessage(
-        "Copy the page address from your browser to share this venue.",
+        `Copy this link: ${url}`,
       );
     }
   }

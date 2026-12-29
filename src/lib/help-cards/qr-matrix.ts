@@ -33,5 +33,5 @@ export function qrMatrixToSvg(matrix: QrMatrix, moduleSize = 4): string {
       );
     }
   }
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${dim} ${dim}" width="${dim}" height="${dim}" role="img" aria-hidden="true" focusable="false"><rect width="${dim}" height="${dim}" fill="#FFF7EF"/><g fill="#13201F">${rects.join("")}</g></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${dim} ${dim}" width="${dim}" height="${dim}" role="img" aria-hidden="true" focusable="false"><rect width="${dim}" height="${dim}" fill="#f1f7f3"/><g fill="#092e28">${rects.join("")}</g></svg>`;
 }

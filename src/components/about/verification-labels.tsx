@@ -19,7 +19,7 @@ const LABELS = [
     status: "Community reported" as const,
     title: "Submitted / not independently verified",
     body: "Information supplied by visitors, staff or a venue that has not yet been independently verified.",
-    panel: "bg-blue-pale border-[#F1D8C7]",
+    panel: "bg-blue-pale border-[#9abab0]",
   },
   {
     status: "Demo listing" as const,
@@ -43,14 +43,14 @@ export function VerificationLabels() {
         {LABELS.map((label) => (
           <li key={label.title} className={`h-full rounded-[20px] border p-6 ${label.panel}`}>
             <VerificationBadge status={label.status} />
-            <h3 className="mt-4 text-base font-bold text-[#13201F]">{label.title}</h3>
-            <p className="mt-2 text-sm leading-6 text-[#5E6A66]">{label.body}</p>
+            <h3 className="mt-4 text-base font-bold text-[#092e28]">{label.title}</h3>
+            <p className="mt-2 text-sm leading-6 text-[#435e54]">{label.body}</p>
           </li>
         ))}
       </ul>
 
-      <p className={`mt-8 rounded-[20px] border border-[#F1D8C7] bg-white p-5 text-sm leading-7 text-[#5E6A66] sm:p-6 ${ABOUT_PANEL}`}>
-        <strong className="font-semibold text-[#13201F]">Access needs vary.</strong> Access Stamp does not pretend one
+      <p className={`mt-8 rounded-[20px] border border-[#9abab0] bg-white p-5 text-sm leading-7 text-[#435e54] sm:p-6 ${ABOUT_PANEL}`}>
+        <strong className="font-semibold text-[#092e28]">Access needs vary.</strong> Access Stamp does not pretend one
         label can guarantee suitability for everyone. The goal is to make the information clearer, more detailed, and
         easier to check before someone travels.
       </p>

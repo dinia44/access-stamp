@@ -1,6 +1,7 @@
 import { SetChatContext } from "@/components/chat/set-context";
 import { VenueFinderClient } from "@/components/venue-finder/venue-finder-client";
-import { SAMPLE_VENUES } from "@/lib/mock-data";
+import { queryVenuePage } from "@/lib/venue-query.server";
+import { pageQuery } from "@/lib/venue-page";
 import { parseVenueFinderSearchParams } from "@/lib/venue-finder-params";
 
 type PageProps = {
@@ -14,7 +15,7 @@ export default async function VenueFinderPage({ searchParams }: PageProps) {
   return (
     <>
       <SetChatContext page={{ kind: "venue-finder" }} />
-      <VenueFinderClient venues={SAMPLE_VENUES} initial={initial} />
+      <VenueFinderClient firstPage={queryVenuePage(pageQuery(initial))} initial={initial} />
     </>
   );
 }

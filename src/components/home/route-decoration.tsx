@@ -8,7 +8,7 @@ export function RouteDecoration({ className = "", flip = false }: RouteDecoratio
   return (
     <svg
       viewBox="0 0 400 120"
-      className={`pointer-events-none absolute text-[#EF5B25]/35 ${flip ? "scale-x-[-1]" : ""} ${className}`}
+      className={`pointer-events-none absolute text-[#07483c]/35 ${flip ? "scale-x-[-1]" : ""} ${className}`}
       aria-hidden
       fill="none"
     >

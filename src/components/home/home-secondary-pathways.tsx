@@ -17,7 +17,7 @@ export function HomeSecondaryPathways() {
         </p>
         <Link
           href="/ask"
-          className="mt-5 inline-flex min-h-12 items-center rounded-full bg-[#C8430F] px-6 font-semibold text-white"
+          className="mt-5 inline-flex min-h-12 items-center rounded-full bg-[#07483c] px-6 font-semibold text-white"
         >
           Ask Access Stamp →
         </Link>

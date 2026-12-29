@@ -34,7 +34,7 @@ function GuideCardGrid({
                 isDark
                   ? "border-white/10 bg-[#102120]/70 shadow-xl shadow-black/20 group-hover:border-white/20 group-hover:shadow-2xl group-hover:shadow-black/30"
                   : isWarm
-                    ? "border-[#F1D8C7] group-hover:border-[#E8C4A8] group-hover:shadow-[var(--shadow-lift)]"
+                    ? "border-[#9abab0] group-hover:border-[#627d71] group-hover:shadow-[var(--shadow-lift)]"
                     : "border-border group-hover:shadow-[var(--shadow)]"
               }`}
             >
@@ -61,13 +61,13 @@ function GuideCardGrid({
                   </p>
                 ) : null}
                 <div className="mt-3 space-y-2">
-                  <p className={`text-xs font-semibold uppercase tracking-wide ${isDark ? "text-[#94A3B8]" : "text-[#59682A]"}`}>
+                  <p className={`text-xs font-semibold uppercase tracking-wide ${isDark ? "text-[#94A3B8]" : "text-[#07483c]"}`}>
                     What this helps with
                   </p>
                   <ul className="space-y-1">
                     {getGuideCardPreviewBullets(article).map((bullet) => (
                       <li key={bullet} className={`flex items-start gap-2 text-xs leading-5 ${isDark ? "text-[#CBD5E1]" : "text-text"}`}>
-                        <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#F04A16]" aria-hidden />
+                        <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#07483c]" aria-hidden />
                         {bullet}
                       </li>
                     ))}
@@ -78,7 +78,7 @@ function GuideCardGrid({
                     Includes: {getGuideIncludesLabel(article)} · {formatGuideCardMeta(article)}
                   </span>
                   <span
-                    className={`text-sm font-semibold ${isDark ? "text-[#22D3EE]" : isWarm ? "text-[#59682A] group-hover:text-[#F04A16]" : "text-blue"}`}
+                    className={`text-sm font-semibold ${isDark ? "text-[#22D3EE]" : isWarm ? "text-[#07483c] group-hover:text-[#07483c]" : "text-blue"}`}
                   >
                     Start guide →
                   </span>

@@ -30,7 +30,7 @@ function InlineBold({ text }: { text: string }) {
 export function WillItFitCard({ venue }: { venue: Venue }) {
   const [widthCm, setWidthCm] = useState("");
 
-  const widthNum = parseFloat(widthCm.replace(",", "."));
+  const widthNum = Number(widthCm.replace(",", "."));
   const assessment = useMemo(() => {
     if (!Number.isFinite(widthNum) || widthNum < 40 || widthNum > 130)
       return null;
@@ -71,7 +71,7 @@ export function WillItFitCard({ venue }: { venue: Venue }) {
         inputMode="decimal"
         min={40}
         max={130}
-        step={1}
+        step="any"
         value={widthCm}
         onChange={(e) => setWidthCm(e.target.value)}
         className="mt-2 w-full max-w-xs rounded-[var(--radius-ui)] border border-border bg-card px-3 py-2 text-sm text-heading outline-none ring-blue focus:ring-2"

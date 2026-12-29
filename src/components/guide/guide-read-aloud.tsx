@@ -83,13 +83,13 @@ export function GuideReadAloud({ text, className, compact = false }: GuideReadAl
   }
 
   const btn =
-    "inline-flex min-h-[44px] items-center justify-center rounded-xl px-4 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#F04A16] focus-visible:outline-offset-2";
+    "inline-flex min-h-[44px] items-center justify-center rounded-xl px-4 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#07483c] focus-visible:outline-offset-2";
 
   return (
     <div className={cn("space-y-2", className)}>
       <div className={cn("flex flex-wrap gap-2", compact && "gap-2")}>
         {state === "idle" ? (
-          <button type="button" onClick={start} className={cn(btn, "bg-[#59682A] text-white hover:bg-[#45521F]")}>
+          <button type="button" onClick={start} className={cn(btn, "bg-[#07483c] text-white hover:bg-[#07483c]")}>
             Listen
           </button>
         ) : (
@@ -97,14 +97,14 @@ export function GuideReadAloud({ text, className, compact = false }: GuideReadAl
             <button
               type="button"
               onClick={togglePause}
-              className={cn(btn, "border border-[#E8C4A8] bg-white text-heading hover:bg-[#FFF3E8]")}
+              className={cn(btn, "border border-[#627d71] bg-white text-heading hover:bg-[#e2f1e9]")}
             >
               {state === "paused" ? "Resume" : "Pause"}
             </button>
             <button
               type="button"
               onClick={stop}
-              className={cn(btn, "border border-[#E8C4A8] bg-white text-heading hover:bg-[#FFF3E8]")}
+              className={cn(btn, "border border-[#627d71] bg-white text-heading hover:bg-[#e2f1e9]")}
             >
               Stop
             </button>

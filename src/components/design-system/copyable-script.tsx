@@ -27,7 +27,7 @@ export function CopyableScript({
 
   return (
     <div className={cn("space-y-3", className)}>
-      <blockquote className="rounded-2xl border border-border bg-background-2 p-4 text-sm leading-7 text-heading">
+      <blockquote className="rounded-lg border border-border bg-background-2 p-4 text-sm leading-7 text-heading">
         {script}
       </blockquote>
       <Button type="button" variant="secondary" onClick={() => void handleCopy()} className="min-h-11">

@@ -52,7 +52,7 @@ export default function PrivacyPage() {
               </p>
               <div className="space-y-6">
                 {PRIVACY_PROCESSING.map((activity) => (
-                  <article key={activity.id} className="rounded-2xl border border-border bg-white p-5">
+                  <article key={activity.id} className="rounded-lg border border-border bg-white p-5">
                     <h3 className="text-base font-semibold text-heading">{activity.title}</h3>
                     {activity.legalReview ? (
                       <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-amber-700">

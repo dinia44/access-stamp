@@ -1,0 +1,98 @@
+/* The measurement is live text. The two elevations use the original Figma geometry. */
+.field-wrap { width:min(90.55%,81.5rem); margin-inline:auto }
+.field-header { background:var(--color-canvas); border-bottom:1px solid var(--color-border) }
+.field-header>.field-wrap { min-height:5rem }
+.field-header nav,.field-logo,.door-home :is(h1,h2,dt),.door-home dd:first-of-type,.door-home .field-actions a,.question-sheet h2,.draft-caption strong {font-family:var(--font-heading)}
+.field-logo {font-size:1.875rem;line-height:1.15;letter-spacing:-.06em;font-weight:700;white-space:nowrap}
+.field-header nav[aria-label="Primary navigation"]>:is(a,div>button){font-size:1rem;color:var(--color-ink)}
+.field-header .site-utility-dock button[aria-haspopup] {border:1px solid #637a70;border-radius:4px;padding-inline:.75rem}
+.field-header .site-utility-dock>div[role=group]{box-shadow:none;padding:0;border:none;background:transparent}
+.site-utility-dock .site-a11y-panel.accessibility-panel {top:5.1rem;bottom:auto;max-height:calc(100dvh - 6rem)}
+:where(main) :is(h1,h2,h3){font-family:var(--font-heading);letter-spacing:-.032em}
+:where(input:not([type=checkbox],[type=radio]),select,textarea){max-width:100%}
+main :is(input:not([type=checkbox],[type=radio],[type=range],[type=hidden]),select,textarea):not([aria-invalid=true]):not(:focus) {border-color:var(--color-border-mid)}
+body :is(a,button,input,select,summary,textarea,[tabindex]):focus-visible{outline:3px solid #174ede!important;outline-offset:3px;box-shadow:0 0 0 3px white,0 0 0 7px white}
+body[data-high-contrast="on"] {--color-text-muted:#1b3630;--color-border:#313f38;--color-ink:#001c18;--color-brand:#002c21;--color-canvas:#fff}
+body[data-dyslexia-font="on"] :is(main,header,footer) *{font-family:Arial,sans-serif!important;letter-spacing:normal!important}
+html:has(body[data-text-scale="large"]){font-size:112.5%}
+body[data-line-spacing="wide"] main :is(p,li,dt,dd,h1,h2){line-height:1.7}
+.door-home,.question-sheet {font-size:1.25rem;line-height:1.45;overflow-wrap:anywhere}
+.door-home :is(h1,h2,p,dl,dd,figure),.question-sheet :is(p,h2){margin:0}
+.door-home :is(h1,h2),.question-sheet h2{line-height:1.06;letter-spacing:-.055em;font-weight:700;font-size:clamp(2.45rem,4.6vw,4.125rem);text-wrap:balance}
+.field-hero {background:var(--color-brand);color:white}
+.field-hero>.field-wrap,.field-editorial,.question-layout {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%}
+.field-hero>.field-wrap {grid-template-columns:minmax(0,1fr) min(41%,33.32rem)}
+.hero-lead {display:grid;gap:1.75rem;padding-block:3.25rem}
+.hero-lead h1{font-size:clamp(3.5rem,5.625vw,5.0625rem);line-height:1.03;letter-spacing:-.06em}
+.field-label,.draft-caption span {font:500 .9375rem/1.4 "IBM Plex Mono",monospace;letter-spacing:.045em;text-transform:uppercase}
+.field-hero .field-label,.hero-lead strong{color:var(--mint)}
+.hero-lead p:not(.field-label){font-size:clamp(1.12rem,1.6vw,1.44rem);max-width:37rem;line-height:1.44;letter-spacing:-.008em}
+.field-art {position:relative;width:100%;container-type:inline-size}
+.field-art img{width:100%;height:auto;display:block}
+.field-art figcaption {font:700 7.35cqw/1 var(--font-heading);letter-spacing:-.04em;position:absolute;top:88.5%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;color:var(--mint)}
+.field-actions,.field-between,.draft-caption,.question-sheet button,.field-guides a{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.field-actions,.field-between{flex-wrap:wrap}
+.field-actions{justify-content:flex-start;gap:1rem 2.25rem}
+.door-home a,.question-sheet .field-actions button{font-weight:650;text-decoration:underline;text-underline-offset:.22em;min-height:44px;display:inline-flex;align-items:center;font-size:1.15rem}
+.question-sheet button{cursor:pointer}
+.door-home .field-actions :first-child,.question-sheet .field-actions :first-child {background:var(--mint);color:var(--color-ink);padding:1rem 1.6rem;min-height:3.75rem;text-decoration:none;justify-content:center}
+.field-actions :first-child:hover{filter:brightness(.92)}
+.door-home .field-example{display:grid;gap:1.45rem;padding-block:3.5rem}
+.field-example dl {display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem;border-block:2px solid;padding-block:1.75rem}
+.field-example dt{font-size:1.35rem;font-weight:500}
+.field-example dd:first-of-type {font-size:clamp(2.5rem,4.3vw,3.875rem);line-height:1.18;font-weight:700;letter-spacing:-.05em;margin-block:.75rem;color:var(--color-brand)}
+.field-example dd:last-child {font-size:1.15rem}
+.question-sheet {background:var(--mint);color:var(--color-ink);padding-block:4rem}
+.question-sheet h2{margin-bottom:1.65rem;font-size:clamp(2.5rem,4.35vw,4rem)}
+.question-sheet [role=group] button {width:100%;font-weight:700;font-size:1.35rem;min-height:4.5rem;padding:.75rem 1rem;border-bottom:1px solid var(--color-brand);text-align:left}
+.question-sheet [aria-pressed=true],.question-sheet .field-actions :first-child {background:var(--color-ink);color:white}
+.question-sheet [aria-pressed=true] span{font-size:.97rem;color:var(--mint)}
+.question-sheet [aria-pressed=false] span{font-size:1.62rem}
+.question-sheet [aria-pressed=false]:hover{background:#ffffff70}
+.question-sheet .field-actions :disabled{opacity:.7;cursor:not-allowed}
+.question-layout{grid-template-columns:44% 1fr}
+.question-draft{background:white;display:grid;gap:1.5rem;padding:2.25rem}
+.draft-caption {border-bottom:2px solid;padding-bottom:1rem;text-transform:uppercase}
+.question-draft p,.question-draft textarea {font-size:clamp(1.32rem,2vw,1.88rem);line-height:1.32;letter-spacing:-.021em;white-space:pre-wrap;font-weight:500;overflow-wrap:anywhere}
+.question-draft textarea{border:2px solid;padding:.625rem;width:100%}
+.question-draft small {font-size:1rem}
+.field-editorial{padding-block:4rem}
+.field-editorial>div {display:grid;gap:1.5rem}
+.field-editorial img{width:100%;height:auto}
+.field-editorial figcaption{font-size:.9rem;margin-top:.5rem}
+.field-guides{border-top:1px solid}
+.field-guides>div{gap:0}
+.field-guides h2{margin-bottom:1rem}
+.field-guides a{display:flex;text-decoration:none;border-bottom:1px solid var(--color-border-mid);padding:1rem 0}
+.field-guides a:hover{text-decoration:underline}
+@media(max-width:64rem) {
+  .field-header .field-wrap{min-height:4.1rem}
+  .field-logo {font-size:1.55rem}
+  .question-draft{padding:1.25rem}
+  .field-actions{gap:.75rem}
+}
+@media(max-width:47.99rem){
+  .field-wrap{width:calc(100% - 2.5rem)}
+  .field-hero>.field-wrap,.field-editorial,.question-layout,.field-example dl {grid-template-columns:1fr;gap:1.25rem}
+  .hero-lead{gap:1.1rem;padding:2rem 0 0}
+  .hero-lead h1{font-size:clamp(2.12rem,11vw,3.4rem)}
+  .hero-lead strong,.door-home a,.question-sheet .field-actions button,.question-draft small {font-size:1rem}
+  .field-art{max-width:15.875rem;justify-self:center;margin-bottom:.75rem!important}
+  .field-label,.draft-caption span{font-size:.8125rem}
+  .field-actions{justify-content:space-between}
+  .door-home .field-actions :first-child,.question-sheet .field-actions :first-child {padding:.75rem 1rem;min-height:3.125rem}
+  .field-editorial,.question-sheet,.door-home .field-example{padding-block:2rem}
+  .field-between{gap:.25rem}
+  .door-home,.question-sheet{font-size:1.09rem}
+  .field-example dl{padding:1rem 0}
+  .field-example dl>div {display:grid;align-items:center;grid-template-columns:1fr auto;gap:.45rem}
+  .field-example dl>div+div{border-top:1px solid var(--color-border-mid);padding-top:.75rem}
+  .field-example dt,.field-example dd:last-child {font-size:1rem}
+  .field-example dd:first-of-type{font-size:1.7rem;margin:0}
+  .field-example dd:last-child{grid-column:1/-1}
+  .question-sheet [role=group] button{font-size:1.1rem;min-height:3.5rem}
+  .question-draft{gap:1.15rem}
+}
+@media(max-width:23rem){.field-logo{font-size:1.3rem}.field-actions>*{width:100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+

@@ -1,1 +1,2 @@
-export { default } from "./ai-page";
+import { redirect } from "next/navigation";
+export default function Tools() { redirect("/ai-toolkit"); }

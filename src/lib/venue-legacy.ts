@@ -39,6 +39,7 @@ export type Venue = {
   locationSnapshot?: { src: string; alt: string };
   /** Canonical access score — hidden for demo listings in UI. */
   accessScore: number;
+  evidence?: CanonicalVenue["evidence"];
   measurements?: CanonicalVenue["measurements"];
   contact?: CanonicalVenue["contact"];
 };
@@ -76,6 +77,7 @@ export function toLegacyVenue(venue: CanonicalVenue): Venue {
     photos: venue.photos,
     locationSnapshot: venue.locationSnapshot,
     accessScore: venue.accessScore,
+    evidence: venue.evidence,
     measurements: venue.measurements,
     contact: venue.contact,
   };

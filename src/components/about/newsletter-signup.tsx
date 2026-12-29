@@ -107,7 +107,7 @@ export function NewsletterSignup() {
       <div className={`mx-auto max-w-3xl p-6 sm:p-10 ${ABOUT_PANEL}`}>
         <h2
           id="about-newsletter-heading"
-          className="text-[1.875rem] font-bold leading-[1.12] tracking-[-0.025em] text-[#13201F] sm:text-4xl"
+          className="text-[1.875rem] font-bold leading-[1.12] tracking-[-0.025em] text-[#092e28] sm:text-4xl"
         >
           Get practical access updates before you need them.
         </h2>
@@ -133,7 +133,7 @@ export function NewsletterSignup() {
 
         <form className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-end" onSubmit={onSubscribe} noValidate>
           <div className="flex-1">
-            <label htmlFor="about-newsletter-email" className="block text-sm font-medium text-[#13201F]">
+            <label htmlFor="about-newsletter-email" className="block text-sm font-medium text-[#092e28]">
               Email address
             </label>
             <input
@@ -147,7 +147,7 @@ export function NewsletterSignup() {
                 if (status.kind !== "idle" && status.kind !== "loading") setStatus({ kind: "idle" });
               }}
               disabled={isBusy}
-              className="mt-2 h-12 w-full rounded-2xl border border-[#E8C4A8] bg-[#FFF8F1] px-4 text-base text-[#13201F] placeholder:text-[#5E6A66]/80 focus:border-[#F04A16] focus:outline-none focus:ring-4 focus:ring-[#F04A16]/15 disabled:opacity-70"
+              className="mt-2 h-12 w-full rounded-lg border border-[#627d71] bg-[#f1f7f3] px-4 text-base text-[#092e28] placeholder:text-[#435e54]/80 focus:border-[#07483c] focus:outline-none focus:ring-4 focus:ring-[#07483c]/15 disabled:opacity-70"
               placeholder="you@example.com"
               required
               aria-invalid={invalid ? true : undefined}
@@ -164,7 +164,7 @@ export function NewsletterSignup() {
           <button
             type="submit"
             disabled={isBusy}
-            className="inline-flex h-12 shrink-0 items-center justify-center rounded-2xl bg-[var(--color-primary)] px-6 text-sm font-semibold text-white transition hover:bg-[var(--color-primary-hover)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--color-primary)]/25 focus-visible:ring-offset-2 disabled:opacity-70"
+            className="inline-flex h-12 shrink-0 items-center justify-center rounded-lg bg-[var(--color-primary)] px-6 text-sm font-semibold text-white transition hover:bg-[var(--color-primary-hover)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--color-primary)]/25 focus-visible:ring-offset-2 disabled:opacity-70"
           >
             {status.kind === "loading"
               ? "Joining…"
@@ -174,7 +174,7 @@ export function NewsletterSignup() {
           </button>
         </form>
 
-        <p id="about-newsletter-helper" className="mt-4 text-sm leading-6 text-[#5E6A66]">
+        <p id="about-newsletter-helper" className="mt-4 text-sm leading-6 text-[#435e54]">
           No spam. Just practical access information, guides, and platform updates. See our{" "}
           <Link href="/legal/privacy" className="font-semibold text-[var(--color-primary)] underline underline-offset-2">
             Privacy Policy

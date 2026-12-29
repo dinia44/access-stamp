@@ -17,7 +17,13 @@ export function PracticalGuideExperience({
   resources?: GuideResourcePack | null;
 }) {
   const title = workflow.displayTitle ?? article.title;
+  const urgent = article.categorySlug === "emergency" || ["mental-health-crisis","pressure-care-basics","when-care-plans-break-down"].includes(article.slug);
+  const references = Array.from(new Map([
+    ...article.sections.flatMap(s=>s.type==="links" ? s.items : []),
+    ...(workflow.officialLinks ?? [])
+  ].filter(l=>l.href.startsWith("https://")).map(l=>[l.href,l])).values());
   const readText = [
+    urgent ? "If someone’s life is in danger call 999. For BSL or text, use the emergency links at the top of the page." : "",
     title,
     workflow.subtitle,
     ...workflow.summary,
@@ -48,12 +54,23 @@ export function PracticalGuideExperience({
       : []),
     ...(workflow.escalation?.length || workflow.commonMistakes?.length ? [["guide-escalation", "If things go wrong"]] : []),
     ...(workflow.faqs?.length ? [["guide-faq", "Questions"]] : []),
-    ["guide-sources", "Official sources"],
+    ["guide-sources", "References and further reading"],
   ];
   const aiHref = (mode: string) => `/ask?guide=${encodeURIComponent(article.slug)}&mode=${mode}`;
 
   return (
     <article className="mx-auto max-w-3xl space-y-8 px-4 py-8 sm:px-6 sm:py-12">
+      {urgent && <aside className="border-l-4 border-current bg-white p-5 space-y-3" aria-label="Urgent help">
+        <strong className="text-xl">If someone’s life is in danger, call <a className="underline" href="tel:999">999</a>.</strong>
+        <p>In the UK you can also use <a className="underline" href="https://999bsl.co.uk/">999 BSL video relay</a> or <a className="underline" href="https://www.relayuk.bt.com/how-to-use-relay-uk/contact-999-using-relay-uk.html">Relay UK for text calls to 999</a>.</p>
+        <p>For urgent mental health support, choose your service.</p>
+        <div className="flex flex-wrap gap-x-5 underline">
+          <a className="py-3" href="https://www.nhs.uk/nhs-services/mental-health-services/where-to-get-urgent-help-for-mental-health/">England</a>
+          <a className="py-3" href="https://www.nhsinform.scot/illnesses-and-conditions/mental-health/mental-health-support/get-urgent-mental-health-help">Scotland</a>
+          <a className="py-3" href="https://111.wales.nhs.uk/encyclopaedia/m/article/mentalhealthandwellbeing/">Wales</a>
+          <a className="py-3" href="https://www.lifelinehelpline.info/">Northern Ireland</a>
+        </div>
+      </aside>}
       <GuideOverview
         article={article}
         title={title}
@@ -141,7 +158,7 @@ export function PracticalGuideExperience({
         ))}
       </section>
 
-      <section className="overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)]" aria-labelledby={`guide-ai-${article.slug}`}>
+      {!urgent && (      <section className="overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)]" aria-labelledby={`guide-ai-${article.slug}`}>
         <div className="p-5 sm:p-6">
           <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[var(--color-trust)]">Access Stamp AI</p>
           <h2 id={`guide-ai-${article.slug}`} className="mt-2 font-[family-name:var(--font-heading)] text-2xl font-medium tracking-[-0.02em] text-[var(--color-ink)]">Use this guide, don’t just read it</h2>
@@ -165,17 +182,16 @@ export function PracticalGuideExperience({
             <span className="mt-1 block text-sm leading-6 text-[var(--color-text-muted)]">Reduce the guide to the actions and evidence you need to keep track of.</span>
           </Link>
         </div>
-      </section>
+      </section>)}
 
       {workflow.evidenceChecklist?.length ? (
-        <section id="guide-evidence" className="scroll-mt-44 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)] p-5 sm:p-6">
-          <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[var(--color-trust)]">Preparation</p>
-          <h2 id="evidence-heading" className="mt-2 font-[family-name:var(--font-heading)] text-2xl font-medium tracking-[-0.02em] text-[var(--color-ink)]">What to prepare</h2>
+        <details id="guide-evidence" className="scroll-mt-44 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)] p-5 sm:p-6">
+          <summary id="evidence-heading" className="mt-2 font-[family-name:var(--font-heading)] text-2xl font-medium tracking-[-0.02em] text-[var(--color-ink)]">What to prepare</summary>
           <p className="mt-2 text-sm leading-6 text-[var(--color-text-muted)]">Only gather what genuinely helps with this process; you do not need paperwork for the sake of it.</p>
           <div className="mt-4">
             <InteractiveChecklist items={workflow.evidenceChecklist} labelledBy="evidence-heading" />
           </div>
-        </section>
+        </details>
       ) : null}
 
       {sections.some((section) => section[0] === "guide-templates") ? (
@@ -231,10 +247,10 @@ export function PracticalGuideExperience({
 
       <section id="guide-sources" className="scroll-mt-44 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)] p-5 sm:p-6">
         <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[var(--color-trust)]">Trust and checking</p>
-        <h2 className="mt-2 font-[family-name:var(--font-heading)] text-2xl font-medium tracking-[-0.02em] text-[var(--color-ink)]">Official sources</h2>
-        <p className="mt-2 text-sm leading-6 text-[var(--color-text-muted)]">Use these to check the underlying rule or process, especially if your circumstances are unusual.</p>
+        <h2 className="mt-2 font-[family-name:var(--font-heading)] text-2xl font-medium tracking-[-0.02em] text-[var(--color-ink)]">References and further reading</h2>
+        <p className="mt-2 text-sm leading-6 text-[var(--color-text-muted)]">{references.length ? "Check the dates and local scope of each reference before acting." : "Source review pending. Confirm this information with the relevant service."}</p>
         <ul className="mt-3 space-y-1">
-          {(workflow.officialLinks ?? article.sections.flatMap((section) => (section.type === "links" ? section.items : []))).map((source) => (
+          {references.map((source) => (
             <li key={source.href}>
               <a href={source.href} className="inline-flex min-h-11 items-center font-semibold text-[var(--color-brand)] hover:underline">
                 {source.label} →

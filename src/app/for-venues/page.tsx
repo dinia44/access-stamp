@@ -29,13 +29,8 @@ export default function ForVenuesPage() {
           Turn vague access claims into measurements, photos and clear
           information about what is known and what still needs checking.
         </p>
-        <a
-          href="#enquire"
-          className="mt-5 inline-flex min-h-12 items-center rounded-full bg-[#C8430F] px-6 font-semibold text-white"
-        >
-          Enquire about a review
-        </a>
       </header>
+      <div className="grid items-start gap-5 md:grid-cols-2">
       <section className="rounded-[var(--radius-card)] border border-border bg-[var(--color-surface-subtle)] p-5 sm:p-7">
         <h2 className="text-2xl font-semibold">Free listings for our Uckfield pilot</h2>
         <p className="mt-3 max-w-3xl">
@@ -47,6 +42,7 @@ export default function ForVenuesPage() {
           If you’d like us to take the photos, we can visit venues around
           Uckfield for a small fee, agreed before booking.
         </p>
+        <Link className="mt-4 inline-block bg-[var(--color-brand)] p-3 font-semibold text-white" href="/submit-venue">Submit a free listing</Link>
         <div className="mt-3 flex flex-wrap gap-x-5">
           <Link href="/for-venues/photo-guide" className="inline-flex min-h-11 items-center font-semibold underline">
             View the visual photo guide
@@ -56,6 +52,14 @@ export default function ForVenuesPage() {
           </Link>
         </div>
       </section>
+      <section className="bg-white p-5 sm:p-7 border border-border">
+        <h2 className="text-2xl font-semibold">Paid on-site reviews</h2>
+        <p className="mt-3">We visit and measure the route. Choose a snapshot, add a written report or include training and a re-check. We agree a price before you book.</p>
+        <p className="mt-3">You can join the Uckfield pilot without buying a review.</p>
+        <a className="mt-4 inline-block bg-[var(--color-brand)] p-3 font-semibold text-white" href="#enquire">Enquire about a review</a>
+        <a className="mt-4 block py-3 underline" href="#pilot-programme">Compare review packages</a>
+      </section>
+      </div>
       <section>
         <h2 className="text-2xl font-semibold">What will my venue get?</h2>
         <p className="mt-3 max-w-3xl">
@@ -85,7 +89,12 @@ export default function ForVenuesPage() {
           Pilot pricing is available on enquiry. We’ll confirm scope and costs
           before booking.
         </p>
-        <div className="overflow-x-auto">
+        <div className="space-y-4 md:hidden">{["Snapshot","Measured Review","Full Review"].map((name,index)=>
+          <section className="bg-white p-4" key={name}>
+            <h3 className="text-xl font-semibold">{name}</h3>
+            <ul className="mt-2 list-disc pl-5">{ROWS.filter(row=>row[index+1]).map(([label])=><li key={label}>{label}</li>)}</ul>
+          </section>)}</div>
+        <div className="hidden md:block">
           <table className="w-full border-collapse text-left text-sm">
             <caption className="sr-only">
               Venue review package comparison

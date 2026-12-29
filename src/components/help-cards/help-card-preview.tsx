@@ -47,8 +47,8 @@ function BulletList({ items, size = "default" }: { items: string[]; size?: "defa
     <ul className={cn("space-y-2.5", text)}>
       {items.map((item) => (
         <li key={item} className="flex gap-2.5">
-          <span className="mt-[0.45em] h-2 w-2 shrink-0 rounded-full bg-[#ef5b2a]" aria-hidden />
-          <span className="text-[#17212b]">{item}</span>
+          <span className="mt-[0.45em] h-2 w-2 shrink-0 rounded-full bg-[#07483c]" aria-hidden />
+          <span className="text-[#092e28]">{item}</span>
         </li>
       ))}
     </ul>
@@ -73,7 +73,7 @@ function PreviewBlock({
   return (
     <section
       className={cn(
-        "rounded-2xl border bg-[#fffaf7] transition-[transform,box-shadow] duration-200",
+        "rounded-lg border bg-[#fffaf7] transition-[transform,box-shadow] duration-200",
         accent ? "border-[#edd6c5] bg-[#fff6ef]" : "border-[#edd6c5]",
         isLarge ? "p-4 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(53,30,12,0.06)]" : "p-3",
         className,
@@ -83,7 +83,7 @@ function PreviewBlock({
         <span
           className={cn(
             "inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg text-[11px] font-bold",
-            accent ? "bg-[#c8953d]/15 text-[#c8953d]" : "bg-[#ef5b2a]/12 text-[#ef5b2a]",
+            accent ? "bg-[#c8953d]/15 text-[#c8953d]" : "bg-[#07483c]/12 text-[#07483c]",
           )}
           aria-hidden
         >
@@ -92,7 +92,7 @@ function PreviewBlock({
         <h4
           className={cn(
             "font-bold uppercase tracking-[0.08em]",
-            accent ? "text-[#c8953d]" : "text-[#ef5b2a]",
+            accent ? "text-[#c8953d]" : "text-[#07483c]",
             isLarge ? "text-[11px] sm:text-xs" : "text-[10px] sm:text-[11px]",
           )}
         >
@@ -131,7 +131,7 @@ export function HelpCardPreview({
     <article
       id={previewId}
       className={cn(
-        "help-card-preview relative w-full overflow-hidden text-[#17212b]",
+        "help-card-preview relative w-full overflow-hidden text-[#092e28]",
         isLarge
           ? `${HC_PREVIEW_CARD} min-h-[320px]`
           : "aspect-video rounded-[1.5rem] border border-[#f0c9b2] bg-white shadow-[0_18px_50px_rgba(53,30,12,0.08)]",
@@ -141,7 +141,7 @@ export function HelpCardPreview({
     >
       {!isLarge ? (
         <div
-          className="pointer-events-none absolute -right-6 -top-8 select-none text-[6rem] font-black leading-none text-[#ef5b2a]/[0.05] sm:text-[8rem]"
+          className="pointer-events-none absolute -right-6 -top-8 select-none text-[6rem] font-black leading-none text-[#07483c]/[0.05] sm:text-[8rem]"
           aria-hidden
         >
           AS
@@ -152,16 +152,16 @@ export function HelpCardPreview({
         <div
           className={cn(
             "flex items-start justify-between gap-3",
-            isLarge ? "border-b border-[#ead2bf]/80 pb-4" : "border-b border-[#ead2bf] pb-3 sm:pb-4",
+            isLarge ? "border-b border-[#9abab0]/80 pb-4" : "border-b border-[#9abab0] pb-3 sm:pb-4",
           )}
         >
           <div className="min-w-0">
-            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#ef5b2a] sm:text-xs">
+            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#07483c] sm:text-xs">
               ACCESS STAMP
             </p>
-            <p className="mt-1 text-xs font-semibold text-[#5f6b76] sm:text-sm">{categoryLabel(card)}</p>
+            <p className="mt-1 text-xs font-semibold text-[#435e54] sm:text-sm">{categoryLabel(card)}</p>
           </div>
-          <span className="shrink-0 rounded-full border border-[#ead2bf]/80 bg-[#fffaf4] px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-[#5f6b76]">
+          <span className="shrink-0 rounded-full border border-[#9abab0]/80 bg-[#f1f7f3] px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-[#435e54]">
             HELP CARD
           </span>
         </div>
@@ -170,7 +170,7 @@ export function HelpCardPreview({
           <h3
             id={previewId ? `${previewId}-title` : undefined}
             className={cn(
-              "font-extrabold leading-tight tracking-[-0.03em] text-[#17212b]",
+              "font-extrabold leading-tight tracking-[-0.03em] text-[#092e28]",
               isLarge ? "text-xl sm:text-2xl" : "text-base sm:text-lg",
             )}
           >
@@ -178,7 +178,7 @@ export function HelpCardPreview({
           </h3>
           <p
             className={cn(
-              "mt-2 text-[#5f6b76]",
+              "mt-2 text-[#435e54]",
               isLarge ? "text-sm leading-6 sm:text-base sm:leading-7" : "text-xs leading-5 sm:text-sm sm:leading-6",
             )}
           >
@@ -202,42 +202,42 @@ export function HelpCardPreview({
                 </PreviewBlock>
               </div>
               <PreviewBlock title="Key line" icon="“" isLarge accent className="mt-4">
-                <blockquote className="text-sm font-semibold leading-6 text-[#17212b] sm:text-base sm:leading-7">
+                <blockquote className="text-sm font-semibold leading-6 text-[#092e28] sm:text-base sm:leading-7">
                   &ldquo;{displayKeyLine}&rdquo;
                 </blockquote>
               </PreviewBlock>
             </>
           ) : (
             <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-              <section className="rounded-xl border border-[#ead2bf]/90 bg-[#fffaf4] p-3">
-                <h4 className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#ef5b2a] sm:text-[11px]">
+              <section className="rounded-xl border border-[#9abab0]/90 bg-[#f1f7f3] p-3">
+                <h4 className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#07483c] sm:text-[11px]">
                   Check once
                 </h4>
                 <div className="mt-3">
                   <BulletList items={checkOnce} size="compact" />
                 </div>
               </section>
-              <section className="rounded-xl border border-[#ead2bf]/90 bg-[#fffaf4] p-3">
-                <h4 className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#ef5b2a] sm:text-[11px]">
+              <section className="rounded-xl border border-[#9abab0]/90 bg-[#f1f7f3] p-3">
+                <h4 className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#07483c] sm:text-[11px]">
                   Helpful ask
                 </h4>
                 <div className="mt-3">
                   <BulletList items={mustAsk} size="compact" />
                 </div>
               </section>
-              <section className="rounded-xl border border-[#ead2bf]/90 bg-[#fffaf4] p-3">
-                <h4 className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#ef5b2a] sm:text-[11px]">
+              <section className="rounded-xl border border-[#9abab0]/90 bg-[#f1f7f3] p-3">
+                <h4 className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#07483c] sm:text-[11px]">
                   Carry
                 </h4>
                 <div className="mt-3">
                   <BulletList items={carry} size="compact" />
                 </div>
               </section>
-              <section className="rounded-xl border border-[#ead2bf] bg-[#fff6ef] p-3">
+              <section className="rounded-xl border border-[#9abab0] bg-[#fff6ef] p-3">
                 <h4 className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#c8953d] sm:text-[11px]">
                   Key line
                 </h4>
-                <blockquote className="mt-3 text-[11px] font-semibold leading-6 text-[#17212b] sm:text-xs sm:leading-6">
+                <blockquote className="mt-3 text-[11px] font-semibold leading-6 text-[#092e28] sm:text-xs sm:leading-6">
                   &ldquo;{displayKeyLine}&rdquo;
                 </blockquote>
               </section>
@@ -245,7 +245,7 @@ export function HelpCardPreview({
           )}
         </div>
 
-        <p className="mt-4 text-[11px] font-medium leading-5 text-[#5f6b76] sm:text-xs">
+        <p className="mt-4 text-[11px] font-medium leading-5 text-[#435e54] sm:text-xs">
           Practical prompts, not legal advice.
         </p>
       </div>

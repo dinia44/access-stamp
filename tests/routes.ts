@@ -29,6 +29,4 @@ export const LINK_CRAWL_ROUTES = SMOKE_ROUTES.filter(
   (route) => !route.includes("/venue/"),
 );
 
-export const AXE_ROUTES = SMOKE_ROUTES.filter(
-  (route) => !route.includes("tribunal") && route !== "/submit-venue",
-);
+export const AXE_ROUTES = [...SMOKE_ROUTES, "/ai-toolkit/venue-questions", "/help-cards/wheelchair-access-venue", "/advice/ehc-plan-basics", "/ai-toolkit/tribunal-bundle-helper"] as const;

@@ -10,7 +10,7 @@ import { adviceTopicLabel } from "@/lib/advice-topics";
 export function GuideMetaLine({
   article,
   categoryLabel,
-  className = "text-sm text-[#76808F]",
+  className = "text-sm text-[#435e54]",
 }: {
   article: AdviceArticle;
   categoryLabel?: string;
@@ -21,7 +21,7 @@ export function GuideMetaLine({
     <p className={className}>
       {formatGuideMetaLine(article, categoryLabel)}
       {nationSuffix ? (
-        <span className="font-semibold text-[#C8430F]"> {nationSuffix}</span>
+        <span className="font-semibold text-[#07483c]"> {nationSuffix}</span>
       ) : null}
     </p>
   );
@@ -29,7 +29,7 @@ export function GuideMetaLine({
 
 export function GuideReviewedPill({ article }: { article: AdviceArticle }) {
   return (
-    <span className="inline-flex items-center rounded-full bg-[#EFF3E7] px-2.5 py-1 text-xs font-semibold text-[#5F7444]">
+    <span className="inline-flex items-center rounded-full bg-[#e2f1e9] px-2.5 py-1 text-xs font-semibold text-[#07483c]">
       Reviewed {getGuideLastReviewed(article)}
     </span>
   );
@@ -37,7 +37,7 @@ export function GuideReviewedPill({ article }: { article: AdviceArticle }) {
 
 export function GuideTagEyebrow({ article }: { article: AdviceArticle }) {
   return (
-    <span className="text-xs font-semibold uppercase tracking-[0.08em] text-[#C8430F]">
+    <span className="text-xs font-semibold uppercase tracking-[0.08em] text-[#07483c]">
       {getGuidePrimaryTag(article)}
     </span>
   );
@@ -45,7 +45,7 @@ export function GuideTagEyebrow({ article }: { article: AdviceArticle }) {
 
 export function GuideCategoryEyebrow({
   article,
-  className = "text-xs font-semibold uppercase tracking-[0.08em] text-[#C8430F]",
+  className = "text-xs font-semibold uppercase tracking-[0.08em] text-[#07483c]",
 }: {
   article: AdviceArticle;
   className?: string;

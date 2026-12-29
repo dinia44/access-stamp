@@ -1,7 +1,7 @@
 /** Shared visual tokens for the designed Help Card PDF and print HTML. */
 export const HELP_CARD_DOCUMENT_THEME = {
-  paper: "#FFF7EF",
-  ink: "#13201F",
+  paper: "#f1f7f3",
+  ink: "#092e28",
   muted: "#3F4E4D",
   rust: "#B83A12",
   rule: "#E4D4C4",

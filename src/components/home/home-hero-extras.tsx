@@ -22,7 +22,7 @@ export function HomeAccessCategories() {
           </div>
           <Link
             href="/venue-finder"
-            className="inline-flex min-h-11 items-center text-sm font-semibold text-[#D93E10] hover:text-[#45521F] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FFE2D3] focus-visible:ring-offset-2"
+            className="inline-flex min-h-11 items-center text-sm font-semibold text-[#07483c] hover:text-[#07483c] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#cff6e1] focus-visible:ring-offset-2"
           >
             View all categories →
           </Link>
@@ -33,7 +33,7 @@ export function HomeAccessCategories() {
             <li key={label}>
               <Link
                 href={`/venue-finder?filters=${encodeURIComponent(filter)}`}
-                className="group flex min-h-[72px] items-center rounded-2xl border border-border bg-background-2 px-4 py-3 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-[#E8C4A8] hover:bg-white hover:shadow-lg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FFE2D3] focus-visible:ring-offset-2"
+                className="group flex min-h-[72px] items-center rounded-lg border border-border bg-background-2 px-4 py-3 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-[#627d71] hover:bg-white hover:shadow-lg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#cff6e1] focus-visible:ring-offset-2"
               >
                 <span className="mr-3 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border bg-white text-muted">
                   <span className="text-xs font-bold">{label.slice(0, 2).toUpperCase()}</span>

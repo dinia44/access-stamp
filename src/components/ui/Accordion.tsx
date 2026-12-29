@@ -18,7 +18,7 @@ export function AccordionItem({ title, children, isOpen, onToggle, id }: Accordi
   const panelId = `panel-${itemId}`;
 
   return (
-    <div className="rounded-2xl border border-[var(--color-border)] bg-white shadow-[var(--shadow-soft)]">
+    <div className="rounded-lg border border-[var(--color-border)] bg-white shadow-[var(--shadow-soft)]">
       <button
         type="button"
         id={triggerId}
@@ -26,7 +26,7 @@ export function AccordionItem({ title, children, isOpen, onToggle, id }: Accordi
         aria-controls={panelId}
         onClick={onToggle}
         className={cn(
-          "flex min-h-12 w-full items-center justify-between rounded-2xl px-4 py-3 text-left font-semibold text-[var(--color-ink)]",
+          "flex min-h-12 w-full items-center justify-between rounded-lg px-4 py-3 text-left font-semibold text-[var(--color-ink)]",
           "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--as-focus)]/30 focus-visible:ring-offset-2",
         )}
       >

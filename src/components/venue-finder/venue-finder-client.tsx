@@ -2,22 +2,20 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { isDemoVenue } from "@/lib/venue-card";
-import { usePathname } from "next/navigation";
+import { pageQuery, PAGE_SIZE as VENUES_PER_PAGE, type Results } from "@/lib/venue-page";
+
 import { CLOUDINARY_MEDIA } from "@/lib/cloudinary-media";
-import type { Venue } from "@/lib/mock-data";
+
 import type { VenueCoordinates } from "@/lib/venue-coordinates";
 import { parseCoordinatePair } from "@/lib/venue-geography";
 import {
-  buildVenueFinderQueryString,
-  getFilteredVenuesWithMeta,
   hasVenueFinderSearchContext,
   parseVenueFinderSearchParams,
   type VenueFinderSearchState,
   type VenueFinderSort,
 } from "@/lib/venue-finder-params";
 import { VF_BTN_SECONDARY, VF_PAGE_BG } from "@/lib/venue-finder-cro";
-import { suggestVenueMailto } from "@/lib/venue-submission";
+
 import { track } from "@/lib/analytics";
 import { VenueSearchContext } from "./venue-search-context";
 import { BottomVenueCTA } from "./bottom-venue-cta";
@@ -30,10 +28,10 @@ import { VenueResultCard } from "./venue-result-card";
 import { VenueSearchPanel } from "./venue-search-panel";
 import { VenueListRow } from "./venue-list-row";
 
-const VENUES_PER_PAGE = 12;
+
 
 type Props = {
-  venues: Venue[];
+  firstPage: Results;
   initial: VenueFinderSearchState;
 };
 
@@ -83,8 +81,7 @@ function VenueFinderEmptyState({
             aria-live="polite"
             className="mt-2 text-base leading-7 text-muted"
           >
-            Try another name, remove a filter, or browse all demonstration
-            venues.
+            We’re preparing the Uckfield pilot. Results are examples only. Try a different filter or <Link className="underline" href="/ai-toolkit/venue-questions">write a question to a venue</Link>.
           </p>
           <div className="mt-5 flex flex-wrap items-center justify-center gap-3 md:justify-start">
             {trimmed && onClearQuery ? (
@@ -115,7 +112,7 @@ function VenueFinderEmptyState({
               </button>
             ) : (
               <a
-                href={suggestVenueMailto()}
+                href="/submit-venue"
                 className={`${VF_BTN_SECONDARY} inline-flex`}
               >
                 Suggest a venue
@@ -149,8 +146,8 @@ function VenueFinderHistorySync({
 type MapPanelComponent =
   typeof import("./venue-finder-map-panel").VenueFinderMapPanel;
 
-function VenueFinderInteractive({ venues, initial }: Props) {
-  const pathname = usePathname();
+function VenueFinderInteractive({ firstPage, initial }: Props) {
+
   const resultsRef = useRef<HTMLElement>(null);
   const mapRef = useRef<HTMLDivElement>(null);
   const searchPanelRef = useRef<HTMLDivElement>(null);
@@ -177,11 +174,11 @@ function VenueFinderInteractive({ venues, initial }: Props) {
   );
   const [MapPanel, setMapPanel] = useState<MapPanelComponent | null>(null);
   const [mapPanelLoading, setMapPanelLoading] = useState(false);
-  const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const restoreSlug = useRef("");
 
   useEffect(() => {
     const parsed = parseCoordinatePair(location);
-    if (parsed || !location.trim() || /^near me$/i.test(location.trim())) {
+    if (parsed || !/^[a-z]{1,2}\d[a-z\d]?\s*\d[a-z]{2}$/i.test(location.trim())) {
       return;
     }
 
@@ -220,18 +217,6 @@ function VenueFinderInteractive({ venues, initial }: Props) {
     };
   }, [location]);
 
-  const { venues: filtered, isExplicitNoResults } = useMemo(
-    () =>
-      getFilteredVenuesWithMeta(venues, {
-        query,
-        location,
-        filters: selectedFilters,
-        center: mapCenter ?? undefined,
-        sortBy,
-      }),
-    [venues, query, location, selectedFilters, mapCenter, sortBy],
-  );
-
   const zeroResultsTracked = useRef(false);
   const searchEpoch = `${query}|${location}|${selectedFilters.join(",")}|${sortBy}|${viewMode}`;
   const [pageEpoch, setPageEpoch] = useState(searchEpoch);
@@ -240,10 +225,32 @@ function VenueFinderInteractive({ venues, initial }: Props) {
     setPageEpoch(searchEpoch);
     setPageForEpoch(1);
   }
-  const page = Math.min(
-    pageForEpoch,
-    Math.max(1, Math.ceil(filtered.length / VENUES_PER_PAGE)),
-  );
+  const requestKey = JSON.stringify(pageQuery({ query, location, filters: selectedFilters, center: mapCenter ?? undefined, sortBy, page: pageForEpoch }));
+  const [result, setResult] = useState(() => ({key: JSON.stringify(pageQuery(initial)), data:firstPage}));
+  const [failed, fail] = useState("");
+  const pending = result.key !== requestKey;
+  const error = failed === requestKey;
+  const { venues:filtered, page, demos, total } = result.data;
+  const isExplicitNoResults = !pending && total === 0;
+  const paginated = filtered;
+  useEffect(() => {
+    if (!pending || error) return;
+    const controller = new AbortController();
+    const timer = setTimeout(async () => {
+      try {
+        const response = await fetch("/api/venue-results", { method:"POST", headers:{"Content-Type":"application/json"}, body:requestKey, signal:controller.signal });
+        if (!response.ok) throw new Error();
+        const data:Results = await response.json();
+        if (!controller.signal.aborted) setResult({key: requestKey,data});
+      } catch { if (!controller.signal.aborted) fail(requestKey); }
+    }, 180);
+    return () => {clearTimeout(timer);controller.abort();};
+  }, [pending,error,requestKey]);
+  useEffect(() => {
+    if (pending || !restoreSlug.current) return;
+    const link = document.getElementById("venue-"+restoreSlug.current)?.querySelector("a");
+    if (link) { link.focus();restoreSlug.current = ""; }
+  }, [pending,result]);
   const setPage = setPageForEpoch;
 
   const syncFromHistory = useCallback((state: VenueFinderSearchState) => {
@@ -260,43 +267,21 @@ function VenueFinderInteractive({ venues, initial }: Props) {
   }, []);
 
   useEffect(() => {
-    if (debounceRef.current) clearTimeout(debounceRef.current);
-    debounceRef.current = setTimeout(() => {
-      const next = buildVenueFinderQueryString({
-        query,
-        location,
-        filters: selectedFilters,
-        center: mapCenter ?? undefined,
-        sortBy,
-        page,
-        viewMode,
-      });
-      const current =
-        typeof window !== "undefined"
-          ? buildVenueFinderQueryString(
-              parseVenueFinderSearchParams(
-                new URLSearchParams(window.location.search),
-              ),
-            )
-          : "";
-      if (next === current) return;
-      const url =
-        (next ? `${pathname}?${next}` : pathname) + window.location.hash;
-      window.history.replaceState(window.history.state, "", url);
-    }, 200);
-    return () => {
-      if (debounceRef.current) clearTimeout(debounceRef.current);
-    };
-  }, [
-    query,
-    location,
-    selectedFilters,
-    mapCenter,
-    pathname,
-    sortBy,
-    page,
-    viewMode,
-  ]);
+    // Consume incoming search links once. New searches never enter browser URLs.
+    if (window.location.search) history.replaceState(history.state, "", locationPath());
+    function locationPath(){ return window.location.pathname + window.location.hash; }
+    if (!window.location.hash.startsWith("#venue-")) return;
+    try {
+      const raw = sessionStorage.getItem("as:finder-return");
+      if (!raw) return;
+      const { state, slug, until } = JSON.parse(raw);
+      sessionStorage.removeItem("as:finder-return");
+      if (until > Date.now() && "#venue-"+slug === window.location.hash && Array.isArray(state?.filters)) {
+        restoreSlug.current = slug;
+        syncFromHistory(state);
+      }
+    } catch { /* storage is optional */ }
+  }, [syncFromHistory]);
 
   useEffect(() => {
     if (!isExplicitNoResults) {
@@ -311,12 +296,7 @@ function VenueFinderInteractive({ venues, initial }: Props) {
     });
   }, [isExplicitNoResults, query, selectedFilters.length]);
 
-  const totalPages = Math.max(1, Math.ceil(filtered.length / VENUES_PER_PAGE));
-  const paginated = useMemo(() => {
-    const start = (page - 1) * VENUES_PER_PAGE;
-    return filtered.slice(start, start + VENUES_PER_PAGE);
-  }, [filtered, page]);
-
+  const totalPages = Math.max(1, Math.ceil(total / VENUES_PER_PAGE));
   const activeSelectedSlug =
     selectedSlug && filtered.some((venue) => venue.slug === selectedSlug)
       ? selectedSlug
@@ -357,7 +337,7 @@ function VenueFinderInteractive({ venues, initial }: Props) {
           lat: position.coords.latitude,
           lng: position.coords.longitude,
         };
-        setLocation(`${coords.lat.toFixed(4)}, ${coords.lng.toFixed(4)}`);
+        setLocation("Near me");
         setMapCenter(coords);
         setLocating(false);
         setLocationError(null);
@@ -374,7 +354,7 @@ function VenueFinderInteractive({ venues, initial }: Props) {
 
   const handleUserLocation = useCallback((coords: VenueCoordinates) => {
     setMapCenter(coords);
-    setLocation(`${coords.lat.toFixed(4)}, ${coords.lng.toFixed(4)}`);
+    setLocation("Near me");
   }, []);
 
   const handleSearch = useCallback(() => {
@@ -387,9 +367,9 @@ function VenueFinderInteractive({ venues, initial }: Props) {
     track("search_submitted", {
       has_query: Boolean(query.trim()),
       has_filters: selectedFilters.length > 0,
-      result_count: filtered.length,
+      result_count: total,
     });
-    if (filtered.length === 0 && hasContext) {
+    if (total === 0 && hasContext) {
       track("search_zero_results", {
         has_query: Boolean(query.trim()),
         has_filters: selectedFilters.length > 0,
@@ -401,7 +381,7 @@ function VenueFinderInteractive({ venues, initial }: Props) {
         : "smooth",
       block: "start",
     });
-  }, [filtered.length, location, mapCenter, query, selectedFilters]);
+  }, [total, location, mapCenter, query, selectedFilters]);
 
   const handleChangeLocation = useCallback(() => {
     searchPanelRef.current?.scrollIntoView({
@@ -454,7 +434,7 @@ function VenueFinderInteractive({ venues, initial }: Props) {
 
   return (
     <VenueSearchContext.Provider
-      value={`/venue-finder?${buildVenueFinderQueryString(searchState)}`}
+      value={searchState}
     >
       <div className={`vf-page min-h-screen ${VF_PAGE_BG}`}>
         <VenueFinderHero />
@@ -468,6 +448,7 @@ function VenueFinderInteractive({ venues, initial }: Props) {
             onQueryChange={setQuery}
             onLocationChange={(value) => {
               setLocation(value);
+              setGeocoding(false);setGeocodeError(null);
               const parsed = parseCoordinatePair(value);
               if (parsed) {
                 setMapCenter(parsed);
@@ -507,11 +488,12 @@ function VenueFinderInteractive({ venues, initial }: Props) {
             <section
               id="venue-results"
               aria-labelledby="venue-results-heading"
-              aria-busy={locating || geocoding}
+              aria-busy={locating || geocoding || (pending && !error)}
             >
+              {pending ? <div id="venue-results-heading" role="status">{error ? <button type="button" className="min-h-11 underline" onClick={()=>fail("")}>Search failed. Try again</button> : "Updating examples…"}</div> : <>
               <VenueResultsHeader
-                resultCount={filtered.length}
-                demoCount={filtered.filter(isDemoVenue).length}
+                resultCount={total}
+                demoCount={demos}
                 locating={locating}
                 geocoding={geocoding}
                 location={location}
@@ -530,9 +512,9 @@ function VenueFinderInteractive({ venues, initial }: Props) {
                 }}
               />
 
-              {viewMode !== "map" && filtered.length ? (
+              {total ? (
                 <>
-                  <ul
+                  {viewMode !== "map" && <ul
                     className={
                       viewMode === "grid"
                         ? "mt-6 grid gap-6 sm:grid-cols-2 xl:grid-cols-2"
@@ -560,7 +542,7 @@ function VenueFinderInteractive({ venues, initial }: Props) {
                         </li>
                       ),
                     )}
-                  </ul>
+                  </ul>}
 
                   {totalPages > 1 ? (
                     <nav
@@ -569,8 +551,8 @@ function VenueFinderInteractive({ venues, initial }: Props) {
                     >
                       <p className="text-sm text-muted">
                         Showing {(page - 1) * VENUES_PER_PAGE + 1}–
-                        {Math.min(page * VENUES_PER_PAGE, filtered.length)} of{" "}
-                        {filtered.length}
+                        {Math.min(page * VENUES_PER_PAGE, total)} of{" "}
+                        {total}
                       </p>
                       <div className="flex gap-2">
                         <button
@@ -599,7 +581,7 @@ function VenueFinderInteractive({ venues, initial }: Props) {
                     </nav>
                   ) : null}
                 </>
-              ) : viewMode !== "map" ? (
+              ) : (
                 <VenueFinderEmptyState
                   query={isExplicitNoResults ? query : undefined}
                   hasFilters={selectedFilters.length > 0}
@@ -607,11 +589,11 @@ function VenueFinderInteractive({ venues, initial }: Props) {
                   onClearFilters={clearFilters}
                   onBrowseAll={clearAllSearch}
                 />
-              ) : null}
+              )}</>}
             </section>
           </div>
 
-          {viewMode === "map" ? (
+          {!pending && total > 0 && viewMode === "map" ? (
             <aside
               className="order-3 space-y-6"
               aria-label="Map and visit planner"
@@ -638,7 +620,7 @@ function VenueFinderInteractive({ venues, initial }: Props) {
                         {location.trim() || "UK venues"}
                       </p>
                     </div>
-                    <div className="flex min-h-[280px] flex-col items-center justify-center rounded-2xl bg-gradient-to-br from-background-2 to-verified-pale px-6 text-center">
+                    <div className="flex min-h-[280px] flex-col items-center justify-center rounded-lg bg-gradient-to-br from-background-2 to-verified-pale px-6 text-center">
                       <p className="text-sm font-semibold text-heading">
                         Interactive map
                       </p>
@@ -683,6 +665,6 @@ function VenueFinderInteractive({ venues, initial }: Props) {
   );
 }
 
-export function VenueFinderClient({ venues, initial }: Props) {
-  return <VenueFinderInteractive venues={venues} initial={initial} />;
+export function VenueFinderClient({ firstPage, initial }: Props) {
+  return <VenueFinderInteractive firstPage={firstPage} initial={initial} />;
 }

@@ -38,17 +38,17 @@ export function ProblemComparison() {
 
         <FadeIn delayMs={100}>
           <div className={`${ABOUT_PANEL} overflow-hidden`}>
-            <div className="border-b border-[#F1D8C7] bg-[#FFF3E8] px-6 py-4">
-              <p className="text-sm font-bold text-[#13201F]">Vague access claims vs useful access details</p>
+            <div className="border-b border-[#9abab0] bg-[#e2f1e9] px-6 py-4">
+              <p className="text-sm font-bold text-[#092e28]">Vague access claims vs useful access details</p>
             </div>
             <div className="grid gap-0 sm:grid-cols-2">
-              <div className="border-b border-[#F1D8C7] p-6 sm:border-b-0 sm:border-r">
+              <div className="border-b border-[#9abab0] p-6 sm:border-b-0 sm:border-r">
                 <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[#B45309]">Weak information</p>
                 <ul className="mt-4 space-y-3">
                   {WEAK.map((item) => (
                     <li
                       key={item}
-                      className="rounded-xl border border-[#FDE68A]/60 bg-[#FFFBEB] px-3 py-2.5 text-sm text-[#5E6A66]"
+                      className="rounded-xl border border-[#FDE68A]/60 bg-[#FFFBEB] px-3 py-2.5 text-sm text-[#435e54]"
                     >
                       {item}
                     </li>
@@ -61,7 +61,7 @@ export function ProblemComparison() {
                   {USEFUL.map((item) => (
                     <li
                       key={item}
-                      className="rounded-xl border border-[#C8E6C9]/70 bg-[#EDF7ED] px-3 py-2.5 text-sm text-[#13201F]"
+                      className="rounded-xl border border-[#C8E6C9]/70 bg-[#e2f1e9] px-3 py-2.5 text-sm text-[#092e28]"
                     >
                       {item}
                     </li>

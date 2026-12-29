@@ -50,8 +50,8 @@ export function AIExplainerSection() {
         {AI_FEATURES.map((feature, index) => (
           <FadeIn key={feature.title} delayMs={index * 40}>
             <article className={`p-5 ${ABOUT_PANEL}`}>
-              <h3 className="text-base font-bold text-[#13201F]">{feature.title}</h3>
-              <p className="mt-2 text-sm leading-6 text-[#5E6A66]">{feature.body}</p>
+              <h3 className="text-base font-bold text-[#092e28]">{feature.title}</h3>
+              <p className="mt-2 text-sm leading-6 text-[#435e54]">{feature.body}</p>
             </article>
           </FadeIn>
         ))}

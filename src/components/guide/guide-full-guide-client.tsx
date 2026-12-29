@@ -8,7 +8,7 @@ export function GuideFullGuideToolbar() {
       <button
         type="button"
         onClick={() => window.print()}
-        className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-[#E8C4A8] bg-white px-4 text-sm font-semibold text-heading transition-colors hover:bg-[#FFF3E8] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#F04A16] focus-visible:outline-offset-2 print:hidden"
+        className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-[#627d71] bg-white px-4 text-sm font-semibold text-heading transition-colors hover:bg-[#e2f1e9] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#07483c] focus-visible:outline-offset-2 print:hidden"
       >
         Print guide
       </button>

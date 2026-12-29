@@ -8,7 +8,7 @@ export type FeatureChipItem = {
 };
 
 function FeatureIcon({ icon }: { icon: FeatureChipIcon }) {
-  const cls = "h-3.5 w-3.5 shrink-0 text-[#5F7444]";
+  const cls = "h-3.5 w-3.5 shrink-0 text-[#07483c]";
   if (icon === "step-free") {
     return (
       <svg viewBox="0 0 24 24" className={cls} fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
@@ -66,7 +66,7 @@ export function FeatureChip({
 }) {
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-full border border-[#EFE5DA] bg-[#FAF4ED] px-2.5 py-1 text-[11px] font-medium text-[#4A5263] ${className}`}
+      className={`inline-flex items-center gap-1 rounded-full border border-[#9abab0] bg-[#e2f1e9] px-2.5 py-1 text-[11px] font-medium text-[#435e54] ${className}`}
     >
       <FeatureIcon icon={icon} />
       {label}

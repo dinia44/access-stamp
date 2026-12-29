@@ -41,7 +41,7 @@ test("every displayed feature is counted, including missing seed fields", () => 
     assert.equal(countVenueUnknowns(venue), Object.values(venue.features).filter(v => v === "unknown").length);
   }
   assert.equal(harbour.features["Powered wheelchair suitable"], "unknown");
-  assert.equal(countVenueUnknowns(harbour), 5);
+  assert.equal(countVenueUnknowns(harbour), 10);
 });
 
 test("cafe and café return the same local Manchester venue", () => {

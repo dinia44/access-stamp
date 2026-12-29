@@ -20,7 +20,7 @@ export type UserChairDims = {
   overallLengthCm?: number;
 };
 
-/** Structured measurements take priority over legacy photo-caption parsing. */
+/** Only structured measurements participate. Captions are retained separately. */
 export function parseVenueAuditMeasurements(venue: Venue): VenueAuditNumbers {
   const openings: VenueOpening[] = [];
   const valid = (value: number | undefined): value is number =>
@@ -35,28 +35,10 @@ export function parseVenueAuditMeasurements(venue: Venue): VenueAuditNumbers {
       label: "Toilet door",
       widthCm: venue.measurements.toiletDoorWidthCm,
     });
-  let turningSpaceCm: number | null = null;
-  const measurementNotes: string[] = openings.map(
-    ({ label, widthCm }) => `${label}: ${widthCm} cm`,
-  );
-  const hasStructuredOpenings = openings.length > 0;
+  const turningSpaceCm = valid(venue.measurements?.turningSpaceCm) ? venue.measurements.turningSpaceCm : null;
+  const measurementNotes = openings.map(({label,widthCm}) => label + ": " + widthCm + " cm");
   for (const photo of venue.photos ?? []) {
-    const measurement = photo.measurement?.trim();
-    if (!measurement) continue;
-    if (/turning|circle|diameter/i.test(measurement)) {
-      const value = measurement.match(/(\d+(?:\.\d+)?)\s*cm/i);
-      if (value) turningSpaceCm = Number(value[1]);
-    }
-    if (
-      !hasStructuredOpenings &&
-      /door|doorway|opening|entrance width|clear width/i.test(measurement)
-    ) {
-      const value = measurement.match(/(\d+(?:\.\d+)?)\s*cm/i);
-      if (value && Number(value[1]) > 0) {
-        openings.push({ label: photo.label, widthCm: Number(value[1]) });
-        measurementNotes.push(measurement);
-      }
-    }
+    if (photo.measurement?.trim()) measurementNotes.push("Caption only, excluded from fit: " + photo.measurement.trim());
   }
   return {
     openings,
@@ -75,31 +57,12 @@ export function parseUserChairDimensions(text: string): UserChairDims {
   const t = text.trim();
   if (!t) return {};
 
-  const xy = t.match(/\b(\d{2,3})\s*[x×]\s*(\d{2,3})\s*(?:cm)?\b/i);
-  if (xy) {
-    const a = parseInt(xy[1], 10);
-    const b = parseInt(xy[2], 10);
-    const w = Math.min(a, b);
-    const l = Math.max(a, b);
-    return { overallWidthCm: w, overallLengthCm: l };
-  }
-
-  const widthMatch =
-    t.match(/\b(?:overall\s+)?width\s*:?\s*(\d{2,3})\s*cm\b/i) ??
-    t.match(/\b(\d{2,3})\s*cm\s*(?:wide|width|across)\b/i) ??
-    t.match(/\bchair\s+(?:is\s+)?(\d{2,3})\s*cm\b/i);
-  if (widthMatch) {
-    const w = parseInt(widthMatch[1], 10);
-    if (!Number.isNaN(w)) return { overallWidthCm: w };
-  }
-
-  const loneCm = t.match(/\b(\d{2,3})\s*cm\b/);
-  if (loneCm && /fit|door|through|narrow|venue|clear|will/i.test(t)) {
-    const w = parseInt(loneCm[1], 10);
-    if (!Number.isNaN(w) && w >= 40 && w <= 120) return { overallWidthCm: w };
-  }
-
-  return {};
+  if (/\d\s*(inches|inch|in|ft|feet|mm|metres?|m)\b|["″×]|\d\s*x\s*\d/i.test(t)) return {};
+  if ((t.match(/\d+(?:[.,]\d+)?\s*cm\b/gi) ?? []).length !== 1) return {};
+  const match = t.match(/\b(?:powerchair|wheelchair|chair)(?:['’]s)?\s+(?:(?:overall|outer)\s+)?(?:width\s*)?(?:(?:is|measures)\s*|:\s*)?(\d{2,3}(?:[.,]\d+)?)\s*cm\b/i);
+  if (!match || (!/width/i.test(match[0]) && !/cm\s+(?:wide|across)\b/i.test(t))) return {};
+  const width = Number(match[1].replace(",", "."));
+  return Number.isFinite(width) ? { overallWidthCm: width } : {};
 }
 
 export type FitAssessment = {
@@ -120,7 +83,7 @@ export function assessChairAgainstVenue(
     };
   }
   const audit = parseVenueAuditMeasurements(venue);
-  const required = width + DOOR_CLEARANCE_CM;
+  const required = Number((width + DOOR_CLEARANCE_CM).toFixed(6));
   const type = toVerificationType(venue.verificationType ?? venue.verification);
   const demo = type === "demo";
   const detailLines = [

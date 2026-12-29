@@ -163,12 +163,12 @@ function VoiceOrb({
 }) {
   const base =
     state === "listening"
-      ? "from-emerald-300/70 via-[#FFE2D3]/70 to-[#F04A16]/60"
+      ? "from-emerald-300/70 via-[#cff6e1]/70 to-[#07483c]/60"
       : state === "speaking"
         ? "from-amber-300/75 via-orange-300/70 to-rose-300/70"
         : state === "thinking"
-          ? "from-[#FFE2D3]/70 via-[#F04A16]/55 to-[#59682A]/60"
-          : "from-[#FFE2D3]/55 via-[#FFF3E8]/60 to-[#F1D8C7]/55";
+          ? "from-[#cff6e1]/70 via-[#07483c]/55 to-[#07483c]/60"
+          : "from-[#cff6e1]/55 via-[#e2f1e9]/60 to-[#9abab0]/55";
 
   return (
     <div className="relative grid h-[184px] w-[184px] place-items-center">
@@ -192,10 +192,10 @@ function VoiceOrb({
       />
       <div className="absolute inset-[32px] rounded-full bg-navy/92 backdrop-blur-[1px]" />
       <div className="relative z-10 text-center text-white">
-        <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#FFE2D3]">
+        <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#cff6e1]">
           {state === "listening" ? "Listening" : state === "speaking" ? "Speaking" : state === "thinking" ? "Thinking" : "Ready"}
         </div>
-        <div className="mt-1 text-[11px] text-[#FFE2D3]/90">Access Stamp Voice</div>
+        <div className="mt-1 text-[11px] text-[#cff6e1]/90">Access Stamp Voice</div>
       </div>
     </div>
   );
@@ -1177,7 +1177,7 @@ export function ChatWidget() {
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
                     <div className="text-sm font-semibold">Hands-free mode</div>
-                    <div className="text-xs text-[#FFE2D3]" aria-live="polite">
+                    <div className="text-xs text-[#cff6e1]" aria-live="polite">
                       <div className="flex flex-wrap items-center gap-2">
                         <span
                           className={cn(
@@ -1185,12 +1185,12 @@ export function ChatWidget() {
                             handsFreeState === "listening"
                               ? "bg-emerald-500/25 text-emerald-100"
                               : handsFreeState === "processing"
-                                ? "bg-[#FFE2D3]/40 text-[#FFE2D3]"
+                                ? "bg-[#cff6e1]/40 text-[#cff6e1]"
                                 : handsFreeState === "speaking"
                                   ? "bg-amber-500/25 text-warning-100"
                                   : handsFreeState === "error"
                                     ? "bg-rose-500/25 text-rose-100"
-                                    : "bg-white/15 text-[#FFE2D3]",
+                                    : "bg-white/15 text-[#cff6e1]",
                           )}
                         >
                           {statusLabel}
@@ -1206,7 +1206,7 @@ export function ChatWidget() {
                           </button>
                         ) : null}
                       </div>
-                      <div className="mt-1 text-[10px] font-medium uppercase tracking-wide text-[#FFE2D3]/90">
+                      <div className="mt-1 text-[10px] font-medium uppercase tracking-wide text-[#cff6e1]/90">
                         Pipeline: {handsFreeState} · Mic: {listening ? "on" : "off"} · TTS: {speaking ? "playing" : "idle"}
                       </div>
                     </div>
@@ -1532,7 +1532,7 @@ export function ChatWidget() {
           <div className="relative flex items-center justify-between gap-3 border-b border-white/15 bg-gradient-to-r from-blue to-navy px-4 py-3 text-white">
             <div className="min-w-0">
               <div className="text-2sm font-semibold">Ask Access Stamp AI</div>
-              <div className="text-xs text-[#FFE2D3]">
+              <div className="text-xs text-[#cff6e1]">
                 <span className="inline-flex items-center gap-2">
                   <span className="h-2 w-2 rounded-full bg-green-400" aria-hidden />
                   Online · Ready to help

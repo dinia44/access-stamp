@@ -83,6 +83,8 @@ test("generated plans reject invented citations, blank content and malformed val
     { ...plan, steps: [{ text: "Ask", sourceSlug: "invented" }] },
     { ...plan, steps: [{ text: " ", sourceSlug: article.slug }] },
     { ...plan, unknowns: [null] },
+    { ...plan, steps: [{text:"You qualify automatically and must file tomorrow.", sourceSlug:article.slug}] },
+    { ...plan, summary: "You are entitled to £100 a day." },
   ]) {
     assert.equal(validAskPlan(invalid, sources), false);
   }

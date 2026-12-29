@@ -5,7 +5,7 @@ export const ACCESS_AREAS = [
   },
   {
     title: "Inside the venue",
-    points: ["Turning space (150cm+)", "Lift access", "Quiet environment", "Powered wheelchair suitable"],
+    points: ["Step-free route", "Wheelchair seating", "Turning space (150cm+)", "Lift access", "Quiet environment", "Powered wheelchair suitable"],
   },
   {
     title: "Toilets",
@@ -13,7 +13,7 @@ export const ACCESS_AREAS = [
   },
   {
     title: "Parking & support",
-    points: ["Nearby Blue Badge parking", "Staff disability awareness"],
+    points: ["Nearby Blue Badge parking", "Drop-off nearby", "Hearing loop", "Staff assistance", "Staff disability awareness"],
   },
 ] as const;
 

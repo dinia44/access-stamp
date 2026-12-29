@@ -24,7 +24,7 @@ export function HomeHeroGuidanceCta() {
   return (
     <section className="relative z-20 -mt-4 px-4 pb-4 sm:px-6 lg:px-8" aria-labelledby="guidance-cta-heading">
       <PageContainer>
-        <div className="relative overflow-hidden rounded-3xl border border-[#F1D8C7] bg-gradient-to-r from-[#FFE2D3] via-[#FFF3E8] to-[#FFE8D6] p-6 shadow-xl shadow-[#F04A16]/10 sm:p-8 lg:p-10">
+        <div className="relative overflow-hidden rounded-lg border border-[#9abab0] bg-gradient-to-r from-[#cff6e1] via-[#e2f1e9] to-[#e2f1e9] p-6 shadow-xl shadow-[#07483c]/10 sm:p-8 lg:p-10">
           <div
             className="pointer-events-none absolute inset-0 opacity-40"
             aria-hidden
@@ -36,14 +36,14 @@ export function HomeHeroGuidanceCta() {
 
           <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:gap-10">
             <div className="flex shrink-0 items-start gap-5">
-              <span className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-[#F1D8C7] bg-white text-[#F04A16] shadow-md shadow-[#F04A16]/10">
+              <span className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-[#9abab0] bg-white text-[#07483c] shadow-md shadow-[#07483c]/10">
                 <BookIcon className="h-6 w-6" />
               </span>
               <div className="max-w-2xl pt-1">
-                <h2 id="guidance-cta-heading" className="text-xl font-bold tracking-[-0.02em] text-[#13201F] sm:text-2xl">
+                <h2 id="guidance-cta-heading" className="text-xl font-bold tracking-[-0.02em] text-[#092e28] sm:text-2xl">
                   Need practical guidance beyond venue search?
                 </h2>
-                <p className="mt-2 text-base leading-7 text-[#5E6A66]">
+                <p className="mt-2 text-base leading-7 text-[#435e54]">
                   Explore trusted disability advice and get clear, practical answers from our AI assistant — anytime.
                 </p>
               </div>

@@ -22,7 +22,7 @@ export type VenueFeatureKey =
   | "seating";
 
 import type { VerificationType } from "@/lib/venue-verification";
-import { toVerificationType } from "@/lib/venue-verification";
+import { currentEvidence, toVerificationType } from "@/lib/venue-verification";
 
 export type VenueVerification = VerificationType;
 export type VenueConfidence = "High" | "Medium" | "Low";
@@ -41,6 +41,7 @@ export type VenuePhoto = VenueImage & {
 export type VenueMeasurements = {
   entranceWidthCm?: number;
   toiletDoorWidthCm?: number;
+  turningSpaceCm?: number;
   clearanceCm: number;
 };
 
@@ -52,6 +53,13 @@ export type VenueContactDetails = {
   checkedAt: string;
 };
 
+export type FieldEvidence = {
+  source: string;
+  owner: string;
+  checked: string;
+  recheck: string;
+  disputed?: boolean;
+};
 export type Venue = {
   id: string;
   slug: string;
@@ -71,6 +79,7 @@ export type Venue = {
   featuresDetail: Record<string, "yes" | "no" | "unknown">;
   photos: VenuePhoto[];
   locationSnapshot?: { src: string; alt: string };
+  evidence?: Record<string, FieldEvidence>;
   measurements?: VenueMeasurements;
   contact?: VenueContactDetails;
 };
@@ -86,6 +95,7 @@ type VenueSeedRecord = {
   tags: string[];
   verification: "Community reported" | "Access Stamp checked" | "Not yet verified" | "Demo listing" | VerificationType;
   verificationType?: VerificationType;
+  evidence?: Record<string, FieldEvidence>;
   measurements?: VenueMeasurements;
   contact?: VenueContactDetails;
   lastUpdated: string;
@@ -126,27 +136,25 @@ function mapVerification(record: VenueSeedRecord): VenueVerification {
 
 function deriveFeatureKeys(
   features: Record<string, "yes" | "no" | "unknown">,
-  tags: string[],
 ): VenueFeatureKey[] {
   const keys: VenueFeatureKey[] = [];
   if (features["Step-free entrance"] === "yes") keys.push("step_free");
   if (features["Accessible toilet"] === "yes") keys.push("accessible_toilet");
   if (features["Nearby Blue Badge parking"] === "yes") keys.push("parking");
   if (features["Lift access"] === "yes") keys.push("lift");
-  if (tags.some((tag) => /hearing\s*loop/i.test(tag))) keys.push("hearing_loop");
+  if (features["Hearing loop"] === "yes") keys.push("hearing_loop");
   if (features["Quiet environment"] === "yes") keys.push("quiet_space");
-  if (features["Staff disability awareness"] === "yes") keys.push("assistance");
-  if (
-    features["Turning space (150cm+)"] === "yes" ||
-    features["Powered wheelchair suitable"] === "yes"
-  ) {
-    keys.push("seating");
-  }
+  if (features["Staff assistance"] === "yes") keys.push("assistance");
+  if (features["Wheelchair seating"] === "yes") keys.push("seating");
   return keys;
 }
 
 function toCanonicalVenue(record: VenueSeedRecord): Venue {
   const { town, area, postcodePrefix } = parseLocation(record.location);
+  const features = completeVenueFeatures(record.features);
+  const demo = mapVerification(record) === "demo";
+  const usable = (key: string) => demo || currentEvidence(record.evidence?.[key]);
+  for (const key of Object.keys(features)) if (!usable(key)) features[key] = "unknown";
   const photos = (record.photos ?? []).map((photo) => ({
     src: photo.src,
     alt: photo.alt,
@@ -163,17 +171,23 @@ function toCanonicalVenue(record: VenueSeedRecord): Venue {
     postcodePrefix,
     category: CATEGORY_MAP[record.type] ?? "Other",
     accessScore: record.accessScore,
-    features: deriveFeatureKeys(record.features, record.tags),
+    features: deriveFeatureKeys(features),
     images: photos.map(({ src, alt }) => ({ src, alt })),
     summary: record.summary,
     verification: mapVerification(record),
     confidence: record.confidence,
     lastUpdated: record.lastUpdated,
     tags: record.tags,
-    featuresDetail: completeVenueFeatures(record.features),
+    featuresDetail: features,
     photos,
     locationSnapshot: record.locationSnapshot,
-    measurements: record.measurements,
+    evidence: record.evidence,
+    measurements: record.measurements && {
+      clearanceCm: record.measurements.clearanceCm,
+      entranceWidthCm: usable("entranceWidthCm") ? record.measurements.entranceWidthCm : undefined,
+      toiletDoorWidthCm: usable("toiletDoorWidthCm") ? record.measurements.toiletDoorWidthCm : undefined,
+      turningSpaceCm: usable("turningSpaceCm") ? record.measurements.turningSpaceCm : undefined,
+    },
     contact: record.contact,
   };
 }

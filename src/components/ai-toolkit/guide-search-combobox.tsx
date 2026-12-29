@@ -76,8 +76,8 @@ export function GuideSearchCombobox({ articles, value, onChange }: Props) {
             type="button"
             className={`min-h-9 rounded-full border px-3 text-xs font-semibold transition ${
               category === option.value
-                ? "border-[#F04A16] bg-[#FDE9DD] text-[#C8430F]"
-                : "border-border bg-card text-muted hover:border-[#F04A16]/40"
+                ? "border-[#07483c] bg-[#FDE9DD] text-[#07483c]"
+                : "border-border bg-card text-muted hover:border-[#07483c]/40"
             }`}
             aria-pressed={category === option.value}
             onClick={() => setCategory(option.value)}
@@ -120,7 +120,7 @@ export function GuideSearchCombobox({ articles, value, onChange }: Props) {
           <ul
             id={listId}
             role="listbox"
-            className="absolute z-20 mt-2 max-h-72 w-full overflow-y-auto rounded-2xl border border-border bg-card py-2 shadow-lg"
+            className="absolute z-20 mt-2 max-h-72 w-full overflow-y-auto rounded-lg border border-border bg-card py-2 shadow-lg"
           >
             {showSuggestions && recent.length ? (
               <li className="px-3 py-1 text-xs font-semibold uppercase tracking-wide text-muted">Recently used</li>
@@ -157,7 +157,7 @@ export function GuideSearchCombobox({ articles, value, onChange }: Props) {
               <li key={article.slug}>
                 <button
                   type="button"
-                  className="min-h-9 rounded-full border border-border bg-card px-3 text-xs font-semibold text-heading hover:border-[#F04A16]/40"
+                  className="min-h-9 rounded-full border border-border bg-card px-3 text-xs font-semibold text-heading hover:border-[#07483c]/40"
                   onClick={() => selectGuide(article)}
                 >
                   {article.title.length > 42 ? `${article.title.slice(0, 39)}…` : article.title}

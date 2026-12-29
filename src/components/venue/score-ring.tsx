@@ -15,11 +15,11 @@ export function ScoreRing({ score, size = "md", className = "" }: ScoreRingProps
   return (
     <div className={`flex shrink-0 flex-col items-center ${className}`} aria-hidden>
       <div
-        className={`relative flex items-center justify-center rounded-full border-4 border-[#5F7444] font-[family-name:var(--font-heading)] font-medium text-[#20242E] ${SIZE_CLASSES[size]}`}
+        className={`relative flex items-center justify-center rounded-full border-4 border-[#07483c] font-[family-name:var(--font-heading)] font-medium text-[#092e28] ${SIZE_CLASSES[size]}`}
       >
         {score}%
       </div>
-      <span className="mt-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#76808F]">
+      <span className="mt-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#435e54]">
         Access score
       </span>
     </div>

@@ -7,7 +7,7 @@ import { track } from "@/lib/analytics";
 import { HOME_INPUT, homeChipClass } from "@/components/home/home-theme";
 
 function ChipIcon({ label }: { label: string }) {
-  const cls = "h-4 w-4 shrink-0 text-[#F04A16]";
+  const cls = "h-4 w-4 shrink-0 text-[#07483c]";
   if (label === "Step-free access") {
     return (
       <svg viewBox="0 0 24 24" className={cls} fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
@@ -95,8 +95,8 @@ export function AccessStampSearchBox({ integrated = false }: AccessStampSearchBo
   };
 
   const panelClass = integrated
-    ? "relative z-20 scroll-mt-28 w-full rounded-3xl border border-[#F1D8C7]/80 bg-white/95 p-6 shadow-xl shadow-[#F04A16]/8 backdrop-blur-xl sm:p-7 lg:p-8"
-    : "relative z-20 scroll-mt-28 w-full rounded-3xl border border-[#F1D8C7]/80 bg-white/95 p-6 shadow-xl shadow-[#F04A16]/8 backdrop-blur-xl lg:p-8";
+    ? "relative z-20 scroll-mt-28 w-full rounded-lg border border-[#9abab0]/80 bg-white/95 p-6 shadow-xl shadow-[#07483c]/8 backdrop-blur-xl sm:p-7 lg:p-8"
+    : "relative z-20 scroll-mt-28 w-full rounded-lg border border-[#9abab0]/80 bg-white/95 p-6 shadow-xl shadow-[#07483c]/8 backdrop-blur-xl lg:p-8";
 
   const filterChips = (
     <div className="flex flex-wrap gap-2">
@@ -132,7 +132,7 @@ export function AccessStampSearchBox({ integrated = false }: AccessStampSearchBo
       >
         <div className="grid gap-4 lg:grid-cols-2">
           <div>
-            <label htmlFor="platform-search-query" className="mb-2 block text-base font-medium text-[#2A3836]">
+            <label htmlFor="platform-search-query" className="mb-2 block text-base font-medium text-[#092e28]">
               Venue name or category
             </label>
             <input
@@ -147,7 +147,7 @@ export function AccessStampSearchBox({ integrated = false }: AccessStampSearchBo
             />
           </div>
           <div>
-            <label htmlFor="platform-search-location" className="mb-2 block text-base font-medium text-[#2A3836]">
+            <label htmlFor="platform-search-location" className="mb-2 block text-base font-medium text-[#092e28]">
               Town or postcode
             </label>
             <input
@@ -171,7 +171,7 @@ export function AccessStampSearchBox({ integrated = false }: AccessStampSearchBo
       <div className="mt-5 md:hidden">
         <button
           type="button"
-          className="inline-flex min-h-[44px] w-full items-center justify-between rounded-2xl border border-[#F1D8C7] bg-white px-4 text-sm font-semibold text-[#13201F]"
+          className="inline-flex min-h-[44px] w-full items-center justify-between rounded-lg border border-[#9abab0] bg-white px-4 text-sm font-semibold text-[#092e28]"
           aria-expanded={filtersOpen}
           aria-controls={filtersId}
           onClick={() => {
@@ -190,7 +190,7 @@ export function AccessStampSearchBox({ integrated = false }: AccessStampSearchBo
             {filterChips}
           </div>
         ) : selectedCount > 0 ? (
-          <p className="mt-2 text-sm text-[#5E6A66]">{selectedCount} access filter{selectedCount > 1 ? "s" : ""} selected.</p>
+          <p className="mt-2 text-sm text-[#435e54]">{selectedCount} access filter{selectedCount > 1 ? "s" : ""} selected.</p>
         ) : null}
       </div>
 

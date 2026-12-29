@@ -2,7 +2,7 @@ import Image from "next/image";
 import { EXAMPLE_VENUE_PHOTOS } from "@/lib/venue-photo-examples";
 
 const TRUST_POINTS = [
-  "Real access detail",
+  "Illustrative access details",
   "Plan and confirm before travel",
   "Built by disabled people",
 ] as const;
@@ -23,12 +23,11 @@ export function VenueFinderHero() {
             id="venue-finder-heading"
             className="max-w-3xl text-3xl font-semibold leading-[1.08] tracking-[-0.04em] text-heading sm:text-4xl lg:text-5xl"
           >
-            Explore the Access Stamp venue experience
+            Explore example venues
           </h1>
 
           <p className="mt-4 max-w-xl text-base leading-7 text-muted">
-            Explore demonstration listings to see how measurements, evidence
-            labels and unknowns help you compare a venue with your needs.
+            We’re starting in Uckfield. All listings are demonstrations while we prepare our first local checks. Do not use them to plan a visit.
           </p>
 
           <ul

@@ -6,7 +6,7 @@ export function MethodologyLink({ className }: { className?: string }) {
     <Link
       href="/methodology"
       className={cn(
-        "inline-flex min-h-[44px] items-center text-sm font-semibold text-[#C8430F] underline-offset-2 hover:underline",
+        "inline-flex min-h-[44px] items-center text-sm font-semibold text-[#07483c] underline-offset-2 hover:underline",
         className,
       )}
     >

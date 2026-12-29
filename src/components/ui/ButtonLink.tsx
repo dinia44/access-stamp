@@ -14,7 +14,7 @@ const variantClasses: Record<ButtonLinkVariant, string> = {
   outline:
     "border border-[var(--color-border-mid)] bg-transparent text-[var(--color-ink)] hover:bg-[var(--background-2)]",
   chip:
-    "rounded-full border border-[var(--color-border)] bg-[var(--background-2)] text-[var(--color-ink)] hover:bg-white data-[selected=true]:border-[var(--color-secondary)] data-[selected=true]:bg-[#EDF7ED] data-[selected=true]:text-[var(--color-secondary)]",
+    "rounded-full border border-[var(--color-border)] bg-[var(--background-2)] text-[var(--color-ink)] hover:bg-white data-[selected=true]:border-[var(--color-secondary)] data-[selected=true]:bg-[#e2f1e9] data-[selected=true]:text-[var(--color-secondary)]",
 };
 
 const sizeClasses: Record<ButtonLinkSize, string> = {
@@ -38,7 +38,7 @@ export function ButtonLink({
     <Link
       href={href}
       className={cn(
-        "as-transition inline-flex items-center justify-center gap-2 rounded-2xl font-semibold",
+        "as-transition inline-flex items-center justify-center gap-2 rounded-lg font-semibold",
         "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--as-focus)]/30 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--as-bg)]",
         "active:scale-[0.98]",
         variantClasses[variant],

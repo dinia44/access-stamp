@@ -46,18 +46,18 @@ const TOOL_TIME: Record<string, string> = {
 const TOOL_CTA: Record<string, string> = {
   "letter-builder": "Build a draft letter",
   "evidence-checklist": "Build a checklist",
-  "venue-questions": "Generate questions",
+  "venue-questions": "Write a message",
   "venue-fit-planner": "Plan my visit",
-  "access-needs-profiler": "Start profiler",
+  "access-needs-profiler": "Plan my next steps",
   "article-companion": "Open companion",
   "tribunal-bundle-helper": "Start bundle helper",
 };
 
 export default function AiToolkitPage() {
   return (
-    <div className="min-h-screen bg-[#FDFBF8] text-[#20242E]">
+    <div className="min-h-screen bg-[#f1f7f3] text-[#092e28]">
       <div className="mx-auto max-w-5xl px-4 pt-12">
-        <h1 className="text-4xl font-bold">Tools</h1>
+        <h1 className="text-4xl font-bold">Planning tools</h1>
         <p className="mt-4">
           Not sure which tool you need?{" "}
           <Link href="/ask" className="font-semibold underline">
@@ -65,7 +65,7 @@ export default function AiToolkitPage() {
           </Link>{" "}
           to start with your situation.
         </p>
-        <h2 className="mt-10 text-2xl font-semibold">More tools</h2>
+        <h2 className="mt-10 text-2xl font-semibold">Choose what you need</h2>
       </div>
       <ToolkitTrustStrip />
 

@@ -87,7 +87,7 @@ export const RIGHTS_COMMON_ISSUES: RightsCommonIssue[] = [
     accent: "violet",
     icon: "📋",
     guideSlug: "nhs-complaints",
-    external: [{ label: "NHS complaints — overview", href: "https://www.nhs.uk/nhs-services/hospitals/how-to-complain-to-the-nhs/" }],
+    external: [{ label: "NHS complaints — overview", href: "https://www.england.nhs.uk/contact-us/feedback-and-complaints/complaint/" }],
   },
   {
     id: "housing-barriers",
@@ -134,7 +134,7 @@ export const RIGHTS_COMMON_ISSUES: RightsCommonIssue[] = [
     accent: "blue",
     icon: "🤝",
     guideSlug: "advocacy",
-    external: [{ label: "NHS — find an advocate", href: "https://www.nhs.uk/nhs-services/hospitals/how-to-get-an-advocate/" }],
+    external: [{ label: "NHS — find an advocate", href: "https://www.nhs.uk/social-care-and-support/help-from-social-services-and-charities/someone-to-speak-up-for-you-advocate/" }],
   },
   {
     id: "eass",
@@ -221,7 +221,7 @@ export const RIGHTS_COMMON_ISSUES: RightsCommonIssue[] = [
     accent: "blue",
     icon: "♿",
     guideSlug: "nhs-wheelchair-services",
-    external: [{ label: "NHS — wheelchairs and mobility", href: "https://www.nhs.uk/nhs-services/prescriptions-and-pharmacies/wheelchairs-and-mobility-equipment/" }],
+    external: [{ label: "NHS — wheelchairs and mobility", href: "https://www.nhs.uk/social-care-and-support/care-services-equipment-and-care-homes/walking-aids-wheelchairs-and-mobility-scooters/" }],
   },
   {
     id: "social-care-assessment",

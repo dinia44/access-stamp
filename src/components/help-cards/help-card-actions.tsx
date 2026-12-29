@@ -146,14 +146,14 @@ export function HelpCardActions({
           <textarea
             value={customKeyLine ?? lineToCopy}
             rows={3}
-            className="mt-2 w-full rounded-2xl border border-border bg-white px-3 py-2 text-sm"
+            className="mt-2 w-full rounded-lg border border-border bg-white px-3 py-2 text-sm"
             onChange={(event) => onCustomKeyLineChange(event.target.value)}
           />
         </label>
       ) : null}
 
       {showHelper ? (
-        <p className="text-sm leading-relaxed text-[#5f6b76]">
+        <p className="text-sm leading-relaxed text-[#435e54]">
           Save as image for your phone, or use Save as PDF for printing. Edit the quick line before exporting if you
           need different wording.
         </p>

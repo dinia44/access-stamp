@@ -6,7 +6,6 @@ for (const route of AXE_ROUTES) {
   test(`a11y: no serious axe violations on ${route}`, async ({ page }) => {
     await page.goto(route);
     const results = await new AxeBuilder({ page })
-      .disableRules(["color-contrast"])
       .analyze();
 
     const serious = results.violations.filter((violation) =>

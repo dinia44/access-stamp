@@ -93,7 +93,7 @@ export type AuditRecord = {
 export function hasValidAuditRecord(record?: Partial<AuditRecord> | null): boolean {
   if (!record) return false;
   return Boolean(
-    record.auditDate &&
+    record.auditDate && record.recheckOrExpiryDate && inDate(record.auditDate,record.recheckOrExpiryDate) &&
       record.auditorIdentity &&
       record.auditReportId &&
       record.evidenceRecords?.length &&
@@ -101,4 +101,15 @@ export function hasValidAuditRecord(record?: Partial<AuditRecord> | null): boole
       record.reportVersion &&
       record.recheckOrExpiryDate,
   );
+}
+
+export function inDate(from: string, until: string, now = new Date()) {
+  const today = now.toISOString().slice(0,10);
+  const valid = (s: string) => /^\d{4}-\d{2}-\d{2}$/.test(s) &&
+    Number.isFinite(Date.parse(s)) && new Date(s).toISOString().slice(0,10) === s;
+  return valid(from) && valid(until) && from <= today && today < until;
+}
+
+export function currentEvidence(field?: import("@/data/venues").FieldEvidence) {
+  return Boolean(field && !field.disputed && field.owner.trim() && field.source.trim() && inDate(field.checked,field.recheck));
 }

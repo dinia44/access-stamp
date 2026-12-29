@@ -1,29 +1,16 @@
 import type { Metadata } from "next";
-import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
+import "@fontsource-variable/space-grotesk/index.css";
+import "@fontsource-variable/dm-sans/index.css";
+import "@fontsource/ibm-plex-mono/latin-500.css";
 import "./globals.css";
 import { ChatProvider } from "@/components/chat/provider";
-import { SiteUtilityDock } from "@/components/site-utility-dock";
+
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteChrome } from "@/components/site-chrome";
 import { JsonLdScript } from "@/components/seo/json-ld-script";
 import { buildOrganizationJsonLd } from "@/lib/seo/organization-jsonld";
 import { getSiteUrl, shouldNoIndexDeployment } from "@/lib/seo/site-url";
 import { defaultOgImageUrl } from "@/lib/seo/default-images";
-
-const heading = Fraunces({
-  variable: "--font-heading",
-  subsets: ["latin"],
-  weight: ["500", "600"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
-
-const body = Plus_Jakarta_Sans({
-  variable: "--font-body",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
-  display: "swap",
-});
 
 const previewNoIndex = shouldNoIndexDeployment();
 
@@ -59,7 +46,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${heading.variable} ${body.variable} h-full`}
+    <html lang="en-GB" className="h-full"
     >
       <body className="min-h-full flex flex-col">
         <JsonLdScript data={buildOrganizationJsonLd()} />
@@ -74,7 +61,7 @@ export default function RootLayout({
             <main id="main-content" className="flex-1">{children}</main>
           </SiteChrome>
           <SiteFooter />
-          <SiteUtilityDock />
+
         </ChatProvider>
       </body>
     </html>

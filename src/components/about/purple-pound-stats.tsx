@@ -14,7 +14,7 @@ export function PurplePoundStats() {
       <div className="max-w-3xl space-y-4">
         <h2
           id="purple-pound-heading"
-          className="text-[1.875rem] font-bold leading-[1.12] tracking-[-0.025em] text-[#13201F] sm:text-4xl"
+          className="text-[1.875rem] font-bold leading-[1.12] tracking-[-0.025em] text-[#092e28] sm:text-4xl"
         >
           Accessibility is not just a moral issue. It is commercial.
         </h2>
@@ -38,19 +38,19 @@ export function PurplePoundStats() {
       <ul className="mt-10 grid gap-5 sm:grid-cols-3">
         {STATS.map((stat) => (
           <li key={stat.label} className={`p-6 text-center sm:p-7 ${ABOUT_PANEL}`}>
-            <p className="text-3xl font-bold tracking-tight text-[#13201F] sm:text-4xl">{stat.value}</p>
-            <p className="mt-2 text-sm leading-6 text-[#5E6A66]">{stat.label}</p>
+            <p className="text-3xl font-bold tracking-tight text-[#092e28] sm:text-4xl">{stat.value}</p>
+            <p className="mt-2 text-sm leading-6 text-[#435e54]">{stat.label}</p>
           </li>
         ))}
       </ul>
 
-      <p className="mt-6 text-xs leading-5 text-[#5E6A66]">
+      <p className="mt-6 text-xs leading-5 text-[#435e54]">
         Figures are based on publicly available research from UK Parliament, Scope, Business Disability Forum, Purple
         Tuesday, and VisitBritain.
       </p>
 
       <div className={`mt-10 flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8 ${ABOUT_PANEL}`}>
-        <p className="max-w-xl text-base font-semibold leading-7 text-[#13201F]">
+        <p className="max-w-xl text-base font-semibold leading-7 text-[#092e28]">
           If your venue is accessible but people cannot find or trust the information, you are still losing customers.
         </p>
         <ButtonLink href="/for-venues" className="w-full shrink-0 sm:w-auto">

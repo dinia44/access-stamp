@@ -25,7 +25,7 @@ export function GuideHeader({
     <header className={cn("space-y-5", className)}>
       <Link
         href="/advice"
-        className="inline-flex min-h-[44px] items-center text-sm font-semibold text-[#59682A] transition-colors hover:text-[#F04A16] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#F04A16] focus-visible:outline-offset-4"
+        className="inline-flex min-h-[44px] items-center text-sm font-semibold text-[#07483c] transition-colors hover:text-[#07483c] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#07483c] focus-visible:outline-offset-4"
       >
         ← Back to guides
       </Link>
@@ -40,7 +40,7 @@ export function GuideHeader({
             <span>Last updated {updated}</span>
             {readTimeMinutes ? (
               <>
-                <span aria-hidden className="text-[#E8C4A8]">
+                <span aria-hidden className="text-[#627d71]">
                   •
                 </span>
                 <span>{readTimeMinutes} min read</span>
@@ -51,8 +51,8 @@ export function GuideHeader({
 
         <div className="flex flex-wrap items-center gap-2 lg:shrink-0 lg:pt-2">
           {inProgress ? (
-            <span className="inline-flex min-h-[32px] items-center gap-2 rounded-full border border-[#F1D8C7] bg-white px-3 py-1.5 text-xs font-semibold text-heading shadow-[var(--shadow-soft)]">
-              <span className="h-2 w-2 rounded-full bg-[#F04A16]" aria-hidden />
+            <span className="inline-flex min-h-[32px] items-center gap-2 rounded-full border border-[#9abab0] bg-white px-3 py-1.5 text-xs font-semibold text-heading shadow-[var(--shadow-soft)]">
+              <span className="h-2 w-2 rounded-full bg-[#07483c]" aria-hidden />
               In progress
             </span>
           ) : null}

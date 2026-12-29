@@ -18,16 +18,16 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function MethodologyPage() {
   return (
-    <div className="bg-[#FDFBF8] text-[#20242E]">
+    <div className="bg-[#f1f7f3] text-[#092e28]">
       <Container className="py-12 md:py-16 lg:py-20">
         <div className="max-w-3xl space-y-4">
-          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#C8430F]">
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#07483c]">
             Methodology
           </p>
           <h1 className="font-[family-name:var(--font-heading)] text-4xl font-medium tracking-[-0.03em] sm:text-5xl">
             How Access Stamp information works
           </h1>
-          <p className="text-base leading-7 text-[#4A5263] sm:text-lg">
+          <p className="text-base leading-7 text-[#435e54] sm:text-lg">
             How we record venue access information, label sources, show
             unknowns, and handle corrections. Version {METHODOLOGY_VERSION} —
             reviewed {METHODOLOGY_REVIEWED}.
@@ -51,15 +51,15 @@ export default function MethodologyPage() {
           </a>
           <nav
             aria-label="Methodology sections"
-            className="rounded-2xl border border-[#EFE5DA] bg-white p-4 text-sm"
+            className="rounded-lg border border-[#9abab0] bg-white p-4 text-sm"
           >
-            <p className="font-semibold text-[#20242E]">On this page</p>
-            <ol className="mt-2 list-decimal space-y-1 pl-5 text-[#4A5263]">
+            <p className="font-semibold text-[#092e28]">On this page</p>
+            <ol className="mt-2 list-decimal space-y-1 pl-5 text-[#435e54]">
               {METHODOLOGY_SECTIONS.map((section) => (
                 <li key={section.id}>
                   <a
                     href={`#${section.id}`}
-                    className="hover:text-[#C8430F] hover:underline"
+                    className="hover:text-[#07483c] hover:underline"
                   >
                     {section.title}
                   </a>
@@ -74,32 +74,32 @@ export default function MethodologyPage() {
             <section
               key={section.id}
               id={section.id}
-              className="scroll-mt-24 rounded-[24px] border border-[#EFE5DA] bg-white p-6 shadow-[0_8px_24px_-16px_rgba(122,80,48,0.08)]"
+              className="scroll-mt-24 rounded-[24px] border border-[#9abab0] bg-white p-6 shadow-[0_8px_24px_-16px_rgba(122,80,48,0.08)]"
             >
-              <h2 className="text-xl font-semibold text-[#20242E]">
+              <h2 className="text-xl font-semibold text-[#092e28]">
                 {section.title}
               </h2>
-              <p className="mt-3 text-sm leading-7 text-[#4A5263]">
+              <p className="mt-3 text-sm leading-7 text-[#435e54]">
                 {section.body}
               </p>
               {section.bullets?.length ? (
-                <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-7 text-[#4A5263]">
+                <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-7 text-[#435e54]">
                   {section.bullets.map((bullet) => (
                     <li key={bullet}>{bullet}</li>
                   ))}
                 </ul>
               ) : null}
               {section.note ? (
-                <p className="mt-4 text-xs text-[#76808F]">{section.note}</p>
+                <p className="mt-4 text-xs text-[#435e54]">{section.note}</p>
               ) : null}
             </section>
           ))}
 
-          <section className="rounded-[24px] border border-[#EFE5DA] bg-[#FAF4ED] p-6">
-            <h2 className="text-xl font-semibold text-[#20242E]">
+          <section className="rounded-[24px] border border-[#9abab0] bg-[#e2f1e9] p-6">
+            <h2 className="text-xl font-semibold text-[#092e28]">
               Suggest a correction or complain
             </h2>
-            <p className="mt-3 text-sm leading-7 text-[#4A5263]">
+            <p className="mt-3 text-sm leading-7 text-[#435e54]">
               Venue owners and visitors can suggest updates or raise concerns
               about listings and review processes.
             </p>
@@ -110,7 +110,7 @@ export default function MethodologyPage() {
               </ButtonLink>
               <Link
                 href="/submit-venue"
-                className="inline-flex min-h-[44px] items-center text-sm font-semibold text-[#C8430F] hover:underline"
+                className="inline-flex min-h-[44px] items-center text-sm font-semibold text-[#07483c] hover:underline"
               >
                 Submit venue information
               </Link>

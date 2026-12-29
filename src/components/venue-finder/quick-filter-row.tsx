@@ -111,7 +111,7 @@ export function QuickFilterRow({ selectedFilters, onToggleFilter, onOpenMoreFilt
               key={key}
               type="button"
               className={cn(
-                "flex min-h-[64px] min-w-0 items-center gap-2 rounded-2xl border bg-card px-3 py-3 text-left text-sm font-semibold text-heading shadow-sm transition hover:-translate-y-0.5 hover:shadow-md sm:gap-3 sm:px-4",
+                "flex min-h-[64px] min-w-0 items-center gap-2 rounded-lg border bg-card px-3 py-3 text-left text-sm font-semibold text-heading shadow-sm transition hover:-translate-y-0.5 hover:shadow-md sm:gap-3 sm:px-4",
                 pressed
                   ? "border-[var(--color-border-mid)] bg-background-2 shadow-md"
                   : "border-border hover:border-[var(--color-border-mid)]",
@@ -135,7 +135,7 @@ export function QuickFilterRow({ selectedFilters, onToggleFilter, onOpenMoreFilt
         <button
           type="button"
           className={cn(
-            "flex min-h-[64px] min-w-0 items-center gap-2 rounded-2xl border border-border bg-card px-3 py-3 text-left text-sm font-semibold text-heading shadow-sm transition hover:-translate-y-0.5 hover:border-[var(--color-border-mid)] hover:shadow-md sm:gap-3 sm:px-4",
+            "flex min-h-[64px] min-w-0 items-center gap-2 rounded-lg border border-border bg-card px-3 py-3 text-left text-sm font-semibold text-heading shadow-sm transition hover:-translate-y-0.5 hover:border-[var(--color-border-mid)] hover:shadow-md sm:gap-3 sm:px-4",
             SITE_FOCUS,
           )}
           onClick={onOpenMoreFilters}

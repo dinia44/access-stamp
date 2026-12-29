@@ -47,20 +47,20 @@ const STATS = [
 
 export function HomeTrustStats() {
   return (
-    <section className="border-t border-[#F1D8C7] bg-[#FFF3E8] py-16 sm:py-20" aria-labelledby="trust-stats-heading">
+    <section className="border-t border-[#9abab0] bg-[#e2f1e9] py-16 sm:py-20" aria-labelledby="trust-stats-heading">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <h2 id="trust-stats-heading" className="sr-only">
           Platform statistics
         </h2>
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {STATS.map((stat) => (
-            <li key={stat.label} className={`flex items-start gap-4 p-5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-[#F04A16]/8 ${HOME_PANEL}`}>
-              <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#F1D8C7] bg-[#FFF3E8] text-[#F04A16]">
+            <li key={stat.label} className={`flex items-start gap-4 p-5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-[#07483c]/8 ${HOME_PANEL}`}>
+              <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#9abab0] bg-[#e2f1e9] text-[#07483c]">
                 {stat.icon}
               </span>
               <div>
-                <p className="text-xl font-bold tracking-tight text-[#13201F] sm:text-2xl">{stat.value}</p>
-                <p className="mt-0.5 text-sm font-medium text-[#5E6A66]">{stat.label}</p>
+                <p className="text-xl font-bold tracking-tight text-[#092e28] sm:text-2xl">{stat.value}</p>
+                <p className="mt-0.5 text-sm font-medium text-[#435e54]">{stat.label}</p>
               </div>
             </li>
           ))}

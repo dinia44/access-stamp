@@ -13,7 +13,7 @@ type GuideDetailSectionsProps = {
 
 function CopyBlock({ title, body }: { title: string; body: string }) {
   return (
-    <article className="rounded-2xl border border-[#F1D8C7] bg-[#FFFDF9] p-5">
+    <article className="rounded-lg border border-[#9abab0] bg-[#FFFDF9] p-5">
       <h3 className="text-sm font-bold text-heading">{title}</h3>
       <pre className="mt-3 overflow-x-auto whitespace-pre-wrap font-sans text-sm leading-7 text-text">{body}</pre>
     </article>
@@ -41,7 +41,7 @@ export function GuideDetailSections({ workflow, onAskAi, part = "all" }: GuideDe
       {showIntro && warningBox ? (
         <aside
           id="guide-trust"
-          className="rounded-2xl border border-[#E8C4A8] bg-[#FFF8F1] p-5"
+          className="rounded-lg border border-[#627d71] bg-[#f1f7f3] p-5"
           aria-label="Guide information"
         >
           <p className="text-sm font-bold text-heading">{warningBox.title}</p>
@@ -51,7 +51,7 @@ export function GuideDetailSections({ workflow, onAskAi, part = "all" }: GuideDe
 
       {showIntro && firstThreeActions?.length ? (
         <section id="guide-start-here" className="scroll-mt-28" aria-labelledby="guide-start-here-heading">
-          <div className="rounded-2xl border border-[#59682A]/20 bg-[#EDF7ED]/40 p-6 shadow-[var(--shadow-soft)]">
+          <div className="rounded-lg border border-[#07483c]/20 bg-[#e2f1e9]/40 p-6 shadow-[var(--shadow-soft)]">
             <h2 id="guide-start-here-heading" className="text-lg font-bold text-heading">
               Start here
             </h2>
@@ -59,7 +59,7 @@ export function GuideDetailSections({ workflow, onAskAi, part = "all" }: GuideDe
             <ol className="mt-4 space-y-3">
               {firstThreeActions.map((action, idx) => (
                 <li key={action} className="flex gap-3 rounded-xl border border-[#C8E6C9] bg-white/80 px-4 py-3 text-sm leading-6 text-text">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#59682A] text-xs font-bold text-white">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#07483c] text-xs font-bold text-white">
                     {idx + 1}
                   </span>
                   {action}
@@ -87,7 +87,7 @@ export function GuideDetailSections({ workflow, onAskAi, part = "all" }: GuideDe
           <ul className="mt-3 space-y-2">
             {whoThisIsFor.map((item) => (
               <li key={item} className="flex items-start gap-2 text-sm leading-6 text-text">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#F04A16]" aria-hidden />
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#07483c]" aria-hidden />
                 {item}
               </li>
             ))}
@@ -104,7 +104,7 @@ export function GuideDetailSections({ workflow, onAskAi, part = "all" }: GuideDe
           <InteractiveChecklist
             items={evidenceChecklist}
             labelledBy="guide-evidence-heading"
-            className="mt-4 space-y-2 rounded-2xl border border-[var(--color-border)] bg-white p-4"
+            className="mt-4 space-y-2 rounded-lg border border-[var(--color-border)] bg-white p-4"
           />
         </section>
       ) : null}
@@ -130,8 +130,8 @@ export function GuideDetailSections({ workflow, onAskAi, part = "all" }: GuideDe
           </h2>
           <ul className="mt-3 space-y-2">
             {commonMistakes.map((item) => (
-              <li key={item} className="flex items-start gap-2 rounded-xl border border-[#F1D8C7] bg-white px-4 py-3 text-sm leading-6 text-text">
-                <span className="font-bold text-[#D93E10]" aria-hidden>
+              <li key={item} className="flex items-start gap-2 rounded-xl border border-[#9abab0] bg-white px-4 py-3 text-sm leading-6 text-text">
+                <span className="font-bold text-[#07483c]" aria-hidden>
                   ×
                 </span>
                 {item}
@@ -149,7 +149,7 @@ export function GuideDetailSections({ workflow, onAskAi, part = "all" }: GuideDe
           <ul className="mt-3 space-y-2">
             {escalation.map((item) => (
               <li key={item} className="flex items-start gap-2 text-sm leading-6 text-text">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#59682A]" aria-hidden />
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#07483c]" aria-hidden />
                 {item}
               </li>
             ))}
@@ -167,7 +167,7 @@ export function GuideDetailSections({ workflow, onAskAi, part = "all" }: GuideDe
               <li key={guide.href}>
                 <Link
                   href={guide.href}
-                  className="inline-flex min-h-[44px] items-center text-sm font-semibold text-[#59682A] underline-offset-2 hover:text-[#F04A16] hover:underline focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#F04A16] focus-visible:outline-offset-2"
+                  className="inline-flex min-h-[44px] items-center text-sm font-semibold text-[#07483c] underline-offset-2 hover:text-[#07483c] hover:underline focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#07483c] focus-visible:outline-offset-2"
                 >
                   {guide.label} →
                 </Link>
@@ -178,7 +178,7 @@ export function GuideDetailSections({ workflow, onAskAi, part = "all" }: GuideDe
       ) : null}
 
       {showDetail ? (
-      <section id="guide-ai-panel" className="scroll-mt-28 rounded-2xl border border-[#F5E6B8] bg-[#FFFBEB] p-5" aria-labelledby="guide-ai-panel-heading">
+      <section id="guide-ai-panel" className="scroll-mt-28 rounded-lg border border-[#F5E6B8] bg-[#FFFBEB] p-5" aria-labelledby="guide-ai-panel-heading">
         <h2 id="guide-ai-panel-heading" className="text-lg font-bold text-heading">
           Access Stamp AI
         </h2>
@@ -189,7 +189,7 @@ export function GuideDetailSections({ workflow, onAskAi, part = "all" }: GuideDe
               key={prompt}
               type="button"
               onClick={() => onAskAi(prompt)}
-              className="rounded-full border border-[#F1D8C7] bg-white px-3 py-2 text-xs font-semibold text-[#59682A] transition-colors hover:border-[#F04A16] hover:text-[#F04A16] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#F04A16] focus-visible:outline-offset-2"
+              className="rounded-full border border-[#9abab0] bg-white px-3 py-2 text-xs font-semibold text-[#07483c] transition-colors hover:border-[#07483c] hover:text-[#07483c] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#07483c] focus-visible:outline-offset-2"
             >
               {prompt}
             </button>

@@ -1,7 +1,7 @@
 import type { Venue } from "@/lib/mock-data";
 
 import { countVenueUnknowns } from "@/lib/venue-card";
-import { toVerificationType } from "@/lib/venue-verification";
+import { currentEvidence, toVerificationType } from "@/lib/venue-verification";
 
 export const QUICK_FILTERS = [
   "Step-free entrance",
@@ -87,6 +87,9 @@ export const QUICK_FILTER_KEYS: Record<string, string> = {
   "Step-free entrance": "Step-free entrance",
   "Accessible toilet": "Accessible toilet",
   "Blue Badge parking": "Nearby Blue Badge parking",
+  "Wheelchair seating": "__seating_available",
+  "Step-free route": "__wheelchair_access",
+  "Staff assistance": "Staff assistance",
   "Powerchair suitable": "Powered wheelchair suitable",
   "Changing Places": "Changing Places toilet",
   "Quiet / sensory-friendly": "Quiet environment",
@@ -163,25 +166,21 @@ function matchesFeatureFilter(venue: Venue, key: string): boolean {
   if (key === "__verified_community") return type === "community_reported";
   if (key === "__high_confidence") return venue.confidence === "High";
   if (key === "__has_unknowns") return countVenueUnknowns(venue) > 0;
-  if (key === "__recently_updated") return true;
-  if (key === "__wheelchair_access") {
-    return (
-      venue.features["Step-free entrance"] === "yes" ||
-      venue.features["Turning space (150cm+)"] === "yes" ||
-      venue.features["Powered wheelchair suitable"] === "yes"
-    );
+  if (key === "__recently_updated") {
+    const age = Date.now() - Date.parse(venue.lastUpdated);
+    return age >= 0 && age < 90 * 86400000;
   }
-  if (key === "__hearing_loop") {
-    return venue.tags.some((tag) => /hearing\s*loop/i.test(tag));
-  }
-  if (key === "__seating_available") {
-    return (
-      venue.features["Turning space (150cm+)"] === "yes" ||
-      venue.tags.some((tag) => /spacious|seating/i.test(tag))
-    );
-  }
-  return venue.features[key] === "yes";
+  if (key === "__verified_checked") return type === "onsite_audited" || type === "desk_reviewed";
+  const aliases: Record<string,string> = {
+    __wheelchair_access: "Step-free route",
+    __seating_available: "Wheelchair seating",
+    __hearing_loop: "Hearing loop",
+  };
+  const feature = aliases[key] ?? key;
+  return venue.features[feature] === "yes" && (type === "demo" || currentEvidence(venue.evidence?.[feature]));
 }
+
+
 
 const QUERY_STOPWORDS = new Set([
   "a",
@@ -391,7 +390,7 @@ export function mapIncomingFilters(input: string): string[] {
       Object.entries(QUICK_FILTER_KEYS).find(([, v]) => v === key)?.[0] ??
       key;
     const n = normalize(label);
-    return requested.some((r) => n.includes(r) || r.includes(n));
+    return requested.some((r) => n === r || normalize(key) === r);
   });
 }
 

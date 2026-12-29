@@ -15,7 +15,7 @@ export function EmptyState({
     <section
       aria-labelledby="empty-state-title"
       className={cn(
-        "rounded-2xl border border-[var(--color-border)] bg-white/95 p-8 text-center shadow-[var(--shadow-soft)]",
+        "rounded-lg border border-[var(--color-border)] bg-white/95 p-8 text-center shadow-[var(--shadow-soft)]",
         className,
       )}
     >
