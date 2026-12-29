@@ -14,6 +14,7 @@ import {
 const SLUG = "reasonable-adjustments-at-work";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/advice/reasonable-adjustments-at-work/full-guide" },
   title: "Reasonable adjustments at work — full guide",
   description:
     "The complete Access Stamp guide to reasonable adjustments at work: examples, template wording, common mistakes, and next steps.",

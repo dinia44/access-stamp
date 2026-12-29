@@ -61,8 +61,8 @@ export function ForVenuesLeadForm() {
           notes: form.notes.trim() || undefined,
         }),
       });
-      const data = (await res.json()) as { ok?: boolean; error?: string };
-      if (!res.ok) {
+      const data = (await res.json()) as { ok?: boolean; delivered?: boolean; error?: string };
+      if (!res.ok || !data.delivered) {
         setError(data.error ?? "Something went wrong. Please try again.");
         return;
       }
@@ -77,7 +77,7 @@ export function ForVenuesLeadForm() {
   if (sent) {
     return (
       <div className="rounded-[24px] border border-[#9abab0] bg-white p-8 text-center shadow-[0_12px_32px_-20px_rgba(122,80,48,0.14)]">
-        <p className="text-lg font-semibold text-[#092e28]">Thanks — we&apos;ll be in touch within two working days.</p>
+        <p className="text-lg font-semibold text-[#092e28]">Your enquiry has been sent. We’ll reply to the address you supplied.</p>
       </div>
     );
   }
@@ -87,7 +87,7 @@ export function ForVenuesLeadForm() {
       id="book-audit"
       className="scroll-mt-28 rounded-[24px] border border-[#9abab0] bg-white p-6 shadow-[0_12px_32px_-20px_rgba(122,80,48,0.14)] sm:p-8"
     >
-      <h2 className="font-[family-name:var(--font-heading)] text-2xl font-medium text-[#092e28]">Book an audit</h2>
+      <h2 className="font-[family-name:var(--font-heading)] text-2xl font-medium text-[#092e28]">Ask about a paid review</h2>
       <p className="mt-2 text-sm leading-6 text-[#435e54]">
         Tell us about your venue and we will arrange a call to scope your audit.
       </p>

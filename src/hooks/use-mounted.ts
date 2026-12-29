@@ -1,13 +1,9 @@
 "use client";
+import {useSyncExternalStore} from "react";
 
-import { useEffect, useState } from "react";
-
+const subscribe = () => () => {};
+const client = () => true;
+const server = () => false;
 export function useMounted() {
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  return mounted;
+  return useSyncExternalStore(subscribe, client, server);
 }

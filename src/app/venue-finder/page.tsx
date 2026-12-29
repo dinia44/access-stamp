@@ -15,7 +15,10 @@ export default async function VenueFinderPage({ searchParams }: PageProps) {
   return (
     <>
       <SetChatContext page={{ kind: "venue-finder" }} />
-      <VenueFinderClient firstPage={queryVenuePage(pageQuery(initial))} initial={initial} />
+      <VenueFinderClient
+        firstPage={queryVenuePage(pageQuery(initial))}
+        initial={initial}
+      />
     </>
   );
 }

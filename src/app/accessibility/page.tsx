@@ -100,9 +100,7 @@ export default function AccessibilityStatementPage() {
           </p>
 
           <p className="text-base leading-8 text-[#435e54]">
-            The testing record below predates the new Ask Access Stamp and
-            redesigned guide journeys. Those changes still need manual keyboard,
-            screen reader and mobile layout checks.
+            The automated checks cover the redesigned homepage, Ask, guide and venue journeys. The manual record below predates this redesign. Screen reader, keyboard and physical device checks still need repeating.
           </p>
 
           <h3 className="text-lg font-semibold text-[#092e28]">

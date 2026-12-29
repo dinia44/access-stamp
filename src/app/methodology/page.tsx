@@ -10,7 +10,7 @@ import {
 import { buildPageMetadata } from "@/lib/seo/page-metadata";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Access Stamp methodology",
+  title: "How we check venue information",
   description:
     "How Access Stamp collects venue access information, applies verification labels, explains evidence, handles unknowns, and manages corrections and appeals.",
   path: "/methodology",

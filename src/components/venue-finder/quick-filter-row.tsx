@@ -28,8 +28,7 @@ const FILTER_ICONS: Record<string, ReactNode> = {
   ),
   "Nearby Blue Badge parking": (
     <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden>
-      <rect x="3" y="6" width="18" height="12" rx="2" />
-      <path d="M7 12h3l2-3v6l2-3h3" />
+      <path d="M4 3h16v18H4zM10 18V7h3a3 3 0 0 1 0 6h-3" />
     </svg>
   ),
   "Wide doorways (80cm+)": (
@@ -39,9 +38,7 @@ const FILTER_ICONS: Record<string, ReactNode> = {
   ),
   "__seating_available": (
     <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden>
-      <path d="M4 18v-4a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v4" />
-      <path d="M6 18h12" />
-      <path d="M8 10V6h8v4" />
+      <path d="M6 12V6a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v6M4 12h16v4H4zM6 16v5m12-5v5" />
     </svg>
   ),
   "Quiet environment": (
@@ -51,8 +48,7 @@ const FILTER_ICONS: Record<string, ReactNode> = {
   ),
   "__hearing_loop": (
     <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden>
-      <path d="M12 4a8 8 0 0 0-8 8v4a4 4 0 0 0 4 4h1" />
-      <path d="M12 4a8 8 0 0 1 8 8v4a4 4 0 0 1-4 4h-1" />
+      <path d="M5 10a7 7 0 1 1 12.4 4.5C15 17 15 21 11 21a3 3 0 0 1-3-3M9 10a3 3 0 1 1 5 2.3c-1.5 1.3-2 2-2 3.7M18 17h5m-2.5 0v6" />
     </svg>
   ),
   "Staff disability awareness": (

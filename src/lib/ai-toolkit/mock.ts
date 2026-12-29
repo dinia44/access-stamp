@@ -1,4 +1,4 @@
-import { guidesForArea, guidesForLetterType, guidesForTopic } from "@/lib/ai-toolkit/related-guides";
+import { guidesForArea } from "@/lib/ai-toolkit/related-guides";
 import { TOOLKIT_DISCLAIMER } from "@/lib/ai-toolkit/tools-meta";
 import type {
   AccessNeedsProfilerInput,
@@ -210,8 +210,8 @@ export function mockTribunalBundle(input: TribunalBundleInput): TribunalBundleOu
 
 export function mockVenueFitPlanner(input: VenueFitPlannerInput): VenueFitPlannerOutput {
   return {
-    fitSummary: `${input.venueName} appears potentially workable for your needs (${clip(input.userNeeds, 100)}), but you should confirm unknown details before travel.`,
-    confidenceLevel: input.unknownFeatureCount > 2 ? "low" : input.unknownFeatureCount > 0 ? "medium" : "high",
+    fitSummary: `${input.venueName} needs a direct access check for your visit (${clip(input.userNeeds, 100)}), but you should confirm unknown details before travel.`,
+    confidenceLevel: "low",
     askBeforeVisit: [
       "Confirm step-free route from entrance to main area and toilet",
       "Ask for door widths and turning space on your route",

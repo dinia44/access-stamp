@@ -6,7 +6,7 @@ export const ACCESSIBILITY_CONFORMANCE_TARGET = "WCAG 2.2 Level AA";
 export const ACCESSIBILITY_TESTING = {
   automated: {
     tools: ["Playwright", "@axe-core/playwright"],
-    lastRun: "18 June 2026",
+    lastRun: "29 December 2026",
     routes: [
       "/",
       "/venue-finder",
@@ -17,9 +17,15 @@ export const ACCESSIBILITY_TESTING = {
       "/methodology",
       "/legal/privacy",
       "/accessibility",
+      "/submit-venue",
+      "/for-venues",
+      "/ask",
+      "/help-cards/wheelchair-access-venue",
+      "/advice/ehc-plan-basics",
+      "/ai-toolkit/venue-questions",
     ],
     checks: [
-      "No critical or serious axe violations on key public routes",
+      "Checks for critical and serious axe violations, including colour contrast",
       "Keyboard focus visible on homepage",
       "Venue finder search operable by keyboard",
       "Mobile navigation closes with Escape and restores focus",

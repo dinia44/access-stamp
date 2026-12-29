@@ -23,14 +23,80 @@ function isToolId(v: unknown): v is ToolkitToolId {
 
 export async function POST(req: Request) {
   try {
-    const body = (await req.json()) as Body;
-    if (!isToolId(body.tool) || !body.input || typeof body.input !== "object") {
-      return NextResponse.json({ error: "Invalid tool or input" }, { status: 400 });
+    const raw = await req.text();
+    if (raw.length > 24000)
+      return NextResponse.json(
+        { error: "Please use a shorter description." },
+        { status: 413 },
+      );
+    const body = JSON.parse(raw) as Body;
+    if (
+      !body ||
+      !isToolId(body.tool) ||
+      !body.input ||
+      typeof body.input !== "object" ||
+      Array.isArray(body.input) ||
+      !Object.values(body.input).every(
+        (v) =>
+          typeof v === "string" ||
+          typeof v === "number" ||
+          (Array.isArray(v) && v.every((t) => typeof t === "string")),
+      )
+    ) {
+      return NextResponse.json(
+        { error: "Invalid tool or input" },
+        { status: 400 },
+      );
     }
 
-    const result = await runToolkitTool(body.tool, body.input as ToolkitInputMap[typeof body.tool]);
-    return NextResponse.json(result);
-  } catch {
+    const fields: Record<ToolkitToolId, string[]> = {
+      "access-needs-profiler": [
+        "area",
+        "whatHappened",
+        "supportNeeded",
+        "outputType",
+      ],
+      "letter-builder": [
+        "letterType",
+        "recipient",
+        "whatHappened",
+        "askingFor",
+        "tone",
+      ],
+      "evidence-checklist": [
+        "topicArea",
+        "situationSummary",
+        "decisionOrRequest",
+      ],
+      "article-companion": ["articleTitle", "situation", "desiredOutcome"],
+      "venue-questions": ["venueType", "visitPurpose"],
+      "venue-fit-planner": ["venueName", "location", "userNeeds"],
+      "tribunal-bundle-helper": ["benefitArea", "issueSummary"],
+    };
+    const input = body.input as Record<string, unknown>;
+    if (
+      fields[body.tool].some((key) => typeof input[key] !== "string") ||
+      (body.tool === "venue-questions" && !Array.isArray(input.accessNeeds))
+    ) {
+      return NextResponse.json(
+        { error: "Please complete the required fields." },
+        { status: 400 },
+      );
+    }
+    delete input.conditionOrNeeds;
+    const result = await runToolkitTool(
+      body.tool,
+      body.input as ToolkitInputMap[typeof body.tool],
+    );
+    return NextResponse.json(result, {
+      headers: { "Cache-Control": "no-store" },
+    });
+  } catch (error) {
+    if (error instanceof SyntaxError)
+      return NextResponse.json(
+        { error: "Invalid form data." },
+        { status: 400 },
+      );
     return NextResponse.json({ error: "Toolkit run failed" }, { status: 500 });
   }
 }

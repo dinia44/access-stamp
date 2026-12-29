@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import {useMounted} from "@/hooks/use-mounted";
 import { GuideHeroIllustration } from "@/components/guide/guide-hero-illustration";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { cn } from "@/lib/utils";
@@ -86,9 +86,7 @@ export function GuideHeroHeader({
   className,
 }: GuideHeroHeaderProps) {
   const reducedMotion = useReducedMotion();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => setMounted(true), []);
+  const mounted = useMounted();
 
   const meta: MetaItem[] = [
     { icon: "📅", label: `${lastUpdatedLabel} ${lastUpdated}` },

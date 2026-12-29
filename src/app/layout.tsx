@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Access Stamp",
     description:
-      "Practical accessibility guidance and venue details for disabled people, carers, and families in the UK.",
+      "Explore sample venue access reports, write a question and use UK disability guides. Our first local pilot is in Uckfield.",
     type: "website",
     url: getSiteUrl(),
     images: [{ url: defaultOgImageUrl(), alt: "Access Stamp" }],
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Access Stamp",
     description:
-      "Practical accessibility guidance and venue details for disabled people, carers, and families in the UK.",
+      "Explore sample venue access reports, write a question and use UK disability guides. Our first local pilot is in Uckfield.",
     images: [defaultOgImageUrl()],
   },
 };

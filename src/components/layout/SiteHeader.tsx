@@ -11,7 +11,6 @@ import { MobileNavigation } from "@/components/layout/MobileNavigation";
 import { PRIMARY_NAV_CTA } from "@/lib/navigation";
 
 export function SiteHeader() {
-
   const [mobileOpen, setMobileOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement | null>(null);
   const headerRef = useRef<HTMLElement | null>(null);
@@ -48,12 +47,14 @@ export function SiteHeader() {
   }, [mobileOpen, closeMobileMenu]);
 
   return (
-    <header
-      ref={headerRef}
-      className="field-header relative z-50 print:hidden"
-    >
+    <header ref={headerRef} className="field-header relative z-50 print:hidden">
       <div className="field-wrap flex items-center justify-between gap-2">
-        <Link href="/" className="field-logo" aria-label="Access Stamp — home" onClick={()=>setMobileOpen(false)}>
+        <Link
+          href="/"
+          className="field-logo"
+          aria-label="Access Stamp — home"
+          onClick={() => setMobileOpen(false)}
+        >
           Access Stamp
         </Link>
         <MainNavigation onNavigate={closeMobileMenu} />

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { adviceCategoryMetadata } from "@/lib/seo/advice-categories";
 
-import Link from "next/link";
 import { AdviceArticleCard } from "@/components/advice/advice-article-card";
 import { AdviceManualCard } from "@/components/advice/advice-manual-card";
 import { EquipmentFundingAdvisor } from "@/components/advice/equipment-funding-advisor";

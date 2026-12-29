@@ -2,6 +2,11 @@ import type { GuideOfficialLink } from "@/lib/guide-content/types";
 
 /** Official links for guides that do not embed them in article sections. */
 export const GUIDE_OFFICIAL_LINKS_BY_SLUG: Record<string, GuideOfficialLink[]> = {
+  "access-to-work-application-walkthrough": [{label:"GOV.UK • Apply for Access to Work",href:"https://www.gov.uk/access-to-work/apply"}],
+  "access-to-work-what-employer-pays-vs-grant":[{label:"GOV.UK • Access to Work",href:"https://www.gov.uk/access-to-work"},{label:"GOV.UK • Workplace adjustments",href:"https://www.gov.uk/reasonable-adjustments-for-disabled-workers"}],
+  "first-30-days-disabled": [{label:"NHS England • Introduction to care and support",href:"https://www.nhs.uk/social-care-and-support/introduction-to-care-and-support/"}],
+  "newly-disabled-paperwork": [{label:"GOV.UK • Financial help",href:"https://www.gov.uk/financial-help-disabled"}],
+  "uc-lcwra":[{label:"GOV.UK • Health conditions and Universal Credit",href:"https://www.gov.uk/health-conditions-disability-universal-credit"}],
   "driving-parking-enforcement-basics": [
     {
       "label": "GOV.UK • Challenge a parking fine",

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button, Card } from "@/components/ui";
 import { useChat } from "@/components/chat/provider";
@@ -90,14 +90,7 @@ export function HeroSearchCard(props?: EmbeddedProps | NavigateProps) {
   const activeSet = embedded ? new Set(props.activeFilters) : internalActive;
   const activeCount = activeSet.size;
 
-  const chips = useMemo(
-    () =>
-      VENUE_SEARCH_FILTERS.map((f) => ({
-        ...f,
-        on: activeSet.has(f.key),
-      })),
-    [activeSet],
-  );
+  const chips = VENUE_SEARCH_FILTERS.map(f=>({...f, on:activeSet.has(f.key)}));
   const visibleChips = showAllFilters ? chips : chips.slice(0, TOP_FILTER_COUNT);
 
   function toggle(key: string) {

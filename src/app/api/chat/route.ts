@@ -368,6 +368,12 @@ export async function POST(req: Request) {
 
   if (venueRecord) {
     const dims = parseUserChairDimensions(msg);
+    if (dims.overallWidthCm == null && /\b(?:fit through|doorway|door width|chair width|overall width|outer width|clear opening|too narrow)\b|\d\s*(?:cm|mm|inches)\b/i.test(msg)) {
+      return NextResponse.json({
+        reply:"Please confirm the widest outside measurement of your chair, including anything that sticks out. For example, write “My chair overall width is 74.5 cm”. I can’t use a doorway or seat measurement as your chair width.",
+        links:[{label:"Compare doorway widths",href:"/venue/"+venueRecord.slug+"#venue-fit"}]
+      });
+    }
     if (dims.overallWidthCm != null && wantsWillItFitIntent(msg)) {
       const { summary, detailLines } = assessChairAgainstVenue(dims, venueRecord);
       const reply = [summary, ...detailLines].filter(Boolean).join("\n\n");

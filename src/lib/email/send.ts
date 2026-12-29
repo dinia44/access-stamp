@@ -11,7 +11,7 @@ export type SendEmailResult = { ok: true; skipped?: boolean } | { ok: false; err
 
 /**
  * Sends email via Resend when RESEND_API_KEY is configured.
- * Falls back to server logging so forms still work in local/dev.
+ * Reports skipped delivery without writing message data to logs.
  */
 export async function sendTransactionalEmail(input: SendEmailInput): Promise<SendEmailResult> {
   const apiKey = process.env.RESEND_API_KEY?.trim();
@@ -19,16 +19,6 @@ export async function sendTransactionalEmail(input: SendEmailInput): Promise<Sen
   const recipients = Array.isArray(to) ? to : [to];
 
   if (!apiKey) {
-    console.info(
-      "[email]",
-      JSON.stringify({
-        to: recipients,
-        subject: input.subject,
-        replyTo: input.replyTo,
-        preview: input.text.slice(0, 280),
-        sentAt: new Date().toISOString(),
-      }),
-    );
     return { ok: true, skipped: true };
   }
 
@@ -52,14 +42,13 @@ export async function sendTransactionalEmail(input: SendEmailInput): Promise<Sen
     });
 
     if (!res.ok) {
-      const body = await res.text();
-      console.error("[email] Resend error", res.status, body);
+      console.error("[email] Resend error", res.status);
       return { ok: false, error: "Email could not be sent. Please try again or contact us directly." };
     }
 
     return { ok: true };
-  } catch (error) {
-    console.error("[email] Resend request failed", error);
+  } catch {
+    console.error("[email] Resend request failed");
     return { ok: false, error: "Email could not be sent. Please try again or contact us directly." };
   }
 }

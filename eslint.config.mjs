@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // esbuild output of npm run test:unit. Lint the TypeScript source.
+    "scripts/.venue-search-intent.test.mjs",
   ]),
 ]);
 

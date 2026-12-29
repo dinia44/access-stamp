@@ -1,3 +1,4 @@
+import {guideJumps} from "@/lib/guide-content/guide-jumps";
 import Link from "next/link";
 import type { AdviceArticle } from "@/lib/content/types";
 import type { GuideResourcePack } from "@/lib/guide-resources";
@@ -17,6 +18,7 @@ export function PracticalGuideExperience({
   resources?: GuideResourcePack | null;
 }) {
   const title = workflow.displayTitle ?? article.title;
+  const onward = guideJumps[article.slug];
   const urgent = article.categorySlug === "emergency" || ["mental-health-crisis","pressure-care-basics","when-care-plans-break-down"].includes(article.slug);
   const references = Array.from(new Map([
     ...article.sections.flatMap(s=>s.type==="links" ? s.items : []),
@@ -25,7 +27,7 @@ export function PracticalGuideExperience({
   const readText = [
     urgent ? "If someone’s life is in danger call 999. For BSL or text, use the emergency links at the top of the page." : "",
     title,
-    workflow.subtitle,
+    article.quickAnswer ?? workflow.subtitle,
     ...workflow.summary,
     ...(workflow.firstThreeActions ?? []),
     ...workflow.steps.flatMap((step) => [
@@ -39,7 +41,8 @@ export function PracticalGuideExperience({
     ...(workflow.evidenceChecklist ?? []),
     ...(workflow.escalation ?? []),
   ].join(". ");
-  const summary = (workflow.atAGlance.length ? workflow.atAGlance : workflow.summary).slice(0, 5);
+  const summary = article.quickAnswer ? [article.quickAnswer] : workflow.quickAnswer?.trim() && !workflow.quickAnswer.endsWith("…") ? [workflow.quickAnswer] :
+    (workflow.atAGlance.length ? workflow.atAGlance : workflow.summary).slice(0, 3);
   const actions = (
     workflow.firstThreeActions?.length
       ? workflow.firstThreeActions
@@ -68,7 +71,7 @@ export function PracticalGuideExperience({
           <a className="py-3" href="https://www.nhs.uk/nhs-services/mental-health-services/where-to-get-urgent-help-for-mental-health/">England</a>
           <a className="py-3" href="https://www.nhsinform.scot/illnesses-and-conditions/mental-health/mental-health-support/get-urgent-mental-health-help">Scotland</a>
           <a className="py-3" href="https://111.wales.nhs.uk/encyclopaedia/m/article/mentalhealthandwellbeing/">Wales</a>
-          <a className="py-3" href="https://www.lifelinehelpline.info/">Northern Ireland</a>
+          <a className="py-3" href="https://www.publichealth.hscni.net/living-well/mental-health-and-wellbeing/lifeline">Northern Ireland</a>
         </div>
       </aside>}
       <GuideOverview
@@ -81,6 +84,7 @@ export function PracticalGuideExperience({
         guideAnchor="guide-steps"
       />
 
+      {onward && <p className="p-5 border-l-4 border-current bg-white"><Link className="underline font-bold" href={"/advice/"+onward[0]+"#guide-steps"}>{onward[1]} →</Link></p>}
       {workflow.warningBox ? (
         <aside className="rounded-[var(--radius-lg)] border border-[var(--color-warning)]/30 bg-[var(--color-warning-soft)] p-5" role="note">
           <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[var(--color-warning)]">Important</p>
@@ -112,6 +116,11 @@ export function PracticalGuideExperience({
           <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[var(--color-brand)]">Full guide</p>
           <h2 className="mt-2 font-[family-name:var(--font-heading)] text-3xl font-medium tracking-[-0.025em] text-[var(--color-ink)]">Step-by-step</h2>
         </div>
+        {article.slug==="access-to-work" && <nav className="flex flex-wrap gap-5 underline" aria-label="Access to Work routes">
+          <a href="https://www.gov.uk/access-to-work/apply">Apply on GOV.UK</a>
+          <Link href="/advice/access-to-work-application-walkthrough#guide-quick-answer">Prepare your task description</Link>
+          <Link href="/advice/access-to-work-what-employer-pays-vs-grant#guide-quick-answer">Check funding responsibilities</Link>
+        </nav>}
         {workflow.steps.map((step) => (
           <section key={step.id} className="space-y-4 border-b border-[var(--color-border)] pb-8 last:border-b-0">
             <div className="flex gap-4">

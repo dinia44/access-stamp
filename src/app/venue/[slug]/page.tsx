@@ -9,7 +9,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { Container } from "@/components/container";
 import { JsonLdScript } from "@/components/seo/json-ld-script";
 import { AccessCheckedMethodology } from "@/components/venue/access-checked-methodology";
-import { SAMPLE_VENUES } from "@/lib/mock-data";
+import { SAMPLE_VENUES,toLegacyVenue } from "@/lib/venue-legacy";
 import { getVenueBySlug } from "@/data/venues";
 import { SetChatContext } from "@/components/chat/set-context";
 import { VenueDetailActions } from "@/components/venue-detail-actions";
@@ -112,7 +112,8 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const resolved = await params;
-  const v = SAMPLE_VENUES.find((x) => x.slug === resolved.slug);
+  const record = getVenueBySlug(resolved.slug);
+  const v = record && toLegacyVenue(record);
   if (!v) return {};
   const canonical = getVenueBySlug(resolved.slug);
   const leadImage = v.photos?.[0]?.src ?? canonical?.images[0]?.src;
@@ -135,7 +136,8 @@ export default async function VenueDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const resolved = await params;
-  const v = SAMPLE_VENUES.find((x) => x.slug === resolved.slug);
+  const record = getVenueBySlug(resolved.slug);
+  const v = record && toLegacyVenue(record);
   if (!v) return notFound();
   const unknownFeatures = Object.entries(v.features)
     .filter(([, value]) => value === "unknown")
@@ -399,3 +401,5 @@ export default async function VenueDetailPage({
     </div>
   );
 }
+
+export const revalidate = 300;

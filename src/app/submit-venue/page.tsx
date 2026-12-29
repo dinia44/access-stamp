@@ -18,6 +18,7 @@ export default async function SubmitVenuePage({
         Tell us about a venue you own, manage or would like us to review.
         Include what you know and leave uncertain details open.
       </p>
+      <p className="mb-4 text-sm">Use public venue details. Please leave out personal health information. Submissions go to our team via the configured delivery service. We keep details while listed and for up to 24 months after removal or rejection. <Link className="underline" href="/legal/privacy">Privacy and deletion requests</Link></p>
       <p className="mb-8 text-sm">
         We’ll review the information and contact you if we need more detail.
         Submitting a venue does not make it independently verified or guarantee

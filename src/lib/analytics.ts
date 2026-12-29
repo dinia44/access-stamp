@@ -8,6 +8,7 @@ export type AnalyticsEventName =
   | "search_submitted"
   | "search_zero_results"
   | "venue_opened"
+  | "venue_decision_feedback"
   | "filter_selected"
   | "access_filters_opened"
   | "resources_menu_opened"

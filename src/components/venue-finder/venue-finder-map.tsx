@@ -150,7 +150,7 @@ export function VenueFinderMap({
         if (center) points.push(center);
         const nextBounds = boundsFromCoordinates(points, items.length === 1 ? 0.04 : 0.12);
         if (nextBounds) {
-          map.fitBounds(nextBounds, { padding: 48, duration: 700, maxZoom: 14 });
+          map.fitBounds(nextBounds, { padding: 48, duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 700, maxZoom: 14 });
           return;
         }
       } catch {
@@ -159,7 +159,7 @@ export function VenueFinderMap({
 
       if (center) {
         try {
-          map.flyTo({ center: [center.lng, center.lat], zoom: 12, duration: 700 });
+          map.flyTo({ center: [center.lng, center.lat], zoom: 12, duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 700 });
         } catch {
           // Ignore flyTo failures during teardown.
         }
@@ -179,7 +179,7 @@ export function VenueFinderMap({
     if (!mapCenter) return;
 
     try {
-      mapRef.current?.flyTo({ center: [mapCenter.lng, mapCenter.lat], zoom: 12, duration: 700 });
+      mapRef.current?.flyTo({ center: [mapCenter.lng, mapCenter.lat], zoom: 12, duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 700 });
     } catch {
       // Ignore flyTo failures during teardown.
     }
@@ -255,10 +255,10 @@ export function VenueFinderMap({
                           mapRef.current?.flyTo({
                             center: [lng, lat],
                             zoom: expansionZoom,
-                            duration: 500,
+                            duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 500,
                           });
                         } catch {
-                          mapRef.current?.flyTo({ center: [lng, lat], zoom: 12, duration: 500 });
+                          mapRef.current?.flyTo({ center: [lng, lat], zoom: 12, duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 500 });
                         }
                       }}
                     />

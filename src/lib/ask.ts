@@ -19,7 +19,7 @@ export type AskPlan = {
 export type AskResult = {
   plan: AskPlan;
   sources: AskSource[];
-  mode: "personalised" | "guide-extracts";
+  mode: "personalised" | "guide-extracts" | "venue-message";
   tools: { label: string; href: string }[];
 };
 const STOP = new Set(
@@ -40,6 +40,7 @@ export function retrieveAskSources(
   nation: AdviceNation,
   guideSlug?: string,
 ): AskSource[] {
+  if (guideSlug && articles.some(a => a.slug===guideSlug && a.editorialStatus !== "draft" && a.nations !== "UK-wide" && !a.nations?.includes(nation))) return [];
   const tokens = [
     ...new Set(normalizeGuideQuery(situation).match(/[a-z0-9]+/g) ?? []),
   ].filter((t) => t.length > 2 && !STOP.has(t));

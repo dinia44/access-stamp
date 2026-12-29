@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
@@ -232,10 +232,10 @@ export function ChatWidget() {
   const [selectedVoiceId, setSelectedVoiceId] = useState("");
   const [awaitingVoiceUnlock, setAwaitingVoiceUnlock] = useState(false);
   const [selectedLanguage, setSelectedLanguage] = useState("en-GB");
-  const [msgs, setMsgs] = useState<Msg[]>([
+  const [msgs, setMsgs] = useState<Msg[]>(() => [
     {
       role: "assistant",
-      text: "Hi, I'm Access Stamp AI. I can help with all your disability-related questions",
+      text: "I can help you explore Access Stamp guides and draft questions for venues. Please leave out names and medical details.",
       sentAt: Date.now(),
     },
   ]);
@@ -787,7 +787,7 @@ export function ChatWidget() {
     const handsFreeTurn = Boolean(opts?.forceHandsFree || (conversationModeRef.current && handsFreeRef.current));
     const voiceTurnContext = handsFreeTurn || conversationModeRef.current || listening;
     stopRecognitionOnly();
-    const sentNow = Date.now();
+    const sentNow = new Date().getTime();
     if (!opts?.skipUserEcho) {
       setMsgs((m) => [...m, { role: "user", text: t, sentAt: sentNow }]);
       setLastSummary(parseStateSummary(t));
@@ -1123,8 +1123,9 @@ export function ChatWidget() {
     return () => window.removeEventListener("mouseover", handler);
   }, [hoverReadEnabled]);
 
+  const endActiveConversation = useEffectEvent(endConversation);
   useEffect(() => {
-    if (!open && conversationModeRef.current) endConversation();
+    if (!open && conversationModeRef.current) endActiveConversation();
     return () => {
       stopResponse();
       stopAllSpeech();
@@ -1141,7 +1142,7 @@ export function ChatWidget() {
 
   useEffect(() => {
     if (!conversationModeRef.current) return;
-    endConversation();
+    endActiveConversation();
   }, [page.kind]);
 
   const statusLabel =

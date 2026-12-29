@@ -257,8 +257,7 @@ function parseIntroGuideFormat(sections: AdviceSection[]): ParsedGuideContent | 
     steps: steps.length >= 3 ? steps : steps.length ? steps : items,
     mistakes: items.length ? items.slice(0, 3) : [],
     escalation: [
-      "Keep notes and ask for decisions in writing.",
-      "Use the related detailed guide when you are ready for the next step.",
+
     ],
     templates: templatesFromSections(sections),
     officialLinks: [],
@@ -300,8 +299,7 @@ function parseFreeformFormat(sections: AdviceSection[]): ParsedGuideContent {
     steps: steps.length >= 3 ? steps : steps.length ? steps : [],
     mistakes: [],
     escalation: [
-      "Ask for written confirmation of decisions and next steps.",
-      "Escalate if equipment, access, or safety needs are not met within agreed timescales.",
+
     ],
     templates: templatesFromSections(sections),
     officialLinks: [],
@@ -537,10 +535,7 @@ function deriveAtAGlance(
   if (evidence[0]) items.push(`Evidence that helps: ${shortLabel(evidence[0], 12)}`);
   if (mistakes[0]) items.push(`Avoid: ${shortLabel(mistakes[0], 12)}`);
   if (steps[0] && items.length < 4) items.push(`Start with: ${shortLabel(steps[0], 10)}`);
-  if (items.length < 3) {
-    items.push("Written in plain language — not legal jargon");
-    items.push("UK-focused guidance you can act on today");
-  }
+
   return [...new Set(items)].slice(0, 6);
 }
 
@@ -572,7 +567,7 @@ function deriveWarningBox(deadlineHint: string | null): { title: string; text: s
   }
   return {
     title: "Practical information only",
-    text: "Reviewed against official guidance where linked. This is not legal, medical, or financial advice — check GOV.UK or an adviser for your situation.",
+    text: "Check the local rules, dates and sources before acting. Ask a qualified adviser about decisions that affect your health, rights or money.",
   };
 }
 
@@ -583,7 +578,7 @@ export function buildWorkflowFromArticle(article: AdviceArticle): PracticalGuide
   const aiPrompts = getGuideAiPrompts(article.slug, article.title);
 
   const steps =
-    parsed.steps.length >= 3
+    parsed.steps.length
       ? parsed.steps
       : [
           "Name the barrier or task that is difficult",

@@ -35,10 +35,29 @@ export function parseVenueAuditMeasurements(venue: Venue): VenueAuditNumbers {
       label: "Toilet door",
       widthCm: venue.measurements.toiletDoorWidthCm,
     });
-  const turningSpaceCm = valid(venue.measurements?.turningSpaceCm) ? venue.measurements.turningSpaceCm : null;
-  const measurementNotes = openings.map(({label,widthCm}) => label + ": " + widthCm + " cm");
+  for (const opening of venue.measurements?.openings ?? []) {
+    if (
+      valid(opening.widthCm) &&
+      opening.label.trim() &&
+      opening.route.trim()
+    ) {
+      openings.push({
+        label: opening.route + " / " + opening.label,
+        widthCm: opening.widthCm,
+      });
+    }
+  }
+  const turningSpaceCm = valid(venue.measurements?.turningSpaceCm)
+    ? venue.measurements.turningSpaceCm
+    : null;
+  const measurementNotes = openings.map(
+    ({ label, widthCm }) => label + ": " + widthCm + " cm",
+  );
   for (const photo of venue.photos ?? []) {
-    if (photo.measurement?.trim()) measurementNotes.push("Caption only, excluded from fit: " + photo.measurement.trim());
+    if (photo.measurement?.trim())
+      measurementNotes.push(
+        "Caption only, excluded from fit: " + photo.measurement.trim(),
+      );
   }
   return {
     openings,
@@ -57,10 +76,18 @@ export function parseUserChairDimensions(text: string): UserChairDims {
   const t = text.trim();
   if (!t) return {};
 
-  if (/\d\s*(inches|inch|in|ft|feet|mm|metres?|m)\b|["″×]|\d\s*x\s*\d/i.test(t)) return {};
+  if (/\d\s*(inches|inch|in|ft|feet|mm|metres?|m)\b|["″×]|\d\s*x\s*\d/i.test(t))
+    return {};
   if ((t.match(/\d+(?:[.,]\d+)?\s*cm\b/gi) ?? []).length !== 1) return {};
-  const match = t.match(/\b(?:powerchair|wheelchair|chair)(?:['’]s)?\s+(?:(?:overall|outer)\s+)?(?:width\s*)?(?:(?:is|measures)\s*|:\s*)?(\d{2,3}(?:[.,]\d+)?)\s*cm\b/i);
-  if (!match || (!/width/i.test(match[0]) && !/cm\s+(?:wide|across)\b/i.test(t))) return {};
+  const match = t.match(
+    /\b(?:powerchair|wheelchair|chair)(?:['’]s)?\s+(?:(?:overall|outer)\s+)?(?:width\s*)?(?:(?:is|measures)\s*|:\s*)?(\d{2,3}(?:[.,]\d+)?)\s*cm\b/i,
+  );
+  if (
+    !match ||
+    !/\b(?:outer|overall)\b/i.test(match[0]) ||
+    (!/width/i.test(match[0]) && !/cm\s+(?:wide|across)\b/i.test(t))
+  )
+    return {};
   const width = Number(match[1].replace(",", "."));
   return Number.isFinite(width) ? { overallWidthCm: width } : {};
 }
@@ -131,7 +158,12 @@ export function formatVenueAuditContextForPrompt(venue: Venue): string {
     `Features: ${JSON.stringify(venue.features)}`,
   ];
   if (audit.measurementNotes.length) {
-    lines.push(`Listing measurements: ${audit.measurementNotes.join(" | ")}`);
+    lines.push(
+      "Structured openings: " +
+        audit.openings
+          .map((o) => o.label + " " + o.widthCm + " cm")
+          .join(" | "),
+    );
     lines.push(
       `Parsed: door clear cm ≈ ${audit.doorClearCm ?? "unknown"}, turning cm ≈ ${audit.turningSpaceCm ?? "unknown"}`,
     );

@@ -22,7 +22,7 @@ export type VenueFeatureKey =
   | "seating";
 
 import type { VerificationType } from "@/lib/venue-verification";
-import { currentEvidence, toVerificationType } from "@/lib/venue-verification";
+import { currentEvidence, hasValidAuditRecord, toVerificationType, type AuditRecord } from "@/lib/venue-verification";
 
 export type VenueVerification = VerificationType;
 export type VenueConfidence = "High" | "Medium" | "Low";
@@ -39,6 +39,8 @@ export type VenuePhoto = VenueImage & {
 };
 
 export type VenueMeasurements = {
+  /** Additional openings on a named route. Evidence key is opening:<id>. */
+  openings?: Array<{ id:string; route:string; label:string; widthCm:number }>;
   entranceWidthCm?: number;
   toiletDoorWidthCm?: number;
   turningSpaceCm?: number;
@@ -95,6 +97,7 @@ type VenueSeedRecord = {
   tags: string[];
   verification: "Community reported" | "Access Stamp checked" | "Not yet verified" | "Demo listing" | VerificationType;
   verificationType?: VerificationType;
+  auditRecord?: AuditRecord;
   evidence?: Record<string, FieldEvidence>;
   measurements?: VenueMeasurements;
   contact?: VenueContactDetails;
@@ -130,8 +133,9 @@ function parseLocation(location: string): { town: string; area: string; postcode
 }
 
 function mapVerification(record: VenueSeedRecord): VenueVerification {
-  if (record.verificationType) return record.verificationType;
-  return toVerificationType(record.verification);
+  const type = record.verificationType ?? toVerificationType(record.verification);
+  if(type==="onsite_audited" && !hasValidAuditRecord(record.auditRecord)) return "unverified";
+  return type;
 }
 
 function deriveFeatureKeys(
@@ -184,6 +188,7 @@ function toCanonicalVenue(record: VenueSeedRecord): Venue {
     evidence: record.evidence,
     measurements: record.measurements && {
       clearanceCm: record.measurements.clearanceCm,
+      openings: record.measurements.openings?.filter(o=>usable("opening:"+o.id)),
       entranceWidthCm: usable("entranceWidthCm") ? record.measurements.entranceWidthCm : undefined,
       toiletDoorWidthCm: usable("toiletDoorWidthCm") ? record.measurements.toiletDoorWidthCm : undefined,
       turningSpaceCm: usable("turningSpaceCm") ? record.measurements.turningSpaceCm : undefined,
@@ -198,10 +203,20 @@ export function getScoreBand(score: number): ScoreBandLabel {
   return "Limited access";
 }
 
-export const VENUES: Venue[] = (venueSeed as VenueSeedRecord[]).map(toCanonicalVenue);
+let revisionDay = "";
+let current: Venue[] = [];
+export function currentVenues() {
+  const day = new Date().toISOString().slice(0,10);
+  if (day !== revisionDay) {
+    current = (venueSeed as VenueSeedRecord[]).map(toCanonicalVenue);
+    revisionDay = day;
+  }
+  return current;
+}
+export const VENUES = currentVenues();
 
 export function getVenueBySlug(slug: string): Venue | undefined {
-  return VENUES.find((venue) => venue.slug === slug);
+  return currentVenues().find((venue) => venue.slug === slug);
 }
 
 /** Venue with the richest photo set — used for homepage hero sample report. */

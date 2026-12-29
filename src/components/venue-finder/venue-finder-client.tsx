@@ -275,10 +275,11 @@ function VenueFinderInteractive({ firstPage, initial }: Props) {
       const raw = sessionStorage.getItem("as:finder-return");
       if (!raw) return;
       const { state, slug, until } = JSON.parse(raw);
-      sessionStorage.removeItem("as:finder-return");
+      if(until <= Date.now()) sessionStorage.removeItem("as:finder-return");
       if (until > Date.now() && "#venue-"+slug === window.location.hash && Array.isArray(state?.filters)) {
         restoreSlug.current = slug;
-        syncFromHistory(state);
+        const frame = requestAnimationFrame(()=>syncFromHistory(state));
+        return ()=> cancelAnimationFrame(frame);
       }
     } catch { /* storage is optional */ }
   }, [syncFromHistory]);

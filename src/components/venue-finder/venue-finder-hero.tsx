@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { EXAMPLE_VENUE_PHOTOS } from "@/lib/venue-photo-examples";
+
 
 const TRUST_POINTS = [
   "Illustrative access details",
@@ -62,15 +62,15 @@ export function VenueFinderHero() {
         <figure className="overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface-subtle)]">
           <div className="relative aspect-[16/10]">
             <Image
-              src={EXAMPLE_VENUE_PHOTOS.seating.src}
-              alt={EXAMPLE_VENUE_PHOTOS.seating.alt}
+              src="/field/cafe.png"
+              alt="Two people talking at a pavement café, one seated in a wheelchair"
               fill
               sizes="(max-width: 1023px) 100vw, 560px"
               className="object-cover"
             />
           </div>
           <figcaption className="px-4 py-2 text-sm text-muted">
-            Example photo from Unsplash
+            Illustrative image. Check each venue’s own route photos before visiting.
           </figcaption>
         </figure>
       </div>

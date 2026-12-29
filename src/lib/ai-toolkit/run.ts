@@ -1,3 +1,4 @@
+import { validOutput } from "./output-policy";
 import {
   mockAccessNeedsProfiler,
   mockArticleCompanion,
@@ -57,15 +58,19 @@ export async function runToolkitTool<T extends ToolkitToolId>(
         user: buildUserPayload(tool, typed),
       });
       const guides = guidesForArea(typed.area);
-      if (llm) {
+      if (validOutput("access-needs-profiler", llm)) {
         const output: AccessNeedsProfilerOutput = {
           ...llm,
           importantNote: llm.importantNote || "",
-          relatedGuides: llm.relatedGuides?.length ? llm.relatedGuides : guides,
+          relatedGuides: guides,
         };
         return { tool, source: "openai", output } as ToolkitRunResult<T>;
       }
-      return { tool, source: mockSource(), output: mockAccessNeedsProfiler(typed) } as ToolkitRunResult<T>;
+      return {
+        tool,
+        source: mockSource(),
+        output: mockAccessNeedsProfiler(typed),
+      } as ToolkitRunResult<T>;
     }
     case "letter-builder": {
       const typed = input as LetterBuilderInput;
@@ -73,8 +78,13 @@ export async function runToolkitTool<T extends ToolkitToolId>(
         system: letterBuilderSystemPrompt(),
         user: buildUserPayload(tool, typed),
       });
-      if (llm) return { tool, source: "openai", output: llm } as ToolkitRunResult<T>;
-      return { tool, source: mockSource(), output: mockLetterBuilder(typed) } as ToolkitRunResult<T>;
+      if (validOutput("letter-builder", llm))
+        return { tool, source: "openai", output: llm } as ToolkitRunResult<T>;
+      return {
+        tool,
+        source: mockSource(),
+        output: mockLetterBuilder(typed),
+      } as ToolkitRunResult<T>;
     }
     case "evidence-checklist": {
       const typed = input as EvidenceChecklistInput;
@@ -82,8 +92,13 @@ export async function runToolkitTool<T extends ToolkitToolId>(
         system: evidenceSystemPrompt(),
         user: buildUserPayload(tool, typed),
       });
-      if (llm) return { tool, source: "openai", output: llm } as ToolkitRunResult<T>;
-      return { tool, source: mockSource(), output: mockEvidenceChecklist(typed) } as ToolkitRunResult<T>;
+      if (validOutput("evidence-checklist", llm))
+        return { tool, source: "openai", output: llm } as ToolkitRunResult<T>;
+      return {
+        tool,
+        source: mockSource(),
+        output: mockEvidenceChecklist(typed),
+      } as ToolkitRunResult<T>;
     }
     case "article-companion": {
       const typed = input as ArticleCompanionInput;
@@ -91,8 +106,13 @@ export async function runToolkitTool<T extends ToolkitToolId>(
         system: articleCompanionSystemPrompt(typed.articleSlug),
         user: buildUserPayload(tool, typed),
       });
-      if (llm) return { tool, source: "openai", output: llm } as ToolkitRunResult<T>;
-      return { tool, source: mockSource(), output: mockArticleCompanion(typed) } as ToolkitRunResult<T>;
+      if (validOutput("article-companion", llm))
+        return { tool, source: "openai", output: llm } as ToolkitRunResult<T>;
+      return {
+        tool,
+        source: mockSource(),
+        output: mockArticleCompanion(typed),
+      } as ToolkitRunResult<T>;
     }
     case "venue-questions": {
       const typed = input as VenueQuestionsInput;
@@ -100,8 +120,13 @@ export async function runToolkitTool<T extends ToolkitToolId>(
         system: venueQuestionsSystemPrompt(),
         user: buildUserPayload(tool, typed),
       });
-      if (llm) return { tool, source: "openai", output: llm } as ToolkitRunResult<T>;
-      return { tool, source: mockSource(), output: mockVenueQuestions(typed) } as ToolkitRunResult<T>;
+      if (validOutput("venue-questions", llm))
+        return { tool, source: "openai", output: llm } as ToolkitRunResult<T>;
+      return {
+        tool,
+        source: mockSource(),
+        output: mockVenueQuestions(typed),
+      } as ToolkitRunResult<T>;
     }
     case "tribunal-bundle-helper": {
       const typed = input as TribunalBundleInput;
@@ -109,8 +134,13 @@ export async function runToolkitTool<T extends ToolkitToolId>(
         system: tribunalBundleSystemPrompt(),
         user: buildUserPayload(tool, typed),
       });
-      if (llm) return { tool, source: "openai", output: llm } as ToolkitRunResult<T>;
-      return { tool, source: mockSource(), output: mockTribunalBundle(typed) } as ToolkitRunResult<T>;
+      if (validOutput("tribunal-bundle-helper", llm))
+        return { tool, source: "openai", output: llm } as ToolkitRunResult<T>;
+      return {
+        tool,
+        source: mockSource(),
+        output: mockTribunalBundle(typed),
+      } as ToolkitRunResult<T>;
     }
     case "venue-fit-planner": {
       const typed = input as VenueFitPlannerInput;
@@ -118,8 +148,13 @@ export async function runToolkitTool<T extends ToolkitToolId>(
         system: venueFitPlannerSystemPrompt(),
         user: buildUserPayload(tool, typed),
       });
-      if (llm) return { tool, source: "openai", output: llm } as ToolkitRunResult<T>;
-      return { tool, source: mockSource(), output: mockVenueFitPlanner(typed) } as ToolkitRunResult<T>;
+      if (validOutput("venue-fit-planner", llm))
+        return { tool, source: "openai", output: llm } as ToolkitRunResult<T>;
+      return {
+        tool,
+        source: mockSource(),
+        output: mockVenueFitPlanner(typed),
+      } as ToolkitRunResult<T>;
     }
     default: {
       const _exhaustive: never = tool;

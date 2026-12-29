@@ -77,3 +77,5 @@ export default async function AdviceArticlePage({
     </>
   );
 }
+
+export const revalidate = 300;

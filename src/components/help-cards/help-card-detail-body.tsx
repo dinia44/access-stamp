@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useEffect, useMemo, useState } from "react";
+import { Suspense, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import type { HelpCard } from "@/data/help-cards/types";
 import type { HelpCardDownloadResolveResult } from "@/data/help-cards/download-types";
@@ -22,25 +22,13 @@ function HelpCardDetailBodyInner({
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
-  const [activeId, setActiveId] = useState(() => {
-    const value = searchParams.get("context");
-    return card.variants.some((variant) => variant.id === value) ? value! : card.variants[0]?.id;
-  });
-
-  useEffect(() => {
-    const value = searchParams.get("context");
-    if (value && card.variants.some((variant) => variant.id === value)) {
-      setActiveId(value);
-    }
-  }, [card.variants, searchParams]);
-
+  const activeId=searchParams.get("context");
   const variant = useMemo(
     () => card.variants.find((item) => item.id === activeId) ?? card.variants[0],
     [activeId, card.variants],
   );
 
   function onChange(id: string) {
-    setActiveId(id);
     const params = new URLSearchParams(searchParams.toString());
     if (card.variants[0]?.id === id) params.delete("context");
     else params.set("context", id);

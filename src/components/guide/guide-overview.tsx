@@ -30,7 +30,7 @@ const AUDIENCE_BY_CATEGORY: Record<AdviceArticle["categorySlug"], string> = {
 };
 
 function jurisdiction(article: AdviceArticle) {
-  if (Array.isArray(article.nations)) return article.nations.join(", ");
+  if (Array.isArray(article.nations) && article.nations.length) return article.nations.join(", ");
   if (article.nations === "UK-wide") return "UK-wide";
   return "General planning only. Check the rules where you live.";
 }
@@ -132,7 +132,7 @@ export function GuideOverview({
             What do you need from this guide today?
           </h2>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--color-text-muted)]">
-            Choose the quickest route for you. You can always come back and read the full guide later.
+            Choose a short answer, the full process or help applying the guide.
           </p>
         </div>
 

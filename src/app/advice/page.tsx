@@ -35,3 +35,5 @@ export default async function AdviceHubPage() {
     </>
   );
 }
+
+export const revalidate = 300;

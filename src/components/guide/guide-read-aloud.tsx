@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import {useMounted} from "@/hooks/use-mounted";
 import { cn } from "@/lib/utils";
 
 type ReadAloudState = "idle" | "playing" | "paused";
@@ -17,13 +18,11 @@ function supportsSpeechSynthesis() {
 
 export function GuideReadAloud({ text, className, compact = false }: GuideReadAloudProps) {
   const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
-  const [supported, setSupported] = useState(true);
+  const supported = !useMounted() || supportsSpeechSynthesis();
   const [state, setState] = useState<ReadAloudState>("idle");
   const [status, setStatus] = useState("");
 
-  useEffect(() => {
-    setSupported(supportsSpeechSynthesis());
-  }, []);
+
 
   const stop = useCallback(() => {
     if (typeof window !== "undefined" && window.speechSynthesis) {

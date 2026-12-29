@@ -64,12 +64,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const adviceRoutes = articles.map((article) => ({
     url: `${base}/advice/${article.slug}`,
-    lastModified: article.updated ? new Date(article.updated) : undefined,
+    lastModified: Number.isFinite(Date.parse(article.updated)) ? new Date(article.updated) : undefined,
   }));
 
   const venueRoutes = VENUES.filter(v => v.verification !== "demo").map((venue) => ({
     url: `${base}/venue/${venue.slug}`,
-    lastModified: new Date(venue.lastUpdated),
+    lastModified: Number.isFinite(Date.parse(venue.lastUpdated)) ? new Date(venue.lastUpdated) : undefined,
   }));
 
   const helpCardRoutes = getPublishedHelpCards().map((card) => ({

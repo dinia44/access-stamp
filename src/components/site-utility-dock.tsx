@@ -110,7 +110,7 @@ export function SiteUtilityDock() {
           <div className="relative">
             <button
               type="button"
-              className="absolute right-2 top-2 z-10 inline-flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-md text-lg text-[var(--color-text-muted)] hover:text-[var(--color-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus-ring)]"
+              className="absolute right-2 top-2 z-10 inline-flex h-12 w-12 min-h-[48px] min-w-[48px] items-center justify-center rounded-md text-lg text-[var(--color-text-muted)] hover:text-[var(--color-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus-ring)]"
               aria-label="Close accessibility options"
               onClick={() => closePanel(true)}
             >

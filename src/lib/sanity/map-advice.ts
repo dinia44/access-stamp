@@ -14,6 +14,9 @@ type SanityAdviceDoc = {
   slug?: string;
   title?: string;
   categorySlug?: string;
+  editorialStatus?: AdviceArticle["editorialStatus"];
+  firstThreeActions?: string[];
+  quickAnswer?: string;
   updated?: string;
   tags?: string[];
   excerpt?: string;
@@ -60,7 +63,7 @@ function mapSection(raw: SanityAdviceSection): AdviceSection | null {
 }
 
 function formatUpdated(updated?: string) {
-  if (!updated) return new Date().toISOString().slice(0, 10);
+  if (!updated || !Number.isFinite(Date.parse(updated))) return "";
   return updated.length >= 10 ? updated.slice(0, 10) : updated;
 }
 
@@ -78,6 +81,9 @@ export function mapSanityAdviceDoc(doc: SanityAdviceDoc): AdviceArticle | null {
     title,
     categorySlug,
     updated: formatUpdated(doc.updated),
+    editorialStatus:doc.editorialStatus,
+    quickAnswer: typeof doc.quickAnswer === "string" ? doc.quickAnswer : undefined,
+    firstThreeActions:Array.isArray(doc.firstThreeActions) ? doc.firstThreeActions.filter(s=>typeof s==="string") : undefined,
     tags: doc.tags?.filter(Boolean) ?? [],
     sections,
   };

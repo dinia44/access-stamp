@@ -56,7 +56,7 @@ export async function POST(req: Request) {
           summary: "You could send this to the venue. “Is there a step-free route from the street to my table and the toilet? Could you send a photo of each doorway and the clear width when open?”",
           steps: [], unknowns: ["Confirm the route with the venue before you travel."]
         },
-        sources: [], mode: "guide-extracts",
+        sources: [], mode: "venue-message",
         tools: [{ label: "Edit a message for the venue", href: "/ai-toolkit/venue-questions" }]
       } satisfies AskResult, {headers:{"Cache-Control":"no-store"}});
     }

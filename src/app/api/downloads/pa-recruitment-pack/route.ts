@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { buildPaRecruitmentPackPlainText } from "@/lib/care-pa-employer-sections";
 
 export async function GET() {
-  const body = buildPaRecruitmentPackPlainText();
+  const body = "General planning only. Confirm employment and funding rules in your UK nation before using this pack.\n\n" + buildPaRecruitmentPackPlainText();
   return new NextResponse(body, {
     status: 200,
     headers: {

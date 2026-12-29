@@ -39,7 +39,7 @@ export const STATIC_PAGE_SEO = {
     path: "/blog",
   },
   about: {
-    title: "About Access Stamp | Disability-led access guides, venue finder and practical accessibility tools",
+    title: "About our disability-led team",
     description:
       "Access Stamp is a disability-led platform helping disabled people, wheelchair users, carers, families, and venues make better access decisions through practical guides, venue information, verification labels, and AI tools.",
     path: "/about",

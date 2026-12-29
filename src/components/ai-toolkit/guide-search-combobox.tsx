@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useId, useMemo, useRef, useState } from "react";
 import type { AdviceArticle, AdviceCategorySlug } from "@/lib/content/types";
 import {
   filterGuideArticles,
@@ -25,16 +25,6 @@ export function GuideSearchCombobox({ articles, value, onChange }: Props) {
   const [recentSlugs, setRecentSlugs] = useState<string[]>([]);
 
   const selected = articles.find((article) => article.slug === value);
-
-  useEffect(() => {
-    setRecentSlugs(readRecentGuideSlugs());
-  }, []);
-
-  useEffect(() => {
-    if (selected && !query) {
-      setQuery(selected.title);
-    }
-  }, [selected, query]);
 
   const filtered = useMemo(
     () => filterGuideArticles(articles, { query, category }),
@@ -99,10 +89,10 @@ export function GuideSearchCombobox({ articles, value, onChange }: Props) {
           aria-expanded={open}
           aria-controls={listId}
           aria-autocomplete="list"
-          value={query}
+          value={open ? query : query || selected?.title || ""}
           placeholder="Search by title, topic, or tag…"
           className="form-input h-11 w-full px-3 text-sm"
-          onFocus={() => setOpen(true)}
+          onFocus={() => {setRecentSlugs(readRecentGuideSlugs());setOpen(true);}}
           onChange={(event) => {
             setQuery(event.target.value);
             setOpen(true);

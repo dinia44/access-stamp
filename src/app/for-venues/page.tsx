@@ -3,7 +3,7 @@ import { Container } from "@/components/container";
 import { ForVenuesLeadForm } from "@/components/for-venues/for-venues-lead-form";
 import { buildPageMetadata } from "@/lib/seo/page-metadata";
 export const metadata = buildPageMetadata({
-  title: "For venues — Access Stamp reviews",
+  title: "For venues and the Uckfield pilot",
   description:
     "Choose an Access Stamp venue review and publish practical access information.",
   path: "/for-venues",

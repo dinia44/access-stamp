@@ -102,7 +102,9 @@ export function VenueFinderMapPanel({
   };
 
   useEffect(() => {
-    if (mapEnabledByDefault) handleLoadMap();
+    if (!mapEnabledByDefault) return;
+    const frame = requestAnimationFrame(handleLoadMap);
+    return () => cancelAnimationFrame(frame);
     // Only auto-load once when the panel is mounted on demand.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mapEnabledByDefault]);

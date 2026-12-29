@@ -7,7 +7,7 @@ import { PUBLIC_AI_TOOLKIT_TOOLS } from "@/lib/ai-toolkit/tools-meta";
 import { buildPageMetadata } from "@/lib/seo/page-metadata";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Access Stamp tools — practical plans, letters, and checklists",
+  title: "Planning tools, letters and checklists",
   description:
     "Guided tools to create drafts, checklists, and next steps for work, venues, benefits, and access planning. Designed to support preparation, not replace professional advice.",
   path: "/ai-toolkit",

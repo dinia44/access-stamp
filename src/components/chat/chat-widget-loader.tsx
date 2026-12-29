@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useChat } from "@/components/chat/provider";
 
 const ChatWidget = dynamic(() => import("@/components/chat-widget").then((m) => m.ChatWidget), {
@@ -22,9 +22,7 @@ export function ChatWidgetLoader({ docked = false }: Props) {
   const { open, openChat } = useChat();
   const [loaded, setLoaded] = useState(false);
 
-  useEffect(() => {
-    if (open) setLoaded(true);
-  }, [open]);
+  if (open && !loaded) setLoaded(true);
 
   if (!loaded) {
     if (docked) {

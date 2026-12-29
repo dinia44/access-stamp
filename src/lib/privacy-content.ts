@@ -19,8 +19,8 @@ export const PRIVACY_LAST_UPDATED = "December 2026";
 export const PRIVACY_PROCESSING: ProcessingActivity[] = [
   {
     id: "contact",
-    title: "Contact form enquiries",
-    dataCollected: ["Name", "Email address", "Enquiry type", "Message text", "Consent record"],
+    title: "Contact, venue enquiries and corrections",
+    dataCollected: ["Name", "Email address", "Enquiry type", "Message or venue correction details", "Correction reference when provided"],
     purpose: "Respond to your enquiry and keep a record of the request.",
     lawfulBasis: "Legitimate interests (responding to enquiries) and consent where you agree to be contacted.",
     recipients: ["Access Stamp team", "Email delivery provider (Resend) where configured"],
@@ -67,9 +67,9 @@ export const PRIVACY_PROCESSING: ProcessingActivity[] = [
     dataCollected: ["Search terms, filters and the public IDs of nearby venues", "Temporary edits to help cards and messages", "Optional guide checklist progress"],
     purpose: "Find matching examples, return to a search and prepare wording.",
     lawfulBasis: "The search runs when you use the finder. You choose whether to allow device location or save checklist progress.",
-    recipients: ["Access Stamp processes finder searches. The message builder and help card edits run in your browser."],
+    recipients: ["Access Stamp processes finder searches. A complete UK postcode entered for a location lookup is sent to OpenStreetMap Nominatim. Opening the map requests tiles for the visible area from CARTO or Mapbox. The quick message builder and help card edits run in your browser."],
     retention: "The finder can restore a search in this tab for 15 minutes after opening a result. Drafts are lost on reload. Saved checklists remain on this device until cleared.",
-    internationalTransfer: "Search requests go to the hosting platform. Exact device coordinates are used in your browser to rank nearby venues.",
+    internationalTransfer: "Search requests go to the hosting platform. Postcode lookups may be cached for 24 hours. Exact device coordinates are used in your browser to rank nearby venues.",
     deletion: "Close this tab to remove tab search state. Clear site data to remove local preferences. Only copy a draft if you want it on your clipboard.",
   },
   {
