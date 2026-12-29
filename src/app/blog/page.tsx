@@ -1,8 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FadeIn } from "@/components/fade-in";
-import { PageHero, PageLayout } from "@/components/page-layout";
-import { Badge, Card } from "@/components/ui";
 import { getBlogPosts } from "@/lib/content/blog";
 import { staticPageMetadata } from "@/lib/seo/static-pages";
 
@@ -12,29 +9,29 @@ export default async function BlogPage() {
   const posts = await getBlogPosts();
 
   return (
-    <PageLayout stack="relaxed" hero>
-      <PageHero
-        badge={<Badge tone="blue">Blog</Badge>}
-        title="Updates, explainers, and walkthroughs"
-        subtitle="Curated posts on access, venues, and practical disability guidance — clear and direct, never charity-speak."
-      />
-
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {posts.map((p, index) => (
-          <FadeIn key={p.slug} delayMs={index * 60}>
-            <Link href={`/blog/${p.slug}`} className="group block h-full">
-              <Card className="flex h-full flex-col p-6">
-                <div className="text-xs font-semibold uppercase tracking-[0.06em] text-[#07483c]">{p.date}</div>
-                <h2 className="mt-3 text-lg font-semibold leading-snug text-heading group-hover:text-blue">
-                  {p.title}
-                </h2>
-                <p className="mt-3 flex-1 text-sm leading-6 text-muted">{p.excerpt}</p>
-                <div className="mt-5 text-sm font-semibold text-blue">Read article →</div>
-              </Card>
-            </Link>
-          </FadeIn>
-        ))}
-      </div>
-    </PageLayout>
+    <div className="field-wrap stories">
+      <header className="index-head">
+        <p className="field-label">Access Stamp &nbsp; / &nbsp; Blog</p>
+        <h1>Notes on getting around</h1>
+        <p>Doorways, equipment and the questions that come up on a day out.</p>
+      </header>
+      {posts.map((p) => (
+        <article key={p.slug}>
+          <p className="field-label">{p.date}</p>
+          <div>
+            <h2>
+              <Link href={`/blog/${p.slug}`}>{p.title}</Link>
+            </h2>
+            <p>{p.excerpt}</p>
+          </div>
+          <Link href={`/blog/${p.slug}`}>
+            {p.slug === "wheelchair-basics-daily-transfers"
+              ? "Why this article is paused"
+              : "Read article"}{" "}
+            →
+          </Link>
+        </article>
+      ))}
+    </div>
   );
 }

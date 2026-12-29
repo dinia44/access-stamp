@@ -83,7 +83,7 @@ export function GuideFullGuideContent({
                   const text = String(children);
                   return (
                     <h1 id={headingId(text)} className="text-3xl font-bold sm:text-4xl">
-                      {children}
+                      {children} <span className="block pt-2 text-base font-semibold">Full guide with contents and downloads</span>
                     </h1>
                   );
                 },

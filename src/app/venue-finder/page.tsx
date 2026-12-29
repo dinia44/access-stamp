@@ -12,6 +12,10 @@ export default async function VenueFinderPage({ searchParams }: PageProps) {
   const params = await searchParams;
   const initial = parseVenueFinderSearchParams(params);
 
+  // No proximity ranking until the pilot has real venues.
+  if (initial.sortBy !== "Evidence confidence") initial.sortBy = "Best match";
+  if (!params.view) initial.viewMode = "list";
+
   return (
     <>
       <SetChatContext page={{ kind: "venue-finder" }} />

@@ -65,7 +65,7 @@ try {
   const home = await fetchHtml("/");
   if (!/try an example/i.test(home))
     failures.push("/ → missing primary search CTA copy");
-  if (!/find a venue/i.test(home))
+  if (!/explore examples/i.test(home))
     failures.push("/ → missing primary nav CTA copy");
   if (!/ask access stamp/i.test(home))
     failures.push("/ → missing Ask Access Stamp route copy");

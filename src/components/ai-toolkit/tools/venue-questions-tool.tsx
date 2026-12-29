@@ -7,7 +7,10 @@ import {
   ToolkitField,
   ToolkitTextarea,
 } from "@/components/ai-toolkit/toolkit-field";
-import { ToolkitListSection, ToolkitSectionCard } from "@/components/ai-toolkit/toolkit-section-card";
+import {
+  ToolkitListSection,
+  ToolkitSectionCard,
+} from "@/components/ai-toolkit/toolkit-section-card";
 import {
   ToolkitEmptyResults,
   ToolkitError,
@@ -38,7 +41,8 @@ const ACCESS_OPTIONS: { value: VenueAccessNeed; label: string }[] = [
 
 export function VenueQuestionsTool() {
   const resultsRef = useRef<HTMLDivElement>(null);
-  const { submit, loading, error, result, reset } = useToolkitSubmit("venue-questions");
+  const { submit, loading, error, result, reset } =
+    useToolkitSubmit("venue-questions");
 
   const [venueType, setVenueType] = useState("");
   const [visitPurpose, setVisitPurpose] = useState("");
@@ -60,6 +64,7 @@ export function VenueQuestionsTool() {
 
   return (
     <ToolkitToolShell
+      embedded
       meta={meta}
       resultsRef={resultsRef}
       onPrint={() => window.print()}
@@ -69,13 +74,28 @@ export function VenueQuestionsTool() {
         ) : out ? (
           <>
             <ToolkitSourceNote source={result!.source} />
-            <ToolkitListSection title="Questions to ask the venue" items={out.questionsToAsk} />
-            <ToolkitSectionCard title="Short message or email" copyText={out.shortMessage}>
+            <ToolkitListSection
+              title="Questions to ask the venue"
+              items={out.questionsToAsk}
+            />
+            <ToolkitSectionCard
+              title="Short message or email"
+              copyText={out.shortMessage}
+            >
               <p className="whitespace-pre-wrap">{out.shortMessage}</p>
             </ToolkitSectionCard>
-            <ToolkitListSection title="Red flags to watch for" items={out.redFlags} />
-            <ToolkitListSection title="What photos to request" items={out.photosToRequest} />
-            <ToolkitListSection title="Booking notes" items={out.bookingNotes} />
+            <ToolkitListSection
+              title="Red flags to watch for"
+              items={out.redFlags}
+            />
+            <ToolkitListSection
+              title="What photos to request"
+              items={out.photosToRequest}
+            />
+            <ToolkitListSection
+              title="Booking notes"
+              items={out.bookingNotes}
+            />
           </>
         ) : (
           <ToolkitEmptyResults />
@@ -94,7 +114,13 @@ export function VenueQuestionsTool() {
           />
         </ToolkitField>
         <ToolkitField label="Visit purpose" htmlFor="visitPurpose" required>
-          <ToolkitTextarea id="visitPurpose" value={visitPurpose} onChange={setVisitPurpose} required rows={2} />
+          <ToolkitTextarea
+            id="visitPurpose"
+            value={visitPurpose}
+            onChange={setVisitPurpose}
+            required
+            rows={2}
+          />
         </ToolkitField>
         <ToolkitField label="Access needs" hint="Select all that apply">
           <ToolkitCheckboxGroup
@@ -104,10 +130,19 @@ export function VenueQuestionsTool() {
           />
         </ToolkitField>
         <ToolkitField label="Any specific concern?" htmlFor="specificConcern">
-          <ToolkitTextarea id="specificConcern" value={specificConcern} onChange={setSpecificConcern} rows={2} />
+          <ToolkitTextarea
+            id="specificConcern"
+            value={specificConcern}
+            onChange={setSpecificConcern}
+            rows={2}
+          />
         </ToolkitField>
         <div className="flex flex-wrap gap-3 pt-2">
-          <Button type="submit" variant="primary" className={loading ? "opacity-70" : ""}>
+          <Button
+            type="submit"
+            variant="primary"
+            className={loading ? "opacity-70" : ""}
+          >
             {loading ? "Generating…" : "Generate questions"}
           </Button>
           {result ? (

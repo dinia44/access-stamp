@@ -15,12 +15,36 @@ export default async function Page({
   searchParams: Promise<{ topic?: string }>;
 }) {
   const { topic } = await searchParams;
+  const initial =
+    topic === "quiet"
+      ? "A quieter table"
+      : topic === "toilet"
+        ? "Space in the toilet"
+        : topic === "entrance"
+          ? "Entrance width"
+          : topic === "turns"
+            ? "Turning space"
+            : topic === "widths"
+              ? "Door widths"
+              : "Step-free entry";
   return (
     <>
+      <header className="field-wrap py-6">
+        <p className="field-label">On this device</p>
+        <h1 className="text-3xl font-bold">Write a message to a venue</h1>
+        <p>Edit a draft here and copy it into your own message.</p>
+      </header>
       <VenueQuestionBuilder
-        initial={topic === "quiet" ? "A quieter table" : "Step-free entry"}
+        key={initial}
+        initial={initial}
+        comparison={Boolean(topic && topic !== "quiet")}
       />
-      <VenueQuestionsTool />
+      <details className="field-wrap my-8 border-y border-current">
+        <summary className="cursor-pointer py-6 text-xl font-semibold">
+          Generate a tailored list online
+        </summary>
+        <VenueQuestionsTool />
+      </details>
     </>
   );
 }

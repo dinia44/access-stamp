@@ -21,6 +21,7 @@ export const VENUE_FINDER_FILTER_GROUPS: VenueFilterGroup[] = [
     title: "Mobility",
     filters: [
       { label: "Step-free entrance", key: "Step-free entrance" },
+      { label: "Doorways 80 cm or wider", key: "Wide doorways (80cm+)" },
       { label: "Step-free route", key: "__wheelchair_access" },
       { label: "Turning space 150 cm or more", key: "Turning space (150cm+)" },
       { label: "Drop-off nearby", key: "Drop-off nearby" },

@@ -20,20 +20,22 @@ import {
   isHelpCardTaskCategoryId,
   type HelpCardTaskCategoryId,
 } from "@/lib/help-cards/categories";
-import { cn } from "@/lib/utils";
 
-const CARDS = getPublishedHelpCards();
+const firstCards = [
+  "wheelchair-access-venue",
+  "gp-appointment-access",
+  "job-interview-adjustments",
+];
+const priority = (slug: string) =>
+  firstCards.includes(slug) ? firstCards.indexOf(slug) : firstCards.length;
+const CARDS = [...getPublishedHelpCards()].sort(
+  (a, b) => priority(a.slug) - priority(b.slug),
+);
 
 const REGIONS = [
   "All regions",
   ...Array.from(new Set(CARDS.map((card) => card.region))),
 ];
-
-function chipClass(active: boolean) {
-  return active
-    ? "border-[var(--color-brand)] bg-[var(--color-brand-soft)] text-[var(--color-brand-pressed)]"
-    : "border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-muted)] hover:border-[var(--color-brand)] hover:bg-[var(--color-surface-subtle)]";
-}
 
 function haystack(card: HelpCard): string {
   return [
@@ -58,7 +60,7 @@ function HelpCardsDiscoveryInner() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const statusId = useId();
-  const categoryGroupId = useId();
+
   const regionLabelId = useId();
 
   const [query, setQuery] = useState(() => searchParams.get("q") ?? "");
@@ -136,19 +138,10 @@ function HelpCardsDiscoveryInner() {
   return (
     <div className="space-y-8">
       <section aria-labelledby="find-help-card-heading" className="space-y-5">
-        <div>
-          <h2
-            id="find-help-card-heading"
-            className="text-xl font-semibold text-[var(--color-ink)]"
-          >
-            What do you need to know about?
-          </h2>
-          <p className="mt-2 text-sm leading-6 text-[var(--color-text-muted)]">
-            Search a situation, then narrow by topic or region.
-          </p>
-        </div>
-
-        <form onSubmit={onSubmit} className="space-y-4" role="search">
+        <h2 id="find-help-card-heading" className="sr-only">
+          Find a card
+        </h2>
+        <form onSubmit={onSubmit} className="card-filters" role="search">
           <div>
             <label
               htmlFor="help-card-search"
@@ -176,42 +169,25 @@ function HelpCardsDiscoveryInner() {
             </div>
           </div>
 
-          <fieldset>
-            <legend
-              id={categoryGroupId}
-              className="text-sm font-semibold text-[var(--color-ink)]"
+          <label>
+            Category
+            <select
+              value={category}
+              onChange={(e) => {
+                const value = e.target.value;
+                if (isHelpCardTaskCategoryId(value)) {
+                  setCategory(value);
+                  syncUrl({ category: value });
+                }
+              }}
             >
-              Category
-            </legend>
-            <div
-              className="mt-3 flex flex-wrap gap-2"
-              role="radiogroup"
-              aria-labelledby={categoryGroupId}
-            >
-              {HELP_CARD_TASK_CATEGORIES.map((option) => {
-                const active = category === option.id;
-                return (
-                  <button
-                    key={option.id}
-                    type="button"
-                    role="radio"
-                    aria-checked={active}
-                    className={cn(
-                      "inline-flex min-h-[44px] items-center rounded-full border px-4 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus-ring)]",
-                      chipClass(active),
-                    )}
-                    onClick={() => {
-                      setCategory(option.id);
-                      syncUrl({ category: option.id });
-                    }}
-                  >
-                    {option.label}
-                  </button>
-                );
-              })}
-            </div>
-          </fieldset>
-
+              {HELP_CARD_TASK_CATEGORIES.map((option) => (
+                <option key={option.id} value={option.id}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
+          </label>
           <div>
             <label
               id={regionLabelId}

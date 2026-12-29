@@ -54,7 +54,9 @@ export default async function WorkplacePage() {
     <PageLayout>
       <SetChatContext page={{ kind: "advice" }} />
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Advice Hub", href: "/advice" }, { label: "Workplace" }]} />
-      <PageHero badge={<Badge tone="blue">Workplace</Badge>} title="Workplace support you can actually use" />
+      <PageHero badge={<Badge tone="blue">Workplace</Badge>} title="Getting support at work" />
+      <a href="#topic-guides" className="inline-block py-3 font-semibold underline">All guides in this section ↓</a>
+
 
       <Card className="border-border p-6 shadow-[var(--shadow-soft)] sm:p-7">
         <div className="space-y-4">
@@ -90,7 +92,7 @@ export default async function WorkplacePage() {
         </div>
       </section>
 
-      <section className="space-y-3">
+      <section id="topic-guides" className="scroll-mt-28 space-y-3">
         <PageSectionTitle title="All Workplace guides" />
         <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
           {articles.map((a) => (

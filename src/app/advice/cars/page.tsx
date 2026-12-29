@@ -31,6 +31,8 @@ export default async function CarsPage() {
         title="Cars, parking, and driving support"
         subtitle="Everything to do with private vehicles in one place: Blue Badge, Motability, driving adaptations, WAVs, parking enforcement, and licensing requirements."
       />
+      <a href="#topic-guides" className="inline-block py-3 font-semibold underline">All guides in this section ↓</a>
+
 
       <Card className="p-5 sm:p-6">
         <div className="grid gap-4 lg:grid-cols-[1.4fr_.9fr] lg:items-start">
@@ -107,7 +109,8 @@ export default async function CarsPage() {
         </div>
       </section>
 
-      <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+      <h2 className="text-2xl font-semibold">All car and parking guides</h2>
+      <div id="topic-guides" className="scroll-mt-28 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
         {articles.map((a) => (
           <AdviceArticleCard key={a.slug} article={a} badgeTone="amber" showReadCta={false} />
         ))}

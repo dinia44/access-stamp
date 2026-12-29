@@ -39,24 +39,24 @@
         "label": "Entrance and threshold"
       },
       {
-        "src": "/venue-photo-examples/toilet.webp",
-        "alt": "Toilet and the surrounding floor in a tiled bathroom",
-        "label": "Toilet layout"
-      },
-      {
         "src": "/venue-photo-examples/seating.webp",
         "alt": "Café tables and chairs beside an open stretch of floor",
         "label": "Routes and seating"
       },
       {
-        "src": "/venue-photo-examples/parking.webp",
-        "alt": "Parking bay with a yellow wheelchair symbol and hatched markings",
-        "label": "Parking bay"
-      },
-      {
         "src": "/venue-photo-examples/counter.webp",
         "alt": "Café counter and the seating in front of it",
         "label": "Counter and seating"
+      },
+      {
+        "src": "/venue-photo-examples/toilet.webp",
+        "alt": "Toilet and the surrounding floor in a tiled bathroom",
+        "label": "Toilet layout"
+      },
+      {
+        "src": "/venue-photo-examples/parking.webp",
+        "alt": "Parking bay with a yellow wheelchair symbol and hatched markings",
+        "label": "Parking bay"
       }
     ],
     "id": "001",
@@ -93,30 +93,25 @@
     "photos": [
       {
         "src": "https://images.unsplash.com/photo-1559305616-3f99cd43e353?auto=format&fit=crop&w=1200&q=80",
-        "alt": "Gallery Café exterior showing side entrance approach",
-        "label": "Venue overview"
+        "alt": "A café counter and seats below a high ceiling",
+        "label": "Café counter"
       },
       {
         "src": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=80",
-        "alt": "Side entrance of Gallery Café with level threshold",
-        "label": "Entrance"
+        "alt": "An aisle between café tables and chairs next to tall windows",
+        "label": "Route through the tables"
       },
       {
         "src": "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1200&q=80",
-        "alt": "Counter area showing tight turning radius between tables",
-        "label": "Counter area",
-        "measurement": "Turning space near counter: approx 120cm"
+        "alt": "Chairs and small tables in front of a counter with plants",
+        "label": "Counter area"
       },
       {
         "src": "https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=1200&q=80",
-        "alt": "Main seating area with moveable tables and chairs",
+        "alt": "Tables and chairs along two sides of a wood floor",
         "label": "Seating"
       }
     ],
-    "locationSnapshot": {
-      "src": "https://images.unsplash.com/photo-1569336415962-a4bd9f69cd83?auto=format&fit=crop&w=1200&q=80",
-      "alt": "Map snapshot of Manchester city centre showing Gallery Café location"
-    },
     "id": "002",
     "accessScore": 62,
     "verificationType": "demo"
@@ -152,42 +147,25 @@
     "photos": [
       {
         "src": "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=1200&q=80",
-        "alt": "Riverside Cinema front elevation with automatic doors visible",
-        "label": "Venue overview"
+        "alt": "A cinema audience in rows of red seats",
+        "label": "Audience seating"
       },
       {
         "src": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1200&q=80",
-        "alt": "Automatic doors at Riverside Cinema main entrance",
-        "label": "Entrance"
+        "alt": "Illuminated steps between rows of red cinema seats",
+        "label": "Stepped aisle"
       },
       {
         "src": "https://images.unsplash.com/photo-1524712245354-2c4e5e7121c0?auto=format&fit=crop&w=1200&q=80",
-        "alt": "Main corridor doorway with measurement arrow",
-        "label": "Corridor doorway",
-        "measurement": "Door width measured: 105cm"
-      },
-      {
-        "src": "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1200&q=80",
-        "alt": "Accessible toilet with grab rails and emergency cord",
-        "label": "Accessible toilet"
-      },
-      {
-        "src": "https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=1200&q=80",
-        "alt": "Screen room showing wheelchair spaces and transfer-friendly seating",
-        "label": "Screen room",
-        "measurement": "Wheelchair space width: 95cm, turning circle nearby: 170cm+"
+        "alt": "Side view of rows of seats in a dark auditorium",
+        "label": "Auditorium"
       },
       {
         "src": "https://images.unsplash.com/photo-1572116469696-31de0f17cc34?auto=format&fit=crop&w=1200&q=80",
-        "alt": "Lift with tactile buttons and wide doors",
-        "label": "Lift",
-        "measurement": "Lift door width: 90cm, internal depth: 140cm"
+        "alt": "Tall stools along a bar counter under hanging lights",
+        "label": "Bar seating"
       }
     ],
-    "locationSnapshot": {
-      "src": "https://images.unsplash.com/photo-1569336415962-a4bd9f69cd83?auto=format&fit=crop&w=1200&q=80",
-      "alt": "Map snapshot of Leeds city centre showing Riverside Cinema"
-    },
     "id": "003",
     "accessScore": 93,
     "verificationType": "demo"
@@ -316,36 +294,10 @@
     "photos": [
       {
         "src": "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1200&q=80",
-        "alt": "Main entrance area of Botanical Gardens with ramped path",
-        "label": "Venue overview"
-      },
-      {
-        "src": "https://images.unsplash.com/photo-1416169607655-0c2b3ce2e067?auto=format&fit=crop&w=1200&q=80",
-        "alt": "Flat tarmac garden path with bench rest point visible",
-        "label": "Main path",
-        "measurement": "Path width: 180cm+, firm tarmac surface"
-      },
-      {
-        "src": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1200&q=80",
-        "alt": "Sheltered rest area with bench and wheelchair pull-in space",
-        "label": "Rest area"
-      },
-      {
-        "src": "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80",
-        "alt": "Accessible toilet near the visitor centre at Botanical Gardens",
-        "label": "Accessible toilet"
-      },
-      {
-        "src": "https://images.unsplash.com/photo-1572120360610-d971b9d7767c?auto=format&fit=crop&w=1200&q=80",
-        "alt": "Visitor centre entrance with ramp and wide doors",
-        "label": "Visitor centre",
-        "measurement": "Visitor centre door width: 110cm"
+        "alt": "A straight garden path lined with low hedges and flowers",
+        "label": "Garden path"
       }
     ],
-    "locationSnapshot": {
-      "src": "https://images.unsplash.com/photo-1569336415962-a4bd9f69cd83?auto=format&fit=crop&w=1200&q=80",
-      "alt": "Map snapshot of Manchester showing Botanical Gardens location"
-    },
     "id": "007",
     "accessScore": 95,
     "verificationType": "demo"
@@ -412,8 +364,8 @@
     "photos": [
       {
         "src": "https://images.unsplash.com/photo-1564399579883-451a5d44ec08?auto=format&fit=crop&w=1200&q=80",
-        "alt": "Royal Armouries Museum exterior with wide level approach",
-        "label": "Venue overview"
+        "alt": "A gallery interior with exhibits in illuminated glass cases",
+        "label": "Display cases"
       }
     ],
     "id": "009",
@@ -447,13 +399,7 @@
       "Quiet environment": "unknown",
       "Staff disability awareness": "yes"
     },
-    "photos": [
-      {
-        "src": "https://images.unsplash.com/photo-1529651737248-dad5eba964b5?auto=format&fit=crop&w=1200&q=80",
-        "alt": "Brighton seafront pier on a sunny day",
-        "label": "Venue overview"
-      }
-    ],
+    "photos": [],
     "id": "010",
     "accessScore": 73,
     "verificationType": "demo"
@@ -488,8 +434,8 @@
     "photos": [
       {
         "src": "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=1200&q=80",
-        "alt": "Modern library interior with wide aisles and natural light",
-        "label": "Venue overview"
+        "alt": "Tall shelves of books beside a row of lights",
+        "label": "Library aisle"
       }
     ],
     "id": "011",
@@ -524,13 +470,7 @@
       "Staff disability awareness": "yes",
       "Powered wheelchair suitable": "yes"
     },
-    "photos": [
-      {
-        "src": "https://images.unsplash.com/photo-1441986300917-64676bd600d8?auto=format&fit=crop&w=1200&q=80",
-        "alt": "Bright shopping centre interior with wide walkways",
-        "label": "Venue overview"
-      }
-    ],
+    "photos": [],
     "id": "012",
     "accessScore": 81,
     "verificationType": "demo"
@@ -565,8 +505,8 @@
     "photos": [
       {
         "src": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80",
-        "alt": "Restaurant dining room with warm lighting and space between tables",
-        "label": "Venue overview"
+        "alt": "Restaurant tables and chairs beside tall windows",
+        "label": "Dining room"
       }
     ],
     "id": "013",
@@ -600,13 +540,7 @@
       "Quiet environment": "yes",
       "Staff disability awareness": "yes"
     },
-    "photos": [
-      {
-        "src": "https://images.unsplash.com/photo-1561214115-f2f967c95261?auto=format&fit=crop&w=1200&q=80",
-        "alt": "Contemporary art gallery interior with wide open floor space",
-        "label": "Venue overview"
-      }
-    ],
+    "photos": [],
     "id": "014",
     "accessScore": 78,
     "verificationType": "demo"
@@ -641,8 +575,8 @@
     "photos": [
       {
         "src": "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80",
-        "alt": "Bright community workspace with wide corridors",
-        "label": "Venue overview"
+        "alt": "A corridor between two rooms in an office",
+        "label": "Hallway"
       }
     ],
     "id": "015",
@@ -676,13 +610,7 @@
       "Quiet environment": "yes",
       "Staff disability awareness": "yes"
     },
-    "photos": [
-      {
-        "src": "https://images.unsplash.com/photo-1559928712-57894d9f1b4f?auto=format&fit=crop&w=1200&q=80",
-        "alt": "Elegant tea room interior with high ceilings and natural light",
-        "label": "Venue overview"
-      }
-    ],
+    "photos": [],
     "id": "016",
     "accessScore": 82,
     "verificationType": "demo"
@@ -714,13 +642,7 @@
       "Quiet environment": "yes",
       "Staff disability awareness": "unknown"
     },
-    "photos": [
-      {
-        "src": "https://images.unsplash.com/photo-1445118986648-6317852a0a4c?auto=format&fit=crop&w=1200&q=80",
-        "alt": "Historic cathedral close with level paving stones",
-        "label": "Venue overview"
-      }
-    ],
+    "photos": [],
     "id": "017",
     "accessScore": 58,
     "verificationType": "demo"

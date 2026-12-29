@@ -13,7 +13,7 @@ for (const route of SMOKE_ROUTES) {
 test("smoke: homepage primary CTAs are present", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("link", { name: /try an example/i })).toBeVisible();
-  await expect(page.getByRole("link", { name: /find a venue/i }).first()).toBeVisible();
+  await expect(page.getByRole("link", { name: /explore examples/i }).first()).toBeVisible();
   await expect(page.getByRole("link", { name: /^ask access stamp$/i }).first()).toBeVisible();
 });
 

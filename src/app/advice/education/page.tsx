@@ -86,6 +86,7 @@ export default async function EducationPage() {
               Disabled Students’ Allowance, EHC plans, reasonable adjustments, university support plans, exam access
               arrangements, and transport—practical steps and the paperwork habits that make support enforceable.
             </p>
+            <a href="#topic-guides" className="inline-block py-3 font-semibold underline">All guides in this section ↓</a>
           </div>
 
           <Card className="p-6 sm:p-7">
@@ -152,7 +153,7 @@ export default async function EducationPage() {
             </div>
           </section>
 
-          <section className="space-y-3">
+          <section id="topic-guides" className="scroll-mt-28 space-y-3">
             <div>
               <h2 className="font-[var(--font-heading)] text-2xl text-heading">Education guides</h2>
               <p className="text-sm text-muted">

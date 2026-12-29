@@ -9,7 +9,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { Container } from "@/components/container";
 import { JsonLdScript } from "@/components/seo/json-ld-script";
 import { AccessCheckedMethodology } from "@/components/venue/access-checked-methodology";
-import { SAMPLE_VENUES,toLegacyVenue } from "@/lib/venue-legacy";
+import { SAMPLE_VENUES, toLegacyVenue } from "@/lib/venue-legacy";
 import { getVenueBySlug } from "@/data/venues";
 import { SetChatContext } from "@/components/chat/set-context";
 import { VenueDetailActions } from "@/components/venue-detail-actions";
@@ -156,7 +156,12 @@ export default async function VenueDetailPage({
     : v.summary;
   const canonical = getVenueBySlug(v.slug);
   const hasPhotos = Boolean(v.photos?.length);
-  const initialPhoto = Math.max(0,v.photos?.findIndex(photo => /approach|entrance|front door/i.test(photo.label)) ?? 0);
+  const initialPhoto = Math.max(
+    0,
+    v.photos?.findIndex((photo) =>
+      /approach|entrance|front door/i.test(photo.label),
+    ) ?? 0,
+  );
   const beforeYouGo = custom?.beforeYouGo ?? [
     "Call ahead to confirm current layout and staff support.",
     "Check Blue Badge parking and nearest drop-off before leaving.",
@@ -186,7 +191,12 @@ export default async function VenueDetailPage({
           />
         </div>
 
-        {Object.values(v.evidence ?? {}).some(f=>f.disputed) && <aside className="bg-white p-4 font-semibold">An access detail is under review. Disputed measurements and features are excluded from matches. Check with the venue before you travel.</aside>}
+        {Object.values(v.evidence ?? {}).some((f) => f.disputed) && (
+          <aside className="bg-white p-4 font-semibold">
+            An access detail is under review. Disputed measurements and features
+            are excluded from matches. Check with the venue before you travel.
+          </aside>
+        )}
         <header className="venue-report-heading">
           <div>
             <h1>{v.name}</h1>
@@ -202,51 +212,55 @@ export default async function VenueDetailPage({
           <VenueDetailActions slug={v.slug} venueName={v.name} />
           <p className="venue-report-intro">
             {isDemo
-              ? "This demonstration listing uses example photos and access details. It has not been independently audited and must not be used to plan a real visit."
+              ? "Demonstration listing. These details must not be used to plan a real visit."
               : summary}
           </p>
         </header>
 
-        {hasPhotos ? (
-          <section
-            id="venue-photos"
-            className="venue-report-gallery"
-            aria-labelledby="venue-photos-heading"
-          >
-            <h2 id="venue-photos-heading" className="sr-only">
-              {isDemo ? "Example access photos" : "Venue photos"}
-            </h2>
-            <VenuePhotoGallery
-              key={v.slug}
-              photos={v.photos!}
-              isExample={isDemo}
-              initialIndex={initialPhoto}
-            />
-            {isDemo ? (
-              <div className="venue-report-photo-note">
-                <p>
-                  Example photos from different locations. They do not show this
-                  venue or verify the sample measurements.
-                </p>
-                <Link href="/for-venues/photo-guide">
-                  How to take access photos
-                </Link>
-              </div>
-            ) : null}
-          </section>
-        ) : null}
-
+        <div
+          className={hasPhotos ? "route-spread" : "route-spread route-no-photo"}
+        >
+          <VenueDecisionSummary
+            venue={v}
+            confirmedFeatures={confirmedFeatures}
+            unavailableFeatures={unavailableFeatures}
+            unknownFeatures={unknownFeatures}
+            unknownCount={unknownCount}
+          />
+          {hasPhotos ? (
+            <section
+              id="venue-photos"
+              className="venue-report-gallery"
+              aria-labelledby="venue-photos-heading"
+            >
+              <h2 id="venue-photos-heading" className="sr-only">
+                {isDemo ? "Example access photos" : "Venue photos"}
+              </h2>
+              <VenuePhotoGallery
+                key={v.slug}
+                photos={v.photos!}
+                isExample={isDemo}
+                initialIndex={initialPhoto}
+              />
+              {isDemo ? (
+                <div className="venue-report-photo-note">
+                  <p>
+                    Example photos from different locations. They do not show
+                    this venue or verify the sample measurements.
+                  </p>
+                  <Link href="/for-venues/photo-guide">
+                    How to take access photos
+                  </Link>
+                </div>
+              ) : null}
+            </section>
+          ) : null}
+        </div>
         <VenueDetailSectionNav hasPhotos={hasPhotos} />
 
         <div className="venue-report-layout">
           <div className="venue-report-content">
-            <VenueDecisionSummary
-              venue={v}
-              confirmedFeatures={confirmedFeatures}
-              unavailableFeatures={unavailableFeatures}
-              unknownFeatures={unknownFeatures}
-              unknownCount={unknownCount}
-            />
+            <VenueNeedsCheck venue={v} />
 
             <section
               className="venue-report-section"
@@ -306,8 +320,6 @@ export default async function VenueDetailPage({
               ))}
             </section>
 
-            <VenueNeedsCheck venue={v} />
-
             <section
               id="venue-plan"
               className="venue-report-section"
@@ -316,7 +328,7 @@ export default async function VenueDetailPage({
               <h2 id="venue-plan-heading">Questions for the venue</h2>
               <BeforeYouGo demo={isDemo} />
               <VenueContact venue={v} />
-              {v.locationSnapshot ? (
+              {!isDemo && v.locationSnapshot ? (
                 <div className="venue-report-location">
                   <Image
                     src={v.locationSnapshot.src}

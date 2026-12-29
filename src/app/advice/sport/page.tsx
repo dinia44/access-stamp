@@ -11,8 +11,8 @@ export default function SportPage() {
       categorySlug="sport"
       breadcrumbLabel="Sport"
       badge="Sport & leisure"
-      title="Sport and leisure that fits real bodies and real buildings"
-      subtitle="Gyms, pools, grassroots clubs, and adaptive pathways — with practical questions about evacuation, changing, hoists, and fair treatment."
+      title="Getting into sport"
+      subtitle="Check changing facilities and equipment, or find a club to try."
       quickActions={[
         { label: "Gyms & leisure centres", href: "/advice/leisure-centre-and-gym-access" },
         { label: "Adaptive sport clubs", href: "/advice/adaptive-sport-and-local-clubs" },

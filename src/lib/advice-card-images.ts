@@ -84,7 +84,6 @@ const CATEGORY_IMAGE_POOLS: Record<AdviceArticle["categorySlug"], readonly strin
     u("photo-1497215842964-222b430dc094"),
     u("photo-1520607162513-77705c0f306d"),
     u("photo-1519389950473-47ba0277781c"),
-    u("photo-1565688537855-8c246cb48009"),
   ],
   care: [
     u("photo-1576091160399-112ba8d25d1d"),

@@ -4,11 +4,11 @@ import { DecisionFacts } from "./venue-grid-card";
 import { VenueReportLink } from "./venue-search-context";
 import { VenueConfidenceBadge } from "@/components/design-system/venue-confidence-badge";
 import type { Venue } from "@/lib/mock-data";
-import { getVenueDistanceLabel } from "@/lib/venue-access-score";
+import { getVenueDistanceLabel, getVenuePhoto } from "@/lib/venue-access-score";
 import type { VenueCoordinates } from "@/lib/venue-coordinates";
 import { formatVenueLocation } from "@/lib/venue-card-theme";
 import { isDemoVenue, mapVenueVerificationStatus } from "@/lib/venue-card";
-import { VF_BTN_PRIMARY } from "@/lib/venue-finder-cro";
+import { countVenueUnknowns } from "@/lib/venue-card";
 
 type Props = {
   venue: Venue;
@@ -22,42 +22,70 @@ export function VenueListRow({ venue, userCenter, selected, onSelect }: Props) {
   const confidenceStatus = mapVenueVerificationStatus(venue.verification);
   const isDemo = isDemoVenue(venue);
 
+  const photo = getVenuePhoto(venue);
+  const unknown = countVenueUnknowns(venue);
   return (
     <article
       id={`venue-${venue.slug}`}
-      className={`flex flex-col gap-3 rounded-lg border border-border bg-card p-4 shadow-sm transition hover:border-[var(--color-border-mid)] sm:flex-row sm:items-center sm:justify-between ${
-        selected ? "ring-2 ring-[var(--color-primary)]" : ""
-      }`}
+      className="finder-entry"
+      data-selected={selected}
     >
-      <div className="min-w-0 flex-1">
-        <div className="flex flex-wrap items-center gap-2">
-          <p className="text-xs text-muted">{venue.type}</p>
-          {isDemo ? (
-            <span className="rounded-full bg-[var(--color-information-soft)] px-2 py-0.5 text-[10px] font-semibold text-[var(--color-information)]">
-              Demo example
-            </span>
-          ) : null}
+      {venue.photos?.length ? (
+        <div className="finder-thumb">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={photo.src}
+            alt={photo.alt}
+            loading="lazy"
+            onError={(e) => {
+              e.currentTarget.hidden = true;
+            }}
+          />
+          {isDemo && <span>Example photo</span>}
         </div>
-        <h3 className="mt-1 text-lg font-semibold tracking-[-0.02em] text-heading">{venue.name}</h3>
-        <p className="mt-1 text-sm text-muted">
-          {formatVenueLocation(venue.location)}
-          {userCenter ? ` · ${distance}` : ""}
+      ) : null}
+      <div className="finder-name">
+        <p className="field-label">
+          {venue.type} {isDemo && " / Example"}
         </p>
-        <DecisionFacts venue={venue}/>
-        <div className="mt-2">
+        <h3>
+          <VenueReportLink
+            slug={venue.slug}
+            aria-label={`View access details for ${venue.name}`}
+          >
+            {venue.name}
+          </VenueReportLink>
+        </h3>
+        <p>
+          {formatVenueLocation(venue.location)}
+          {distance && !isDemo ? ` · ${distance}` : ""}
+        </p>
+        {!isDemo && (
           <VenueConfidenceBadge status={confidenceStatus} showHint={false} />
-        </div>
+        )}
       </div>
-
-      <div className="flex shrink-0 flex-wrap gap-2">
-        {onSelect ? (
-          <button type="button" className="min-h-11 rounded-lg border border-border px-4 text-sm font-semibold" onClick={onSelect}>
-            Show on map
-          </button>
-        ) : null}
-        <VenueReportLink slug={venue.slug} aria-label={`View access details for ${venue.name}`} className={`${VF_BTN_PRIMARY} min-h-11 px-4 text-sm`}>
-          View access details
-        </VenueReportLink>
+      <div className="finder-detail">
+        <DecisionFacts venue={venue} />
+        {unknown > 0 && (
+          <p>
+            {unknown} {unknown === 1 ? "detail needs" : "details need"} checking
+          </p>
+        )}
+        <div className="flex flex-wrap gap-x-5 font-semibold underline">
+          <VenueReportLink
+            slug={venue.slug}
+            fit
+            className="py-3"
+            aria-label={`Check ${venue.name} against my needs`}
+          >
+            Compare with my chair
+          </VenueReportLink>
+          {onSelect && (
+            <button type="button" className="py-3" onClick={onSelect}>
+              Show on map
+            </button>
+          )}
+        </div>
       </div>
     </article>
   );

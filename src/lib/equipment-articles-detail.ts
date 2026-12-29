@@ -93,7 +93,7 @@ export const EQUIPMENT_ARTICLES_DETAILED: AdviceArticle[] = [
   },
   {
     slug: "nhs-wheelchair-services-equipment",
-    title: "NHS wheelchair services: referral and what to expect",
+    title: "Preparing for your NHS wheelchair assessment",
     categorySlug: "equipment",
     updated: "2026-05-07",
     tags: ["NHS", "Wheelchairs", "Referral", "Assessment", "Repairs"],

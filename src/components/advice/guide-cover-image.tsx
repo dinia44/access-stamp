@@ -5,7 +5,7 @@ import { useState } from "react";
 
 /**
  * Advice card / hero imagery. Local `.svg` covers use `unoptimized`.
- * Failed remote images fall back to a calm typographic surface — never raw alt text.
+ * Remove failed decorative frames so the guide title is always readable.
  */
 export function GuideCoverImage({
   src,
@@ -27,19 +27,7 @@ export function GuideCoverImage({
   const unoptimized = src.endsWith(".svg");
   const resolvedAlt = decorative ? "" : alt;
 
-  if (failed) {
-    return (
-      <div
-        className="absolute inset-0 flex items-end bg-[var(--color-surface-subtle)] p-4"
-        role={decorative ? undefined : "img"}
-        aria-label={decorative ? undefined : resolvedAlt || "Guide illustration unavailable"}
-      >
-        <span className="text-xs font-semibold uppercase tracking-[0.1em] text-[var(--color-text-muted)]">
-          Access Stamp guide
-        </span>
-      </div>
-    );
-  }
+  if (failed) return <span hidden data-guide-cover-missing />;
 
   return (
     <Image

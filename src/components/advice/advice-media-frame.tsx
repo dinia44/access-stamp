@@ -12,7 +12,7 @@ export function AdviceMediaFrame({ children, className }: { children: ReactNode;
   return (
     <div
       className={cn(
-        "relative aspect-[16/10] w-full overflow-hidden bg-background-2",
+        "advice-media-frame relative aspect-[16/10] w-full overflow-hidden bg-background-2",
         className,
       )}
     >

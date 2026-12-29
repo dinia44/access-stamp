@@ -9,14 +9,28 @@ export const metadata = buildPageMetadata({
 });
 export default function ResourcesPage() {
   const items = [
-    ["Guides", "/advice", "Detailed step-by-step guidance"],
+    ["Guides", "/advice", "Find a guide by situation or topic"],
     [
       "Help Cards",
       "/help-cards",
-      "Short practical responses for a specific situation",
+      "Show a message at an appointment or on a visit",
     ],
-    ["Tools", "/ai-toolkit", "Templates, checklists and planners"],
+    [
+      "Write a letter",
+      "/ai-toolkit/letter-builder",
+      "Draft a request for a change at work or an appointment",
+    ],
+    [
+      "Planning tools",
+      "/ai-toolkit",
+      "Prepare a checklist, a visit or a question",
+    ],
     ["Directory", "/directory", "Useful organisations and services"],
+    [
+      "Laws and guidance",
+      "/laws-guidance",
+      "Find the official source for a rule",
+    ],
     ["Glossary", "/glossary", "Plain-English terms"],
   ];
   return (

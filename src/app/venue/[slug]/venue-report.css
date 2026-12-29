@@ -685,7 +685,7 @@
     display: contents;
   }
   .venue-report-planner {
-    order: -1;
+    order: 0;
     width: 100%;
   }
   .venue-report-sidebar-section,
@@ -800,3 +800,14 @@
     --venue-header-height: 96px;
   }
 }
+
+/* Keep the complete portrait next to the route facts. */
+.route-spread {display:grid;gap:clamp(20px,4vw,64px);align-items:start;margin-bottom:24px}
+.route-spread>*{min-width:0}
+.route-spread .venue-report-measurements>div {grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:11px 0;align-items:center}
+.route-spread .venue-report-measurements dd {justify-content:flex-end;text-align:right}
+.route-spread .venue-report-measurements>div:nth-child(-n+3) dd{font-size:clamp(1.3rem,2.45vw,2.2rem);font-weight:650;line-height:1.12;letter-spacing:-.04em}
+.route-spread .venue-report-summary>p{margin-bottom:14px}
+.route-link{display:flex;align-items:center;justify-content:space-between;background:var(--color-brand);color:white;padding:14px 18px;margin-top:16px;font-weight:700}
+@media screen and (min-width:860px){.route-spread:not(.route-no-photo){grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr)}.route-spread .venue-gallery-stage{height:clamp(380px,39vw,530px)}}
+@media screen and (max-width:859px){.route-spread .venue-report-gallery{width:100%;max-width:520px;margin:auto}.venue-report-heading{margin-bottom:20px}.venue-report-heading h1{font-size:clamp(1.75rem,7vw,2.5rem)}}

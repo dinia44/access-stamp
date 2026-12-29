@@ -1,10 +1,7 @@
-import { AdviceArticleCard } from "@/components/advice/advice-article-card";
+import Link from "next/link";
 import { AdviceCategoryGuideList } from "@/components/advice/advice-category-guide-list";
-import { AdviceManualCard } from "@/components/advice/advice-manual-card";
 import { Breadcrumbs } from "@/components/breadcrumbs";
-import { PageHero, PageLayout, PageSectionTitle } from "@/components/page-layout";
-import { Badge, Button, Card } from "@/components/ui";
-import { ButtonLink } from "@/components/ui/ButtonLink";
+import { PageLayout } from "@/components/page-layout";
 import { SetChatContext } from "@/components/chat/set-context";
 import { getAdviceArticles } from "@/lib/content/advice";
 import type { AdviceArticle } from "@/lib/content/types";
@@ -40,130 +37,82 @@ export async function AdviceCategoryLanding({
     .map((slug) => articles.find((a) => a.slug === slug))
     .filter((a): a is AdviceArticle => Boolean(a));
 
-  function readMinutes(article: AdviceArticle) {
-    const words = article.sections
-      .map((s) => (s.type === "ul" ? s.items.join(" ") : "text" in s ? s.text : ""))
-      .join(" ")
-      .split(/\s+/)
-      .filter(Boolean).length;
-    return Math.max(2, Math.round(words / 180));
+  const shortcuts = new Map(
+    quickActions.map((item) => [item.href, item.label]),
+  );
+  for (const article of featured) {
+    const href = "/advice/" + article.slug;
+    if (!shortcuts.has(href)) shortcuts.set(href, article.title);
   }
-
+  const otherTopics = topicAreas.filter((t) => !shortcuts.has(t.href));
   return (
     <PageLayout>
       <SetChatContext page={{ kind: "advice" }} />
       <Breadcrumbs
         items={[
           { label: "Home", href: "/" },
-          { label: "Advice Hub", href: "/advice" },
+          { label: "Guides", href: "/advice" },
           { label: breadcrumbLabel },
         ]}
       />
-
-      <PageHero badge={<Badge tone="blue">{badge}</Badge>} title={title} subtitle={subtitle} />
-
-      <Card className="border-border p-6 shadow-[var(--shadow-soft)] sm:p-7">
-            <div className="grid gap-6 lg:grid-cols-[1.3fr_.9fr]">
-              <div className="space-y-5">
-                <div className="space-y-3">
-                  <div className="text-sm font-semibold uppercase tracking-wide text-muted">Quick actions</div>
-                  <div className="flex flex-wrap gap-2 sm:flex-row">
-                    {quickActions.map((item) => (
-                      <ButtonLink
-                        key={item.href}
-                        href={item.href}
-                        variant="outline"
-                        size="sm"
-                        className="border-border bg-white hover:bg-blue-pale"
-                      >
-                        {item.label}
-                      </ButtonLink>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="rounded-[var(--radius-card)] border border-border bg-background-2 p-4">
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="text-sm font-semibold text-heading">Featured guides</div>
-                    <Badge tone="blue">Popular</Badge>
-                  </div>
-                  <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                    {featured.map((a) => (
-                      <AdviceArticleCard
-                        key={a.slug}
-                        article={a}
-                        badgeTone="blue"
-                        tagLimit={2}
-                        meta={
-                          <div className="mt-2 text-[11px] font-medium text-muted">
-                            {readMinutes(a)} min read · Updated {a.updated}
-                          </div>
-                        }
-                      />
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              {checklistItems?.length ? (
-                <div className="rounded-[var(--radius-card)] border border-border bg-amber-pale p-5">
-                  <div className="text-sm font-semibold text-heading">{checklistTitle ?? "Before you start"}</div>
-                  <ul className="mt-3 space-y-3 text-sm text-text">
-                    {checklistItems.map((item, index) => (
-                      <li key={item} className="flex gap-3">
-                        <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-card text-xs font-semibold text-warning">
-                          {index + 1}
-                        </span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <Button href="/ai" variant="secondary" className="mt-5 w-full sm:w-auto">
-                    Ask the AI about this topic
-                  </Button>
-                </div>
-              ) : (
-                <div className="rounded-[var(--radius-card)] border border-blue-pale bg-blue-pale/50 p-5">
-                  <div className="text-sm font-semibold text-heading">Ask in your own words</div>
-                  <p className="mt-2 text-sm text-text">
-                    If your situation does not fit a neat category, describe what happened and what you need next — the
-                    assistant can help you sort escalation routes.
-                  </p>
-                  <Button href="/" variant="secondary" className="mt-4 w-full sm:w-auto">
-                    Open assistant
-                  </Button>
-                </div>
-              )}
-            </div>
-          </Card>
-
-          <section className="space-y-3">
-            <PageSectionTitle
-              title="Explore topics"
-              description="Pick the area closest to your barrier — you can move between guides freely."
-            />
-            <div className="grid gap-3 md:grid-cols-3">
-              {topicAreas.map((item) => (
-                <AdviceManualCard
-                  key={item.title}
-                  href={item.href}
-                  title={item.title}
-                  description={item.desc}
-                  categorySlug={categorySlug}
-                  badge="Guide"
-                  cta="Open guide"
-                />
-              ))}
-            </div>
-          </section>
-
-          <section className="space-y-3">
-            <PageSectionTitle
-              title="All guides in this section"
-              description="Start with featured guides above, then browse the full list."
-            />
-            <AdviceCategoryGuideList articles={articles} />
-          </section>
+      <header className="index-head" id="topic-start">
+        <p className="field-label">{badge}</p>
+        <h1>{title}</h1>
+        <p>{subtitle}</p>
+        <nav aria-label="Guide shortcuts">
+          <a href="#topic-guides">All {articles.length} guides ↓</a>
+          <Link href="/advice">Search guides</Link>
+        </nav>
+      </header>
+      <section className="topic-index">
+        <h2>
+          {categorySlug === "emergency"
+            ? "What’s happening?"
+            : "Common questions"}
+        </h2>
+        {Array.from(shortcuts).map(([href, label]) => (
+          <Link key={href} href={href}>
+            {label}
+            <span aria-hidden>→</span>
+          </Link>
+        ))}
+        {otherTopics.map((t) => (
+          <Link key={t.href} href={t.href}>
+            <span>
+              {t.title}
+              <small>{t.desc}</small>
+            </span>
+            <span aria-hidden>→</span>
+          </Link>
+        ))}
+      </section>
+      {checklistItems?.length ? (
+        <details
+          open={categorySlug === "emergency"}
+          className="border-y border-current"
+        >
+          <summary className="cursor-pointer py-4 text-xl font-semibold">
+            {checklistTitle ?? "Before you start"}
+          </summary>
+          <ul className="list-disc space-y-2 pb-5 pl-5">
+            {checklistItems.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </details>
+      ) : null}
+      <section id="topic-guides" className="scroll-mt-28 space-y-4">
+        <h2 className="text-2xl font-semibold">All guides in this section</h2>
+        <AdviceCategoryGuideList articles={articles} />
+        <div className="flex flex-wrap gap-x-6 underline">
+          <a className="py-3" href="#topic-start">
+            Back to the top ↑
+          </a>
+          <Link className="py-3" href="/ask">
+            Ask about a situation
+          </Link>
+        </div>
+      </section>
     </PageLayout>
   );
 }

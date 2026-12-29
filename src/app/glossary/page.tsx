@@ -14,7 +14,8 @@ export default function GlossaryPage() {
     const list = term
       ? GLOSSARY.filter(
           (t) =>
-            t.term.toLowerCase().includes(term) || t.meaning.toLowerCase().includes(term),
+            t.term.toLowerCase().includes(term) ||
+            t.meaning.toLowerCase().includes(term),
         )
       : GLOSSARY;
     return [...list].sort((a, b) => a.term.localeCompare(b.term));
@@ -27,9 +28,12 @@ export default function GlossaryPage() {
         <div className="space-y-8">
           <div className="page-hero-panel max-w-3xl space-y-4">
             <Badge tone="blue">Glossary</Badge>
-            <h1 className="text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-heading sm:text-5xl">Jargon buster</h1>
+            <h1 className="text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-heading sm:text-5xl">
+              Jargon buster
+            </h1>
             <p className="max-w-[65ch] text-base leading-7 text-muted">
-              Plain-language definitions for common disability-related terms and acronyms.
+              Plain-language definitions for common disability-related terms and
+              acronyms.
             </p>
           </div>
 
@@ -45,12 +49,29 @@ export default function GlossaryPage() {
             </label>
           </Card>
 
+          <p role="status">
+            {filtered.length
+              ? filtered.length + (filtered.length === 1 ? " term" : " terms")
+              : "No matching terms. Try a shorter word."}{" "}
+            {q && (
+              <button
+                className="ml-2 py-3 font-semibold underline"
+                onClick={() => setQ("")}
+              >
+                Show all terms
+              </button>
+            )}
+          </p>
           <div className="grid gap-3">
             {filtered.map((t) => (
-              <Card key={t.term} className="p-5">
-                <div className="text-sm font-semibold text-heading">{t.term}</div>
+              <section
+                id={t.term.toLowerCase().replace(/[^a-z0-9]+/g, "-")}
+                key={t.term}
+                className="scroll-mt-28 border-t border-current py-4"
+              >
+                <h2 className="text-xl font-semibold text-heading">{t.term}</h2>
                 <div className="mt-2 text-sm text-muted">{t.meaning}</div>
-              </Card>
+              </section>
             ))}
           </div>
         </div>

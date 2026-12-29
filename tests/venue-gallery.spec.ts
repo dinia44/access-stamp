@@ -36,7 +36,9 @@ for (const width of [1280, 390]) {
     await gallery
       .getByRole("button", { name: "Next photo", exact: true })
       .click();
-    await expect(gallery.getByRole("status")).toContainText("Toilet layout");
+    await expect(gallery.getByRole("status")).toContainText(
+      "Routes and seating",
+    );
     await gallery
       .getByRole("button", { name: "Previous photo", exact: true })
       .click();
@@ -46,12 +48,12 @@ for (const width of [1280, 390]) {
     });
     await toilet.click();
     await expect(gallery.getByRole("status")).toContainText(
-      "Photo 3 of 6: Toilet layout",
+      "Photo 5 of 6: Toilet layout",
     );
     await toilet.press("ArrowRight");
     await expect(
       gallery.getByRole("button", {
-        name: "Show photo: Routes and seating",
+        name: "Show photo: Parking bay",
         exact: true,
       }),
     ).toBeFocused();
@@ -164,7 +166,7 @@ test("missing photo leaves the next and previous controls usable", async ({
   await gallery
     .getByRole("button", { name: "Next photo", exact: true })
     .click();
-  await expect(gallery.getByRole("status")).toContainText("Toilet layout");
+  await expect(gallery.getByRole("status")).toContainText("Routes and seating");
 });
 
 test("horizontal touch gesture advances the gallery without opening the viewer", async ({
@@ -187,7 +189,7 @@ test("horizontal touch gesture advances the gallery without opening the viewer",
     clientX: 100,
     clientY: 205,
   });
-  await expect(gallery.getByRole("status")).toContainText("Toilet layout");
+  await expect(gallery.getByRole("status")).toContainText("Routes and seating");
   await expect(
     page.getByRole("dialog", { name: "Venue photo viewer" }),
   ).not.toBeVisible();

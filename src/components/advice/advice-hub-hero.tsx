@@ -23,12 +23,15 @@ export function AdviceHubHero({ articles }: AdviceHubHeroProps) {
       <RouteDecoration className="right-[-4%] top-10 hidden h-28 w-[min(50vw,400px)] opacity-60 lg:block" />
       <div className="relative mx-auto max-w-6xl">
         <div className="max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-brand)]">Guides</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-brand)]">
+            Guides
+          </p>
           <h1 className="mt-3 font-[family-name:var(--font-heading)] text-[clamp(2rem,5vw,3.75rem)] font-medium leading-[1.03] tracking-[-0.04em] text-[var(--color-ink)]">
-            What do you need help with?
+            Find a guide
           </h1>
           <p className="mt-4 max-w-[62ch] text-base leading-7 text-[var(--color-text-muted)] sm:text-lg sm:leading-8">
-            Practical disability guidance for real situations — with quick answers first, clear next steps, and official sources when the detail matters.
+            Search by the problem you’re facing. Choose a nation if the rules
+            depend on where you live.
           </p>
         </div>
 

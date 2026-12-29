@@ -121,7 +121,7 @@ const venues: SearchItem[] = SAMPLE_VENUES.map((v) => ({
 
 const blogPosts: SearchItem[] = [
   {
-    title: "What I wish I'd known in my first year as a wheelchair user",
+    title: "Your first year using a wheelchair",
     description: "Practical first-year lessons and early equipment decisions.",
     category: "Blog",
     tags: ["personal", "wheelchair", "first year"],

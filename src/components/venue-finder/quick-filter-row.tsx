@@ -1,154 +1,35 @@
 "use client";
-
-import type { ReactNode } from "react";
 import { VENUE_FINDER_QUICK_FILTERS } from "@/lib/venue-finder-cro";
-import { SITE_FOCUS } from "@/lib/site-design";
-import { cn } from "@/lib/utils";
-
-const FILTER_ICONS: Record<string, ReactNode> = {
-  "Step-free entrance": (
-    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden>
-      <path d="M4 20h16M7 20V10l5-6 5 6v10" />
-      <path d="M12 4v4" />
-    </svg>
-  ),
-  "__wheelchair_access": (
-    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden>
-      <circle cx="9" cy="6" r="2" />
-      <path d="M9 8v5l4 2 3 5" />
-      <circle cx="16" cy="18" r="2.5" />
-      <circle cx="7" cy="18" r="2.5" />
-    </svg>
-  ),
-  "Accessible toilet": (
-    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden>
-      <path d="M8 4h8v4H8z" />
-      <path d="M12 8v12M9 20h6" />
-    </svg>
-  ),
-  "Nearby Blue Badge parking": (
-    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden>
-      <path d="M4 3h16v18H4zM10 18V7h3a3 3 0 0 1 0 6h-3" />
-    </svg>
-  ),
-  "Wide doorways (80cm+)": (
-    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden>
-      <path d="M4 20V4M20 20V4M9 20V9h6v11" />
-    </svg>
-  ),
-  "__seating_available": (
-    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden>
-      <path d="M6 12V6a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v6M4 12h16v4H4zM6 16v5m12-5v5" />
-    </svg>
-  ),
-  "Quiet environment": (
-    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden>
-      <path d="M11 5L6 9H3v6h3l5 4V5z" />
-    </svg>
-  ),
-  "__hearing_loop": (
-    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden>
-      <path d="M5 10a7 7 0 1 1 12.4 4.5C15 17 15 21 11 21a3 3 0 0 1-3-3M9 10a3 3 0 1 1 5 2.3c-1.5 1.3-2 2-2 3.7M18 17h5m-2.5 0v6" />
-    </svg>
-  ),
-  "Staff disability awareness": (
-    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden>
-      <circle cx="12" cy="7" r="3" />
-      <path d="M5 21v-2a7 7 0 0 1 14 0v2" />
-    </svg>
-  ),
-};
-
-function formatFilterLabel(label: string) {
-  if (label === "Parking/drop-off") {
-    return (
-      <>
-        Parking/<wbr />
-        drop-off
-      </>
-    );
-  }
-
-  const parts = label.split(" ");
-  if (parts.length < 2) return label;
-  // Prefer a controlled mid-label break so two-word chips don't overflow
-  // when the grid is still relatively narrow (e.g. 4-up on laptop).
-  const mid = Math.ceil(parts.length / 2);
-  return (
-    <>
-      {parts.slice(0, mid).join(" ")}
-      <br />
-      {parts.slice(mid).join(" ")}
-    </>
-  );
-}
-
-type Props = {
+export function QuickFilterRow({
+  selectedFilters,
+  onToggleFilter,
+  onOpenMoreFilters,
+}: {
   selectedFilters: string[];
   onToggleFilter: (key: string) => void;
   onOpenMoreFilters: () => void;
-};
-
-export function QuickFilterRow({ selectedFilters, onToggleFilter, onOpenMoreFilters }: Props) {
-  const active = new Set(selectedFilters);
-
+}) {
+  const extra = selectedFilters.filter(
+    (k) => !VENUE_FINDER_QUICK_FILTERS.slice(0, 3).some((f) => f.key === k),
+  ).length;
   return (
     <section
+      className="finder-strip field-wrap"
       aria-label="Quick access filters"
-      className="mx-auto mt-8 max-w-7xl px-4 sm:px-6 lg:px-8"
     >
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-        {VENUE_FINDER_QUICK_FILTERS.map(({ label, key }) => {
-          const pressed = active.has(key);
-          const displayLabel = formatFilterLabel(label);
-
-          return (
-            <button
-              key={key}
-              type="button"
-              className={cn(
-                "flex min-h-[64px] min-w-0 items-center gap-2 rounded-lg border bg-card px-3 py-3 text-left text-sm font-semibold text-heading shadow-sm transition hover:-translate-y-0.5 hover:shadow-md sm:gap-3 sm:px-4",
-                pressed
-                  ? "border-[var(--color-border-mid)] bg-background-2 shadow-md"
-                  : "border-border hover:border-[var(--color-border-mid)]",
-                SITE_FOCUS,
-              )}
-              aria-pressed={pressed}
-              onClick={() => onToggleFilter(key)}
-            >
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-verified-pale text-[var(--color-secondary)] sm:h-9 sm:w-9">
-                {FILTER_ICONS[key] ?? (
-                  <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden>
-                    <path d="M5 12h14M12 5v14" />
-                  </svg>
-                )}
-              </span>
-              <span className="min-w-0 break-words leading-5">{displayLabel}</span>
-            </button>
-          );
-        })}
-
+      {VENUE_FINDER_QUICK_FILTERS.slice(0, 3).map(({ label, key }) => (
         <button
           type="button"
-          className={cn(
-            "flex min-h-[64px] min-w-0 items-center gap-2 rounded-lg border border-border bg-card px-3 py-3 text-left text-sm font-semibold text-heading shadow-sm transition hover:-translate-y-0.5 hover:border-[var(--color-border-mid)] hover:shadow-md sm:gap-3 sm:px-4",
-            SITE_FOCUS,
-          )}
-          onClick={onOpenMoreFilters}
+          key={key}
+          aria-pressed={selectedFilters.includes(key)}
+          onClick={() => onToggleFilter(key)}
         >
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-verified-pale text-[var(--color-secondary)] sm:h-9 sm:w-9">
-            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden>
-              <path d="M4 7h16M4 12h16M4 17h10" />
-              <circle cx="18" cy="17" r="2" />
-            </svg>
-          </span>
-          <span className="min-w-0 break-words leading-5">
-            More
-            <br />
-            filters
-          </span>
+          {label}
         </button>
-      </div>
+      ))}
+      <button type="button" aria-haspopup="dialog" onClick={onOpenMoreFilters}>
+        More filters <span aria-hidden="true">{extra || "+"}</span>
+      </button>
     </section>
   );
 }

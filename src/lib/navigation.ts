@@ -69,13 +69,13 @@ export const RESOURCE_NAV_ITEMS: NavLink[] = RESOURCE_NAV_GROUPS.flatMap(
 );
 
 export const PRIMARY_NAV_CTA = {
-  label: "Find a venue",
+  label: "Explore examples",
   href: "/venue-finder",
 } as const;
 
 export const FOOTER_EXPLORE_LINKS: NavLink[] = [
   { label: "Ask Access Stamp", href: "/ask" },
-  { label: "Venue Finder", href: "/venue-finder" },
+  { label: "Example venues", href: "/venue-finder" },
   { label: "Guides", href: "/advice" },
   { label: "Help Cards", href: "/help-cards" },
   { label: "Tools", href: "/ai-toolkit" },

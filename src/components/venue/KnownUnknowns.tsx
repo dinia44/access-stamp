@@ -1,5 +1,3 @@
-import { formatKnownUnknowns } from "@/lib/format-known-unknowns";
-
 type Props = {
   count: number;
   className?: string;
@@ -10,7 +8,7 @@ export function KnownUnknowns({ count, className }: Props) {
 
   return (
     <p className={className}>
-      {formatKnownUnknowns(count)} — confirm before travelling
+      {count} {count === 1 ? "detail needs" : "details need"} checking
     </p>
   );
 }

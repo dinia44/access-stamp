@@ -7,11 +7,7 @@ import {
 } from "@/lib/venue-finder-params";
 import { VenueFinderActiveFiltersSummary } from "./venue-finder-active-filters";
 
-const SORT_OPTIONS: VenueFinderSort[] = [
-  "Best match",
-  "Evidence confidence",
-  "Distance",
-];
+const SORT_OPTIONS: VenueFinderSort[] = ["Best match", "Evidence confidence"];
 
 type Props = {
   resultCount: number;
@@ -70,7 +66,7 @@ export function VenueResultsHeader({
         <div>
           <h2
             id="venue-results-heading"
-            className="text-3xl font-semibold tracking-[-0.03em] text-heading sm:text-4xl"
+            className="text-2xl font-semibold tracking-[-0.03em] text-heading sm:text-3xl"
           >
             {hasSearchContext ? (
               <>
@@ -78,12 +74,16 @@ export function VenueResultsHeader({
                 found
               </>
             ) : (
-              "Explore venue reports"
+              "Example listings"
             )}
           </h2>
           <p
             role="status"
-            className="mt-2 text-base leading-7 text-muted"
+            className={
+              hasSearchContext || locating || geocoding
+                ? "mt-2 text-base leading-7 text-muted"
+                : "sr-only"
+            }
             aria-live="polite"
             aria-atomic="true"
           >
@@ -104,7 +104,7 @@ export function VenueResultsHeader({
                     {resultCount} {venueLabel} shown.
                   </span>
                 )}
-                {onChangeLocation ? (
+                {onChangeLocation && hasSearchContext ? (
                   <>
                     {" "}
                     <button
@@ -119,9 +119,9 @@ export function VenueResultsHeader({
               </>
             )}
           </p>
-          <p className="mt-2 text-sm text-muted">
+          <p className="text-sm text-muted">
             {demoCount === resultCount
-              ? `${demoCount} demonstration listing${demoCount === 1 ? "" : "s"} showing how venue access information works.`
+              ? `${demoCount} example${demoCount === 1 ? "" : "s"} · unverified`
               : `${resultCount - demoCount} reviewed or submitted venues · ${demoCount} product examples.`}
           </p>
           <VenueFinderActiveFiltersSummary
@@ -130,7 +130,7 @@ export function VenueResultsHeader({
           />
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="vf-controls flex flex-wrap items-center gap-2">
           <label className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-border bg-card px-3 text-sm font-semibold text-heading shadow-sm">
             <span className="sr-only">Sort venues</span>
             <select
