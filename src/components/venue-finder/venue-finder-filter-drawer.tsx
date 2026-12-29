@@ -51,7 +51,7 @@ export function VenueFinderFilterDrawer({ open, onOpenChange, selectedFilters, o
           first.focus();
         }
       }}
-      className="fixed inset-0 m-auto max-h-[85dvh] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-3xl border border-border bg-card p-0 text-heading shadow-2xl backdrop:bg-black/40"
+      className="fixed inset-0 m-auto max-h-[85dvh] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-lg border border-border bg-card p-0 text-heading shadow-2xl backdrop:bg-black/40"
     >
       <div className="p-6">
         <div className="flex items-start justify-between gap-3">

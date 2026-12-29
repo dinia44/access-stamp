@@ -9,7 +9,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { Container } from "@/components/container";
 import { JsonLdScript } from "@/components/seo/json-ld-script";
 import { AccessCheckedMethodology } from "@/components/venue/access-checked-methodology";
-import { SAMPLE_VENUES } from "@/lib/mock-data";
+import { SAMPLE_VENUES,toLegacyVenue } from "@/lib/venue-legacy";
 import { getVenueBySlug } from "@/data/venues";
 import { SetChatContext } from "@/components/chat/set-context";
 import { VenueDetailActions } from "@/components/venue-detail-actions";
@@ -112,7 +112,8 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const resolved = await params;
-  const v = SAMPLE_VENUES.find((x) => x.slug === resolved.slug);
+  const record = getVenueBySlug(resolved.slug);
+  const v = record && toLegacyVenue(record);
   if (!v) return {};
   const canonical = getVenueBySlug(resolved.slug);
   const leadImage = v.photos?.[0]?.src ?? canonical?.images[0]?.src;
@@ -124,6 +125,7 @@ export async function generateMetadata({
       : v.summary,
     path: `/venue/${v.slug}`,
     image: leadImage,
+    noIndex: isDemoVenue(v),
     type: "article",
   });
 }
@@ -134,7 +136,8 @@ export default async function VenueDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const resolved = await params;
-  const v = SAMPLE_VENUES.find((x) => x.slug === resolved.slug);
+  const record = getVenueBySlug(resolved.slug);
+  const v = record && toLegacyVenue(record);
   if (!v) return notFound();
   const unknownFeatures = Object.entries(v.features)
     .filter(([, value]) => value === "unknown")
@@ -153,14 +156,7 @@ export default async function VenueDetailPage({
     : v.summary;
   const canonical = getVenueBySlug(v.slug);
   const hasPhotos = Boolean(v.photos?.length);
-  // Use the existing seating photograph as this demo's opening view. Preserve all photos.
-  const initialPhoto = isDemo
-    ? Math.max(
-        0,
-        v.photos?.findIndex((photo) => photo.src.endsWith("/seating.webp")) ??
-          0,
-      )
-    : 0;
+  const initialPhoto = Math.max(0,v.photos?.findIndex(photo => /approach|entrance|front door/i.test(photo.label)) ?? 0);
   const beforeYouGo = custom?.beforeYouGo ?? [
     "Call ahead to confirm current layout and staff support.",
     "Check Blue Badge parking and nearest drop-off before leaving.",
@@ -190,6 +186,7 @@ export default async function VenueDetailPage({
           />
         </div>
 
+        {Object.values(v.evidence ?? {}).some(f=>f.disputed) && <aside className="bg-white p-4 font-semibold">An access detail is under review. Disputed measurements and features are excluded from matches. Check with the venue before you travel.</aside>}
         <header className="venue-report-heading">
           <div>
             <h1>{v.name}</h1>
@@ -404,3 +401,5 @@ export default async function VenueDetailPage({
     </div>
   );
 }
+
+export const revalidate = 300;

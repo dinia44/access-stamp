@@ -8,7 +8,7 @@ export function FinalCTA() {
       <div className={`mx-auto max-w-4xl p-8 text-center sm:p-12 ${ABOUT_PANEL}`}>
         <h2
           id="final-cta-heading"
-          className="text-[1.875rem] font-bold leading-[1.12] tracking-[-0.025em] text-[#13201F] sm:text-4xl"
+          className="text-[1.875rem] font-bold leading-[1.12] tracking-[-0.025em] text-[#092e28] sm:text-4xl"
         >
           Start with clearer access information.
         </h2>

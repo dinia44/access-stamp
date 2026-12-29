@@ -30,9 +30,9 @@ const AUDIENCE_BY_CATEGORY: Record<AdviceArticle["categorySlug"], string> = {
 };
 
 function jurisdiction(article: AdviceArticle) {
-  if (Array.isArray(article.nations)) return article.nations.join(", ");
+  if (Array.isArray(article.nations) && article.nations.length) return article.nations.join(", ");
   if (article.nations === "UK-wide") return "UK-wide";
-  return "Not specified — check the official sources below";
+  return "General planning only. Check the rules where you live.";
 }
 
 function readMinutes(article: AdviceArticle, readText: string) {
@@ -84,7 +84,7 @@ export function GuideOverview({
             <p className="max-w-2xl text-lg leading-8 text-[var(--color-text-muted)]">{subtitle}</p>
           ) : null}
           <div className="flex flex-wrap items-center gap-4 text-sm text-[var(--color-text-muted)]">
-            <span>Checked {article.lastReviewed ?? article.updated}</span>
+            <span>{article.lastReviewed ? "Reviewed " + article.lastReviewed : "Updated " + article.updated}</span>
             <GuideReadAloud text={readText} compact />
           </div>
         </div>
@@ -116,7 +116,7 @@ export function GuideOverview({
           </div>
           <div className="border-t border-[var(--color-border)] p-4 sm:border-t-0">
             <dt className="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--color-text-muted)]">Evidence</dt>
-            <dd className="mt-1 text-sm font-semibold leading-6 text-[var(--color-ink)]">Official and primary sources linked below</dd>
+            <dd className="mt-1 text-sm font-semibold leading-6 text-[var(--color-ink)]">{article.sections.some(s=>s.type==="links" && s.items.some(l=>l.href.startsWith("https://"))) ? "See references and further reading below" : "Source review pending"}</dd>
           </div>
         </dl>
       </header>
@@ -132,7 +132,7 @@ export function GuideOverview({
             What do you need from this guide today?
           </h2>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--color-text-muted)]">
-            Choose the quickest route for you. You can always come back and read the full guide later.
+            Choose a short answer, the full process or help applying the guide.
           </p>
         </div>
 

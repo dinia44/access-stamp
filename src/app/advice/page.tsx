@@ -27,6 +27,7 @@ export default async function AdviceHubPage() {
       {/* Order: identity + search → urgent help → topics → popular guides → standards */}
       {mostReadGuide ? <AdviceHubHero articles={articles} mostReadGuide={mostReadGuide} /> : null}
       <AdviceHubUrgentStrip />
+      <h2 className="mx-auto max-w-6xl px-6 pt-10 text-3xl font-bold">Browse all topics</h2>
       <AdviceHubTopicGrid />
       <AdviceHubMostRead articles={articles} />
       <AdviceHubEditorialStandards />
@@ -34,3 +35,5 @@ export default async function AdviceHubPage() {
     </>
   );
 }
+
+export const revalidate = 300;

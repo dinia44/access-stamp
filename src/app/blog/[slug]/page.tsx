@@ -60,6 +60,7 @@ export default async function BlogPostPage({
           </div>
 
           <Card className="space-y-6 p-6">
+            {p.slug === "wheelchair-basics-daily-transfers" && <a href="https://www.hse.gov.uk/healthservices/moving-handling/manage-the-risk.htm" className="underline">Health and Safety Executive guidance on individual assessment</a>}
             {p.sections.map((s, i) => (
               <section key={i}>
                 {s.heading ? <h2 className="mb-2 text-lg font-semibold text-heading">{s.heading}</h2> : null}

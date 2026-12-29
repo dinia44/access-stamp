@@ -257,8 +257,7 @@ function parseIntroGuideFormat(sections: AdviceSection[]): ParsedGuideContent | 
     steps: steps.length >= 3 ? steps : steps.length ? steps : items,
     mistakes: items.length ? items.slice(0, 3) : [],
     escalation: [
-      "Keep notes and ask for decisions in writing.",
-      "Use the related detailed guide when you are ready for the next step.",
+
     ],
     templates: templatesFromSections(sections),
     officialLinks: [],
@@ -281,7 +280,7 @@ function parseFreeformFormat(sections: AdviceSection[]): ParsedGuideContent {
 
     const next = sections[idx + 1];
     if (next?.type === "p") {
-      steps.push(`${heading}: ${next.text.slice(0, 160)}${next.text.length > 160 ? "…" : ""}`);
+      steps.push(`${heading}: ${next.text}`);
     } else if (next?.type === "ul") {
       steps.push(heading);
       evidence.push(...next.items.slice(0, 2));
@@ -300,8 +299,7 @@ function parseFreeformFormat(sections: AdviceSection[]): ParsedGuideContent {
     steps: steps.length >= 3 ? steps : steps.length ? steps : [],
     mistakes: [],
     escalation: [
-      "Ask for written confirmation of decisions and next steps.",
-      "Escalate if equipment, access, or safety needs are not met within agreed timescales.",
+
     ],
     templates: templatesFromSections(sections),
     officialLinks: [],
@@ -348,7 +346,7 @@ function shortLabel(text: string, maxWords = 8): string {
   }
   const words = text.replace(/\.$/, "").split(/\s+/);
   if (words.length <= maxWords) return words.join(" ");
-  return `${words.slice(0, maxWords).join(" ")}…`;
+  return text;
 }
 
 function stepTitle(text: string): string {
@@ -368,7 +366,7 @@ function statusLabelForStep(index: number, total: number, title: string): string
 function shortenAction(text: string): string {
   const cleaned = text.replace(/\.$/, "").trim();
   if (cleaned.length <= 110) return cleaned;
-  return `${cleaned.slice(0, 107).replace(/\s+\S*$/, "")}…`;
+  return cleaned;
 }
 
 function interpretMeanings(stepText: string, available: string[], evidence: string[], mistakes: string[], index: number): string[] {
@@ -427,7 +425,7 @@ function buildIntro(stepText: string, title: string, index: number, summary: str
 
   const introExtra =
     index === 0 && summary && summary.length > 40
-      ? [summary.length > 220 ? `${summary.slice(0, 217).replace(/\s+\S*$/, "")}…` : summary]
+      ? [summary]
       : undefined;
 
   return {
@@ -448,9 +446,9 @@ function buildExample(
     return { example: templates[0].body, exampleLabel: templates[0].title };
   }
   if (index === Math.min(2, total - 1) && templates[0]) {
-    const snippet = templates[0].body.slice(0, 280);
+    const snippet = templates[0].body;
     return {
-      example: snippet.length < templates[0].body.length ? `${snippet}…` : snippet,
+      example: snippet,
       exampleLabel: "Example wording",
     };
   }
@@ -521,7 +519,7 @@ function deriveFirstThreeActions(article: AdviceArticle, steps: string[]): strin
 function deriveQuickAnswer(article: AdviceArticle, summary: string): string {
   if (article.quickAnswer) return article.quickAnswer;
   if (summary.length <= 220) return summary;
-  return `${summary.slice(0, 217).replace(/\s+\S*$/, "")}…`;
+  return summary;
 }
 
 function deriveAtAGlance(
@@ -532,15 +530,12 @@ function deriveAtAGlance(
   steps: string[],
 ): string[] {
   const items: string[] = [];
-  if (summary) items.push(summary.length > 140 ? `${summary.slice(0, 137).replace(/\s+\S*$/, "")}…` : summary);
+  if (summary) items.push(summary);
   for (const item of available.slice(0, 2)) items.push(item);
   if (evidence[0]) items.push(`Evidence that helps: ${shortLabel(evidence[0], 12)}`);
   if (mistakes[0]) items.push(`Avoid: ${shortLabel(mistakes[0], 12)}`);
   if (steps[0] && items.length < 4) items.push(`Start with: ${shortLabel(steps[0], 10)}`);
-  if (items.length < 3) {
-    items.push("Written in plain language — not legal jargon");
-    items.push("UK-focused guidance you can act on today");
-  }
+
   return [...new Set(items)].slice(0, 6);
 }
 
@@ -572,7 +567,7 @@ function deriveWarningBox(deadlineHint: string | null): { title: string; text: s
   }
   return {
     title: "Practical information only",
-    text: "Reviewed against official guidance where linked. This is not legal, medical, or financial advice — check GOV.UK or an adviser for your situation.",
+    text: "Check the local rules, dates and sources before acting. Ask a qualified adviser about decisions that affect your health, rights or money.",
   };
 }
 
@@ -583,7 +578,7 @@ export function buildWorkflowFromArticle(article: AdviceArticle): PracticalGuide
   const aiPrompts = getGuideAiPrompts(article.slug, article.title);
 
   const steps =
-    parsed.steps.length >= 3
+    parsed.steps.length
       ? parsed.steps
       : [
           "Name the barrier or task that is difficult",

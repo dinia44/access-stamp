@@ -3,7 +3,6 @@ import AxeBuilder from "@axe-core/playwright";
 
 async function expectNoSeriousAxe(page: Page) {
   const results = await new AxeBuilder({ page })
-    .disableRules(["color-contrast"])
     .analyze();
   const serious = results.violations.filter((violation) =>
     ["critical", "serious"].includes(violation.impact || ""),
@@ -72,39 +71,25 @@ test("mobile navigation presents resources as an expandable group", async ({ pag
   await expect(menuButton).toBeFocused();
 });
 
-test("homepage search is venue-first without a competing advice tab", async ({ page }) => {
+test("pilot scope and example measurements precede the comparison", async ({page}) => {
   await page.goto("/");
-
-  await expect(page.getByRole("tab", { name: /get advice/i })).toHaveCount(0);
-  await expect(page.getByLabel(/venue name or category/i)).toBeVisible();
-  await expect(page.getByLabel(/town or postcode/i)).toBeVisible();
-  await expect(page.getByRole("button", { name: /search venues/i })).toBeVisible();
-  await expect(page.getByRole("link", { name: /^ask access stamp.*→$/i })).toBeVisible();
-  await expect(page.getByRole("heading", { name: /example access stamp venue report/i })).toBeVisible();
-  await expect(page.getByRole("link", { name: /check this example against my needs/i })).toHaveAttribute("href", /#venue-fit$/);
-
-  await page.getByLabel(/venue name or category/i).fill("Harbour Kitchen");
-  await page.getByRole("button", { name: /search venues/i }).click();
-  await expect(page).toHaveURL(/\/venue-finder/);
+  await expect(page.getByText("All venues shown are examples.")).toBeVisible();
+  await page.getByRole("link", {name:"Try an example"}).click();
+  await expect(page.locator("#example")).toContainText("Toilet doorway");
+  await page.getByRole("link", {name:"Compare with my chair"}).click();
+  await expect(page.locator("#venue-fit")).toBeVisible();
 });
 
-test("mobile access filters stay behind a labelled disclosure", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
+test("mobile builder keeps an independent draft per topic", async ({page}) => {
+  await page.setViewportSize({width:390,height:844});
   await page.goto("/");
-
-  const filters = page.getByRole("button", { name: /access filters/i });
-  await expect(filters).toBeVisible();
-  await expect(filters).toHaveAttribute("aria-expanded", "false");
-  await expect(page.getByRole("button", { name: /step-free access/i })).toHaveCount(0);
-
-  await filters.click();
-  await expect(filters).toHaveAttribute("aria-expanded", "true");
-  const stepFree = page.getByRole("button", { name: /step-free access/i });
-  await expect(stepFree).toBeVisible();
-  await stepFree.click();
-  await expect(stepFree).toHaveAttribute("aria-pressed", "true");
-  await expect(page.getByRole("button", { name: /search with 1 filter/i })).toBeVisible();
-  await expect(page.getByRole("button", { name: /access filters, 1 selected/i })).toBeVisible();
+  const sheet = page.locator("#questions");
+  await sheet.getByText("Edit text").click();
+  await sheet.getByRole("textbox").fill("Is the left side clear?");
+  await sheet.getByRole("button", {name:/quieter table/i}).click();
+  await expect(sheet).not.toContainText("left side clear");
+  await sheet.getByRole("button", {name:/space in the toilet/i}).click();
+  await expect(sheet).toContainText("Is the left side clear?");
 });
 
 test("supporting resource routes remain reachable from the homepage", async ({ page }) => {

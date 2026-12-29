@@ -20,7 +20,7 @@ type MapComponentProps = {
 function MapLoadingState({ label = "Preparing nearby venue markers…" }: { label?: string }) {
   return (
     <div
-      className="flex h-full min-h-[280px] animate-pulse items-center justify-center rounded-2xl bg-gradient-to-br from-background-2 to-verified-pale"
+      className="flex h-full min-h-[280px] animate-pulse items-center justify-center rounded-lg bg-gradient-to-br from-background-2 to-verified-pale"
       role="status"
       aria-live="polite"
       aria-busy="true"
@@ -42,7 +42,7 @@ function MapPlaceholder({
   onLoad: () => void;
 }) {
   return (
-    <div className="flex h-full min-h-[280px] flex-col items-center justify-center rounded-2xl bg-gradient-to-br from-background-2 to-verified-pale px-6 text-center">
+    <div className="flex h-full min-h-[280px] flex-col items-center justify-center rounded-lg bg-gradient-to-br from-background-2 to-verified-pale px-6 text-center">
       <p className="text-sm font-semibold text-heading">Interactive map</p>
       <p className="mt-2 max-w-xs text-sm leading-6 text-muted">
         Load the map to explore venue markers near your search. This keeps the page fast on first visit.
@@ -102,7 +102,9 @@ export function VenueFinderMapPanel({
   };
 
   useEffect(() => {
-    if (mapEnabledByDefault) handleLoadMap();
+    if (!mapEnabledByDefault) return;
+    const frame = requestAnimationFrame(handleLoadMap);
+    return () => cancelAnimationFrame(frame);
     // Only auto-load once when the panel is mounted on demand.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mapEnabledByDefault]);
@@ -124,7 +126,7 @@ export function VenueFinderMapPanel({
           </button>
         </div>
 
-        <div className={`overflow-hidden rounded-2xl bg-background-2 ${mapHeightClass}`}>
+        <div className={`overflow-hidden rounded-lg bg-background-2 ${mapHeightClass}`}>
           {mapEnabled && MapComponent ? (
             <MapErrorBoundary fallback={<MapPlaceholder loading={false} onLoad={handleLoadMap} />}>
               <MapComponent
@@ -133,7 +135,7 @@ export function VenueFinderMapPanel({
                 mapCenter={mapCenter}
                 onSelectVenue={onSelectVenue}
                 onUserLocation={onUserLocation}
-                className="h-full min-h-[280px] rounded-2xl border-0"
+                className="h-full min-h-[280px] rounded-lg border-0"
               />
             </MapErrorBoundary>
           ) : mapLoading ? (

@@ -123,7 +123,7 @@ export function SubmitVenueForm({
 
   return (
     <form className="grid gap-5" onSubmit={onSubmit}>
-      <div className="rounded-xl border border-[#EFE5DA] bg-white p-4">
+      <div className="rounded-xl border border-[#9abab0] bg-white p-4">
         <h3 className="text-sm font-semibold text-heading">Venue details</h3>
         <p className="mt-1 text-sm text-muted">
           Tell us which venue to review. Photos and access details are optional.

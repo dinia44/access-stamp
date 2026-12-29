@@ -112,7 +112,7 @@ export function HelpCardsHub({ initialConcern = "" }: { initialConcern?: string 
 
       <section aria-label="Search and filter help cards" className={`${HC_PAGE_SECTION} ${HC_SECTION_PADDING}`}>
         <div className="grid gap-4 lg:grid-cols-[1fr_320px]">
-          <label className="block text-sm font-bold text-[#17212b]">
+          <label className="block text-sm font-bold text-[#092e28]">
             Search
             <input
               value={query}
@@ -121,7 +121,7 @@ export function HelpCardsHub({ initialConcern = "" }: { initialConcern?: string 
               className={HC_INPUT}
             />
           </label>
-          <label className="block text-sm font-bold text-[#17212b]">
+          <label className="block text-sm font-bold text-[#092e28]">
             I want cards about…
             <select value={concern} onChange={(e) => setConcern(e.target.value)} className={HC_INPUT}>
               <option value="">Choose a topic</option>
@@ -135,7 +135,7 @@ export function HelpCardsHub({ initialConcern = "" }: { initialConcern?: string 
         </div>
 
         <div className="mt-6">
-          <p className="text-sm font-bold text-[#17212b]">Category</p>
+          <p className="text-sm font-bold text-[#092e28]">Category</p>
           <div
             className="mt-4 flex gap-2 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             role="group"
@@ -167,12 +167,12 @@ export function HelpCardsHub({ initialConcern = "" }: { initialConcern?: string 
               <h2 id="featured-help-card" className={`${HC_SECTION_TITLE} text-[clamp(1.8rem,3vw,2.5rem)]`}>
                 {featured.title}
               </h2>
-              <p className="mt-4 text-base leading-7 text-[#5f6b76]">{featured.summary}</p>
+              <p className="mt-4 text-base leading-7 text-[#435e54]">{featured.summary}</p>
               <ul className="mt-6 space-y-3">
                 {FEATURED_BENEFITS.map((benefit) => (
-                  <li key={benefit} className="flex items-start gap-3 text-base font-semibold leading-6 text-[#17212b]">
+                  <li key={benefit} className="flex items-start gap-3 text-base font-semibold leading-6 text-[#092e28]">
                     <span
-                      className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#ef5b2a]/15 text-xs font-bold text-[#ef5b2a]"
+                      className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#07483c]/15 text-xs font-bold text-[#07483c]"
                       aria-hidden
                     >
                       ✓
@@ -199,7 +199,7 @@ export function HelpCardsHub({ initialConcern = "" }: { initialConcern?: string 
             </h2>
             <p className={`${HC_MUTED_SM} mt-2`}>Practical prompts you can save, print, and carry.</p>
           </div>
-          <p className="text-sm font-bold text-[#5f6b76]" aria-live="polite">
+          <p className="text-sm font-bold text-[#435e54]" aria-live="polite">
             {filtered.length} card{filtered.length === 1 ? "" : "s"} available
           </p>
         </div>
@@ -208,15 +208,15 @@ export function HelpCardsHub({ initialConcern = "" }: { initialConcern?: string 
           <div className="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
             {filtered.map((card) => (
               <article key={card.slug} className={HC_BROWSE_CARD}>
-                <span className="inline-flex w-fit rounded-full bg-[#fffaf4] px-3 py-1.5 text-xs font-bold text-[#5f6b76]">
+                <span className="inline-flex w-fit rounded-full bg-[#f1f7f3] px-3 py-1.5 text-xs font-bold text-[#435e54]">
                   {categoryPill(card)}
                 </span>
-                <h3 className="mt-4 text-xl font-black leading-tight tracking-[-0.03em] text-[#17212b]">{card.title}</h3>
+                <h3 className="mt-4 text-xl font-black leading-tight tracking-[-0.03em] text-[#092e28]">{card.title}</h3>
                 <p className={`${HC_MUTED_SM} mt-3`}>{card.summary}</p>
                 <ul className="mt-4 space-y-2.5">
                   {card.checklist.slice(0, 3).map((item) => (
-                    <li key={item} className="flex gap-2.5 text-sm leading-6 text-[#17212b]">
-                      <span className="mt-[0.45em] h-2 w-2 shrink-0 rounded-full bg-[#ef5b2a]" aria-hidden />
+                    <li key={item} className="flex gap-2.5 text-sm leading-6 text-[#092e28]">
+                      <span className="mt-[0.45em] h-2 w-2 shrink-0 rounded-full bg-[#07483c]" aria-hidden />
                       {item}
                     </li>
                   ))}
@@ -236,8 +236,8 @@ export function HelpCardsHub({ initialConcern = "" }: { initialConcern?: string 
             ))}
           </div>
         ) : (
-          <div className={`${HC_INNER_CARD} mt-6 bg-[#fffaf4]/90 p-6 sm:p-8`}>
-            <h3 className="text-xl font-black text-[#17212b]">No cards match those filters yet.</h3>
+          <div className={`${HC_INNER_CARD} mt-6 bg-[#f1f7f3]/90 p-6 sm:p-8`}>
+            <h3 className="text-xl font-black text-[#092e28]">No cards match those filters yet.</h3>
             <p className={`${HC_MUTED_SM} mt-3`}>Try clearing your search or choosing another category.</p>
             {hasActiveFilters ? (
               <button type="button" className={`${HC_BTN_PRIMARY} mt-6`} onClick={clearFilters}>

@@ -161,13 +161,13 @@ export function ContactForm({ className }: { className?: string }) {
     return (
       <div
         className={cn(
-          "rounded-[24px] border border-[#EFE5DA] bg-white p-8 text-center shadow-[0_12px_32px_-20px_rgba(122,80,48,0.14)]",
+          "rounded-[24px] border border-[#9abab0] bg-white p-8 text-center shadow-[0_12px_32px_-20px_rgba(122,80,48,0.14)]",
           className,
         )}
         role="status"
       >
-        <p className="text-lg font-semibold text-[#20242E]">Thanks — we received your message.</p>
-        <p className="mt-2 text-sm leading-6 text-[#4A5263]">
+        <p className="text-lg font-semibold text-[#092e28]">Thanks — we received your message.</p>
+        <p className="mt-2 text-sm leading-6 text-[#435e54]">
           Access Stamp is currently growing, so response times may vary.
         </p>
       </div>
@@ -182,7 +182,7 @@ export function ContactForm({ className }: { className?: string }) {
       <ErrorSummary errors={fieldErrors} />
 
       {banner.kind !== "idle" ? (
-        <div role="alert" className="rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
+        <div role="alert" className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800">
           <p>{banner.message}</p>
           {banner.kind === "rate_limit" || banner.kind === "network" || banner.kind === "provider" ? (
             <button
@@ -211,8 +211,8 @@ export function ContactForm({ className }: { className?: string }) {
       </div>
 
       <div>
-        <label htmlFor="contact-name" className="block text-sm font-semibold text-[#20242E]">
-          Name <span className="text-[#C8430F]">*</span>
+        <label htmlFor="contact-name" className="block text-sm font-semibold text-[#092e28]">
+          Name <span className="text-[#07483c]">*</span>
         </label>
         <input
           id="contact-name"
@@ -224,7 +224,7 @@ export function ContactForm({ className }: { className?: string }) {
           aria-describedby={fieldError("contact-name") ? "contact-name-error" : undefined}
           value={form.name}
           onChange={(e) => update("name", e.target.value)}
-          className="mt-2 h-12 w-full rounded-2xl border border-[#EFE5DA] bg-white px-4 text-base text-[#20242E] focus:border-[#F04A16] focus:outline-none focus:ring-4 focus:ring-[#F04A16]/15"
+          className="mt-2 h-12 w-full rounded-lg border border-[#9abab0] bg-white px-4 text-base text-[#092e28] focus:border-[#07483c] focus:outline-none focus:ring-4 focus:ring-[#07483c]/15"
         />
         {fieldError("contact-name") ? (
           <p id="contact-name-error" className="mt-1 text-sm text-red-700" role="alert">
@@ -234,8 +234,8 @@ export function ContactForm({ className }: { className?: string }) {
       </div>
 
       <div>
-        <label htmlFor="contact-email" className="block text-sm font-semibold text-[#20242E]">
-          Email <span className="text-[#C8430F]">*</span>
+        <label htmlFor="contact-email" className="block text-sm font-semibold text-[#092e28]">
+          Email <span className="text-[#07483c]">*</span>
         </label>
         <input
           id="contact-email"
@@ -247,7 +247,7 @@ export function ContactForm({ className }: { className?: string }) {
           aria-describedby={fieldError("contact-email") ? "contact-email-error" : undefined}
           value={form.email}
           onChange={(e) => update("email", e.target.value)}
-          className="mt-2 h-12 w-full rounded-2xl border border-[#EFE5DA] bg-white px-4 text-base text-[#20242E] focus:border-[#F04A16] focus:outline-none focus:ring-4 focus:ring-[#F04A16]/15"
+          className="mt-2 h-12 w-full rounded-lg border border-[#9abab0] bg-white px-4 text-base text-[#092e28] focus:border-[#07483c] focus:outline-none focus:ring-4 focus:ring-[#07483c]/15"
         />
         {fieldError("contact-email") ? (
           <p id="contact-email-error" className="mt-1 text-sm text-red-700" role="alert">
@@ -261,14 +261,14 @@ export function ContactForm({ className }: { className?: string }) {
         aria-invalid={enquiryInvalid ? true : undefined}
         aria-describedby={enquiryInvalid ? "contact-enquiry-type-error" : undefined}
       >
-        <legend className="block text-sm font-semibold text-[#20242E]">
-          Enquiry type <span className="text-[#C8430F]">*</span>
+        <legend className="block text-sm font-semibold text-[#092e28]">
+          Enquiry type <span className="text-[#07483c]">*</span>
         </legend>
         <div className="mt-3 space-y-2">
           {CONTACT_ENQUIRY_TYPES.map((type) => {
             const id = enquiryTypeId(type);
             return (
-              <label key={type} htmlFor={id} className="flex min-h-11 cursor-pointer items-center gap-3 text-sm text-[#4A5263]">
+              <label key={type} htmlFor={id} className="flex min-h-11 cursor-pointer items-center gap-3 text-sm text-[#435e54]">
                 <input
                   id={id}
                   type="radio"
@@ -277,7 +277,7 @@ export function ContactForm({ className }: { className?: string }) {
                   required
                   checked={form.enquiryType === type}
                   onChange={() => update("enquiryType", type)}
-                  className="h-4 w-4 accent-[#F04A16]"
+                  className="h-4 w-4 accent-[#07483c]"
                 />
                 {type}
               </label>
@@ -292,8 +292,8 @@ export function ContactForm({ className }: { className?: string }) {
       </fieldset>
 
       <div>
-        <label htmlFor="contact-message" className="block text-sm font-semibold text-[#20242E]">
-          Message <span className="text-[#C8430F]">*</span>
+        <label htmlFor="contact-message" className="block text-sm font-semibold text-[#092e28]">
+          Message <span className="text-[#07483c]">*</span>
         </label>
         <textarea
           id="contact-message"
@@ -304,7 +304,7 @@ export function ContactForm({ className }: { className?: string }) {
           aria-describedby={fieldError("contact-message") ? "contact-message-error" : undefined}
           value={form.message}
           onChange={(e) => update("message", e.target.value)}
-          className="mt-2 w-full rounded-2xl border border-[#EFE5DA] bg-white px-4 py-3 text-base text-[#20242E] focus:border-[#F04A16] focus:outline-none focus:ring-4 focus:ring-[#F04A16]/15"
+          className="mt-2 w-full rounded-lg border border-[#9abab0] bg-white px-4 py-3 text-base text-[#092e28] focus:border-[#07483c] focus:outline-none focus:ring-4 focus:ring-[#07483c]/15"
         />
         {fieldError("contact-message") ? (
           <p id="contact-message-error" className="mt-1 text-sm text-red-700" role="alert">
@@ -314,7 +314,7 @@ export function ContactForm({ className }: { className?: string }) {
       </div>
 
       <div>
-        <label htmlFor="contact-consent" className="flex min-h-11 cursor-pointer items-start gap-3 text-sm leading-6 text-[#4A5263]">
+        <label htmlFor="contact-consent" className="flex min-h-11 cursor-pointer items-start gap-3 text-sm leading-6 text-[#435e54]">
           <input
             id="contact-consent"
             name="consent"
@@ -324,11 +324,11 @@ export function ContactForm({ className }: { className?: string }) {
             onChange={(e) => update("consent", e.target.checked)}
             aria-invalid={consentInvalid ? true : undefined}
             aria-describedby={consentInvalid ? "contact-consent-error" : undefined}
-            className="mt-1 h-4 w-4 accent-[#F04A16]"
+            className="mt-1 h-4 w-4 accent-[#07483c]"
           />
           <span>
             I agree that Access Stamp may contact me about this enquiry. See our{" "}
-            <Link href="/legal/privacy" className="font-semibold text-[#C8430F] underline-offset-2 hover:underline">
+            <Link href="/legal/privacy" className="font-semibold text-[#07483c] underline-offset-2 hover:underline">
               privacy policy
             </Link>
             .

@@ -22,7 +22,7 @@ export type VenueFeatureKey =
   | "seating";
 
 import type { VerificationType } from "@/lib/venue-verification";
-import { toVerificationType } from "@/lib/venue-verification";
+import { currentEvidence, hasValidAuditRecord, toVerificationType, type AuditRecord } from "@/lib/venue-verification";
 
 export type VenueVerification = VerificationType;
 export type VenueConfidence = "High" | "Medium" | "Low";
@@ -39,8 +39,11 @@ export type VenuePhoto = VenueImage & {
 };
 
 export type VenueMeasurements = {
+  /** Additional openings on a named route. Evidence key is opening:<id>. */
+  openings?: Array<{ id:string; route:string; label:string; widthCm:number }>;
   entranceWidthCm?: number;
   toiletDoorWidthCm?: number;
+  turningSpaceCm?: number;
   clearanceCm: number;
 };
 
@@ -52,6 +55,13 @@ export type VenueContactDetails = {
   checkedAt: string;
 };
 
+export type FieldEvidence = {
+  source: string;
+  owner: string;
+  checked: string;
+  recheck: string;
+  disputed?: boolean;
+};
 export type Venue = {
   id: string;
   slug: string;
@@ -71,6 +81,7 @@ export type Venue = {
   featuresDetail: Record<string, "yes" | "no" | "unknown">;
   photos: VenuePhoto[];
   locationSnapshot?: { src: string; alt: string };
+  evidence?: Record<string, FieldEvidence>;
   measurements?: VenueMeasurements;
   contact?: VenueContactDetails;
 };
@@ -86,6 +97,8 @@ type VenueSeedRecord = {
   tags: string[];
   verification: "Community reported" | "Access Stamp checked" | "Not yet verified" | "Demo listing" | VerificationType;
   verificationType?: VerificationType;
+  auditRecord?: AuditRecord;
+  evidence?: Record<string, FieldEvidence>;
   measurements?: VenueMeasurements;
   contact?: VenueContactDetails;
   lastUpdated: string;
@@ -120,33 +133,32 @@ function parseLocation(location: string): { town: string; area: string; postcode
 }
 
 function mapVerification(record: VenueSeedRecord): VenueVerification {
-  if (record.verificationType) return record.verificationType;
-  return toVerificationType(record.verification);
+  const type = record.verificationType ?? toVerificationType(record.verification);
+  if(type==="onsite_audited" && !hasValidAuditRecord(record.auditRecord)) return "unverified";
+  return type;
 }
 
 function deriveFeatureKeys(
   features: Record<string, "yes" | "no" | "unknown">,
-  tags: string[],
 ): VenueFeatureKey[] {
   const keys: VenueFeatureKey[] = [];
   if (features["Step-free entrance"] === "yes") keys.push("step_free");
   if (features["Accessible toilet"] === "yes") keys.push("accessible_toilet");
   if (features["Nearby Blue Badge parking"] === "yes") keys.push("parking");
   if (features["Lift access"] === "yes") keys.push("lift");
-  if (tags.some((tag) => /hearing\s*loop/i.test(tag))) keys.push("hearing_loop");
+  if (features["Hearing loop"] === "yes") keys.push("hearing_loop");
   if (features["Quiet environment"] === "yes") keys.push("quiet_space");
-  if (features["Staff disability awareness"] === "yes") keys.push("assistance");
-  if (
-    features["Turning space (150cm+)"] === "yes" ||
-    features["Powered wheelchair suitable"] === "yes"
-  ) {
-    keys.push("seating");
-  }
+  if (features["Staff assistance"] === "yes") keys.push("assistance");
+  if (features["Wheelchair seating"] === "yes") keys.push("seating");
   return keys;
 }
 
 function toCanonicalVenue(record: VenueSeedRecord): Venue {
   const { town, area, postcodePrefix } = parseLocation(record.location);
+  const features = completeVenueFeatures(record.features);
+  const demo = mapVerification(record) === "demo";
+  const usable = (key: string) => demo || currentEvidence(record.evidence?.[key]);
+  for (const key of Object.keys(features)) if (!usable(key)) features[key] = "unknown";
   const photos = (record.photos ?? []).map((photo) => ({
     src: photo.src,
     alt: photo.alt,
@@ -163,17 +175,24 @@ function toCanonicalVenue(record: VenueSeedRecord): Venue {
     postcodePrefix,
     category: CATEGORY_MAP[record.type] ?? "Other",
     accessScore: record.accessScore,
-    features: deriveFeatureKeys(record.features, record.tags),
+    features: deriveFeatureKeys(features),
     images: photos.map(({ src, alt }) => ({ src, alt })),
     summary: record.summary,
     verification: mapVerification(record),
     confidence: record.confidence,
     lastUpdated: record.lastUpdated,
     tags: record.tags,
-    featuresDetail: completeVenueFeatures(record.features),
+    featuresDetail: features,
     photos,
     locationSnapshot: record.locationSnapshot,
-    measurements: record.measurements,
+    evidence: record.evidence,
+    measurements: record.measurements && {
+      clearanceCm: record.measurements.clearanceCm,
+      openings: record.measurements.openings?.filter(o=>usable("opening:"+o.id)),
+      entranceWidthCm: usable("entranceWidthCm") ? record.measurements.entranceWidthCm : undefined,
+      toiletDoorWidthCm: usable("toiletDoorWidthCm") ? record.measurements.toiletDoorWidthCm : undefined,
+      turningSpaceCm: usable("turningSpaceCm") ? record.measurements.turningSpaceCm : undefined,
+    },
     contact: record.contact,
   };
 }
@@ -184,10 +203,20 @@ export function getScoreBand(score: number): ScoreBandLabel {
   return "Limited access";
 }
 
-export const VENUES: Venue[] = (venueSeed as VenueSeedRecord[]).map(toCanonicalVenue);
+let revisionDay = "";
+let current: Venue[] = [];
+export function currentVenues() {
+  const day = new Date().toISOString().slice(0,10);
+  if (day !== revisionDay) {
+    current = (venueSeed as VenueSeedRecord[]).map(toCanonicalVenue);
+    revisionDay = day;
+  }
+  return current;
+}
+export const VENUES = currentVenues();
 
 export function getVenueBySlug(slug: string): Venue | undefined {
-  return VENUES.find((venue) => venue.slug === slug);
+  return currentVenues().find((venue) => venue.slug === slug);
 }
 
 /** Venue with the richest photo set — used for homepage hero sample report. */

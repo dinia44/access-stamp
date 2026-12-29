@@ -16,7 +16,7 @@ const CHECKLIST = [
 
 function CheckIcon() {
   return (
-    <svg viewBox="0 0 20 20" className="h-5 w-5 shrink-0 text-[#59682A]" fill="none" aria-hidden>
+    <svg viewBox="0 0 20 20" className="h-5 w-5 shrink-0 text-[#07483c]" fill="none" aria-hidden>
       <path
         d="M5 10.5 8.5 14 15 7"
         stroke="currentColor"
@@ -39,7 +39,7 @@ export function SmallChangesChecklist() {
 
       <ul className={`mt-10 grid gap-3 sm:grid-cols-2 ${ABOUT_PANEL} p-6 sm:p-8`}>
         {CHECKLIST.map((item) => (
-          <li key={item} className="flex items-start gap-3 rounded-xl border border-[#F1D8C7]/70 bg-[#FFF8F1] px-4 py-3.5 text-sm leading-6 text-[#13201F]">
+          <li key={item} className="flex items-start gap-3 rounded-xl border border-[#9abab0]/70 bg-[#f1f7f3] px-4 py-3.5 text-sm leading-6 text-[#092e28]">
             <CheckIcon />
             {item}
           </li>

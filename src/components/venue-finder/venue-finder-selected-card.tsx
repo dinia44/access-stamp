@@ -17,7 +17,7 @@ export function VenueFinderSelectedCard({ venue, userCenter, onClose }: Props) {
   const distance = getVenueDistanceLabel(venue, userCenter);
 
   return (
-    <article className="overflow-hidden rounded-2xl border border-[#F1D8C7] bg-white shadow-md">
+    <article className="overflow-hidden rounded-lg border border-[#9abab0] bg-white shadow-md">
       <div className="flex gap-3 p-3">
         <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -35,7 +35,7 @@ export function VenueFinderSelectedCard({ venue, userCenter, onClose }: Props) {
               <button
                 type="button"
                 onClick={onClose}
-                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-muted hover:bg-background-2 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FFE2D3]"
+                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-muted hover:bg-background-2 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#cff6e1]"
                 aria-label="Close selected venue"
               >
                 ×

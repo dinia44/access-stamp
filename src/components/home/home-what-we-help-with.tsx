@@ -37,11 +37,11 @@ export function HomeWhatWeHelpWith() {
     <section className={`${HOME_SECTION_ALT} py-16 sm:py-20`} aria-labelledby="what-we-help-heading">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#F04A16]">What Access Stamp helps with</p>
-          <h2 id="what-we-help-heading" className="mt-3 text-3xl font-bold tracking-[-0.03em] text-[#13201F] sm:text-4xl">
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#07483c]">What Access Stamp helps with</p>
+          <h2 id="what-we-help-heading" className="mt-3 text-3xl font-bold tracking-[-0.03em] text-[#092e28] sm:text-4xl">
             Practical support you can see upfront
           </h2>
-          <p className="mt-3 text-base leading-7 text-[#5E6A66]">
+          <p className="mt-3 text-base leading-7 text-[#435e54]">
             Every card below shows what you get — no clicking just to discover whether it is useful.
           </p>
         </div>
@@ -49,20 +49,20 @@ export function HomeWhatWeHelpWith() {
         <ul className="mt-10 grid gap-5 sm:grid-cols-2">
           {HELP_AREAS.map((area) => (
             <li key={area.title} className="h-full">
-              <article className={`flex h-full flex-col p-6 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-[#F04A16]/8 ${HOME_PANEL}`}>
-                <h3 className="text-lg font-bold text-[#13201F]">{area.title}</h3>
-                <p className="mt-2 text-base leading-7 text-[#5E6A66]">{area.summary}</p>
+              <article className={`flex h-full flex-col p-6 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-[#07483c]/8 ${HOME_PANEL}`}>
+                <h3 className="text-lg font-bold text-[#092e28]">{area.title}</h3>
+                <p className="mt-2 text-base leading-7 text-[#435e54]">{area.summary}</p>
                 <ul className="mt-4 space-y-2">
                   {area.highlights.map((item) => (
-                    <li key={item} className="flex items-start gap-2 text-sm text-[#2A3836]">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#59682A]" aria-hidden />
+                    <li key={item} className="flex items-start gap-2 text-sm text-[#092e28]">
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#07483c]" aria-hidden />
                       {item}
                     </li>
                   ))}
                 </ul>
                 <Link
                   href={area.href}
-                  className={`mt-auto inline-flex min-h-[44px] items-center pt-6 text-sm font-bold text-[#59682A] transition-colors hover:text-[#F04A16] ${HOME_FOCUS}`}
+                  className={`mt-auto inline-flex min-h-[44px] items-center pt-6 text-sm font-bold text-[#07483c] transition-colors hover:text-[#07483c] ${HOME_FOCUS}`}
                 >
                   {area.cta} →
                 </Link>

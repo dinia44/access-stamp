@@ -53,7 +53,7 @@ export function VenueQuickScanResults({ result }: Props) {
       <ListSection title="Small steps you could take" items={result.smallSteps} tone="action" />
 
       {result.measurements?.length ? (
-        <div className="rounded-xl border border-[#EFE5DA] bg-white p-4">
+        <div className="rounded-xl border border-[#9abab0] bg-white p-4">
           <h4 className="text-sm font-semibold text-heading">Visible measurements (estimates only)</h4>
           <ul className="mt-2 space-y-1.5 text-sm leading-6 text-muted">
             {result.measurements.map((item) => (

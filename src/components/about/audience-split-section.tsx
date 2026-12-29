@@ -27,7 +27,7 @@ export function AudienceSplitSection({
         <div className="space-y-4">
           <h2
             id={`${id ?? title}-heading`}
-            className="text-[1.875rem] font-bold leading-[1.12] tracking-[-0.025em] text-[#13201F] sm:text-4xl"
+            className="text-[1.875rem] font-bold leading-[1.12] tracking-[-0.025em] text-[#092e28] sm:text-4xl"
           >
             {title}
           </h2>
@@ -39,11 +39,11 @@ export function AudienceSplitSection({
         </div>
 
         <aside className={`${ABOUT_PANEL} p-6 sm:p-8`}>
-          <p className="text-sm font-bold text-[#13201F]">{bulletsTitle}</p>
+          <p className="text-sm font-bold text-[#092e28]">{bulletsTitle}</p>
           <ul className="mt-4 space-y-3">
             {bullets.map((item) => (
-              <li key={item} className="flex gap-3 text-sm leading-6 text-[#5E6A66]">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#F04A16]" aria-hidden />
+              <li key={item} className="flex gap-3 text-sm leading-6 text-[#435e54]">
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#07483c]" aria-hidden />
                 {item}
               </li>
             ))}

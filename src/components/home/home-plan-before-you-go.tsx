@@ -29,15 +29,15 @@ const PLAN_TOOLS = [
 
 export function HomePlanBeforeYouGo() {
   return (
-    <section className={`${HOME_SECTION} bg-[#FFF8F1] py-16 sm:py-20`} aria-labelledby="plan-before-heading">
+    <section className={`${HOME_SECTION} bg-[#f1f7f3] py-16 sm:py-20`} aria-labelledby="plan-before-heading">
       <PageContainer>
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#F04A16]">Plan before you go</p>
-            <h2 id="plan-before-heading" className="mt-3 text-3xl font-bold tracking-[-0.03em] text-[#13201F] sm:text-4xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#07483c]">Plan before you go</p>
+            <h2 id="plan-before-heading" className="mt-3 text-3xl font-bold tracking-[-0.03em] text-[#092e28] sm:text-4xl">
               Tools to reduce surprises on the day
             </h2>
-            <p className="mt-3 text-base leading-7 text-[#5E6A66]">
+            <p className="mt-3 text-base leading-7 text-[#435e54]">
               Use these before visiting somewhere new — each tool shows what it covers without opening a hidden menu.
             </p>
           </div>
@@ -51,19 +51,19 @@ export function HomePlanBeforeYouGo() {
             <li key={tool.title} className="h-full">
               <Link
                 href={tool.href}
-                className={`group flex h-full flex-col p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#E8C4A8] hover:shadow-xl hover:shadow-[#F04A16]/8 ${HOME_PANEL} ${HOME_FOCUS}`}
+                className={`group flex h-full flex-col p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#627d71] hover:shadow-xl hover:shadow-[#07483c]/8 ${HOME_PANEL} ${HOME_FOCUS}`}
               >
-                <h3 className="text-lg font-bold text-[#13201F] group-hover:text-[#F04A16]">{tool.title}</h3>
-                <p className="mt-2 text-base leading-7 text-[#5E6A66]">{tool.summary}</p>
+                <h3 className="text-lg font-bold text-[#092e28] group-hover:text-[#07483c]">{tool.title}</h3>
+                <p className="mt-2 text-base leading-7 text-[#435e54]">{tool.summary}</p>
                 <ul className="mt-4 space-y-2">
                   {tool.highlights.map((item) => (
-                    <li key={item} className="flex items-start gap-2 text-sm text-[#2A3836]">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#F04A16]" aria-hidden />
+                    <li key={item} className="flex items-start gap-2 text-sm text-[#092e28]">
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#07483c]" aria-hidden />
                       {item}
                     </li>
                   ))}
                 </ul>
-                <span className="mt-auto inline-flex min-h-[44px] items-center pt-6 text-sm font-bold text-[#59682A] group-hover:text-[#F04A16]">
+                <span className="mt-auto inline-flex min-h-[44px] items-center pt-6 text-sm font-bold text-[#07483c] group-hover:text-[#07483c]">
                   {tool.cta} →
                 </span>
               </Link>

@@ -143,7 +143,7 @@ export function AskForm({
         </p>
         <button
           disabled={loading}
-          className="min-h-12 rounded-full bg-[#C8430F] px-6 py-3 font-semibold text-white disabled:opacity-60"
+          className="min-h-12 rounded-full bg-[#07483c] px-6 py-3 font-semibold text-white disabled:opacity-60"
         >
           {loading ? copy.loading : copy.button}
         </button>
@@ -177,10 +177,9 @@ export function AskForm({
                   ? "Your checklist"
                   : "Your practical plan"}
           </h2>
-          {result.mode === "guide-extracts" ? (
+          {result.mode === "venue-message" ? <Link className="block py-3 underline" href="/ai-toolkit/venue-questions">Edit a question for the venue</Link> : result.mode === "guide-extracts" ? (
             <p className="text-sm text-muted">
-              Personalised generation is unavailable. Showing matching guide
-              extracts, not an AI-generated result.
+              {result.sources.length ? "Selected extracts from guides matching your nation." : "No suitable guide with confirmed coverage for this nation."}
             </p>
           ) : (
             <p className="text-sm text-muted">
@@ -209,7 +208,7 @@ export function AskForm({
               <li key={i}>{s}</li>
             ))}
           </ul>
-          <h3 className="text-lg font-semibold">Sources and review dates</h3>
+          {result.sources.length > 0 && <h3 className="text-lg font-semibold">Sources and review dates</h3>}
           <ul className="space-y-3">
             {result.sources.map((s) => (
               <li key={s.slug}>

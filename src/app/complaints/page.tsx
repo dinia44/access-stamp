@@ -20,7 +20,7 @@ export default function ComplaintsPage() {
           </p>
         </header>
 
-        <section className="space-y-4 rounded-2xl border border-border bg-card p-6">
+        <section className="space-y-4 rounded-lg border border-border bg-card p-6">
           <h2 className="text-xl font-semibold text-heading">What you can complain about</h2>
           <ul className="list-disc space-y-2 pl-5 text-sm leading-6 text-muted">
             <li>Inaccurate or outdated venue information</li>
@@ -30,10 +30,10 @@ export default function ComplaintsPage() {
           </ul>
         </section>
 
-        <section className="space-y-4 rounded-2xl border border-border bg-card p-6">
+        <section className="space-y-4 rounded-lg border border-border bg-card p-6">
           <h2 className="text-xl font-semibold text-heading">How to submit</h2>
           <p className="text-sm leading-6 text-muted">
-            Email <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-[#C8430F] hover:underline">{CONTACT_EMAIL}</a>{" "}
+            Email <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-[#07483c] hover:underline">{CONTACT_EMAIL}</a>{" "}
             with the subject line <strong className="text-heading">Complaint</strong>. Include the page URL, what went
             wrong, and what outcome you need.
           </p>
@@ -44,7 +44,7 @@ export default function ComplaintsPage() {
           <ButtonLink href={`mailto:${CONTACT_EMAIL}?subject=Complaint`}>Send a complaint</ButtonLink>
         </section>
 
-        <section className="space-y-4 rounded-2xl border border-border bg-card p-6">
+        <section className="space-y-4 rounded-lg border border-border bg-card p-6">
           <h2 className="text-xl font-semibold text-heading">Escalation</h2>
           <p className="text-sm leading-6 text-muted">
             If you remain dissatisfied after our response, you may ask for a review by a different member of the team.
@@ -52,11 +52,11 @@ export default function ComplaintsPage() {
           </p>
           <p className="text-sm leading-6 text-muted">
             For venue report appeals, see our{" "}
-            <Link href="/methodology" className="font-semibold text-[#C8430F] hover:underline">
+            <Link href="/methodology" className="font-semibold text-[#07483c] hover:underline">
               methodology
             </Link>{" "}
             and{" "}
-            <Link href="/corrections" className="font-semibold text-[#C8430F] hover:underline">
+            <Link href="/corrections" className="font-semibold text-[#07483c] hover:underline">
               corrections route
             </Link>
             .

@@ -61,8 +61,8 @@ export function ForVenuesLeadForm() {
           notes: form.notes.trim() || undefined,
         }),
       });
-      const data = (await res.json()) as { ok?: boolean; error?: string };
-      if (!res.ok) {
+      const data = (await res.json()) as { ok?: boolean; delivered?: boolean; error?: string };
+      if (!res.ok || !data.delivered) {
         setError(data.error ?? "Something went wrong. Please try again.");
         return;
       }
@@ -76,8 +76,8 @@ export function ForVenuesLeadForm() {
 
   if (sent) {
     return (
-      <div className="rounded-[24px] border border-[#EFE5DA] bg-white p-8 text-center shadow-[0_12px_32px_-20px_rgba(122,80,48,0.14)]">
-        <p className="text-lg font-semibold text-[#20242E]">Thanks — we&apos;ll be in touch within two working days.</p>
+      <div className="rounded-[24px] border border-[#9abab0] bg-white p-8 text-center shadow-[0_12px_32px_-20px_rgba(122,80,48,0.14)]">
+        <p className="text-lg font-semibold text-[#092e28]">Your enquiry has been sent. We’ll reply to the address you supplied.</p>
       </div>
     );
   }
@@ -85,15 +85,15 @@ export function ForVenuesLeadForm() {
   return (
     <div
       id="book-audit"
-      className="scroll-mt-28 rounded-[24px] border border-[#EFE5DA] bg-white p-6 shadow-[0_12px_32px_-20px_rgba(122,80,48,0.14)] sm:p-8"
+      className="scroll-mt-28 rounded-[24px] border border-[#9abab0] bg-white p-6 shadow-[0_12px_32px_-20px_rgba(122,80,48,0.14)] sm:p-8"
     >
-      <h2 className="font-[family-name:var(--font-heading)] text-2xl font-medium text-[#20242E]">Book an audit</h2>
-      <p className="mt-2 text-sm leading-6 text-[#4A5263]">
+      <h2 className="font-[family-name:var(--font-heading)] text-2xl font-medium text-[#092e28]">Ask about a paid review</h2>
+      <p className="mt-2 text-sm leading-6 text-[#435e54]">
         Tell us about your venue and we will arrange a call to scope your audit.
       </p>
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
-        <label className="grid gap-1.5 text-sm font-semibold text-[#20242E] sm:col-span-2">
+        <label className="grid gap-1.5 text-sm font-semibold text-[#092e28] sm:col-span-2">
           Venue name
           <input
             type="text"
@@ -104,7 +104,7 @@ export function ForVenuesLeadForm() {
           />
         </label>
 
-        <label className="grid gap-1.5 text-sm font-semibold text-[#20242E]">
+        <label className="grid gap-1.5 text-sm font-semibold text-[#092e28]">
           Your name
           <input
             type="text"
@@ -115,7 +115,7 @@ export function ForVenuesLeadForm() {
           />
         </label>
 
-        <label className="grid gap-1.5 text-sm font-semibold text-[#20242E]">
+        <label className="grid gap-1.5 text-sm font-semibold text-[#092e28]">
           Email
           <input
             type="email"
@@ -126,8 +126,8 @@ export function ForVenuesLeadForm() {
           />
         </label>
 
-        <label className="grid gap-1.5 text-sm font-semibold text-[#20242E]">
-          Phone <span className="font-normal text-[#76808F]">(optional)</span>
+        <label className="grid gap-1.5 text-sm font-semibold text-[#092e28]">
+          Phone <span className="font-normal text-[#435e54]">(optional)</span>
           <input
             type="tel"
             value={form.phone}
@@ -137,7 +137,7 @@ export function ForVenuesLeadForm() {
           />
         </label>
 
-        <label className="grid gap-1.5 text-sm font-semibold text-[#20242E]">
+        <label className="grid gap-1.5 text-sm font-semibold text-[#092e28]">
           Venue type
           <select
             value={form.venueType}
@@ -153,7 +153,7 @@ export function ForVenuesLeadForm() {
           </select>
         </label>
 
-        <label className="grid gap-1.5 text-sm font-semibold text-[#20242E] sm:col-span-2">
+        <label className="grid gap-1.5 text-sm font-semibold text-[#092e28] sm:col-span-2">
           Town
           <input
             type="text"
@@ -164,7 +164,7 @@ export function ForVenuesLeadForm() {
           />
         </label>
 
-        <label className="grid gap-1.5 text-sm font-semibold text-[#20242E] sm:col-span-2">
+        <label className="grid gap-1.5 text-sm font-semibold text-[#092e28] sm:col-span-2">
           Anything we should know?
           <textarea
             value={form.notes}

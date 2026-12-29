@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+
 import { VenueReportLink } from "./venue-search-context";
 import { VenueConfidenceBadge } from "@/components/design-system/venue-confidence-badge";
 import type { Venue } from "@/lib/mock-data";
@@ -9,7 +9,7 @@ import { computeAccessScore, getVenueDistanceLabel, getVenuePhoto } from "@/lib/
 import type { VenueCoordinates } from "@/lib/venue-coordinates";
 import { formatVenueLocation } from "@/lib/venue-card-theme";
 import { KnownUnknowns } from "@/components/venue/KnownUnknowns";
-import { countVenueUnknowns, isDemoVenue, mapVenueVerificationStatus, venueNeedsCheckHref } from "@/lib/venue-card";
+import { countVenueUnknowns, isDemoVenue, mapVenueVerificationStatus } from "@/lib/venue-card";
 import { getAccessScorePresentation, VF_BTN_PRIMARY } from "@/lib/venue-finder-cro";
 import { shouldShowAccessScore, toVerificationType } from "@/lib/venue-verification";
 
@@ -20,15 +20,12 @@ type Props = {
   onSelect?: () => void;
 };
 
-function DecisionFacts({ venue }: { venue: Venue }) {
+export function DecisionFacts({ venue }: { venue: Venue }) {
   const facts: string[] = [];
-  const measuredPhoto = venue.photos?.find((photo) => photo.measurement);
-  if (venue.measurements?.entranceWidthCm) {
-    facts.push(`Entrance ${venue.measurements.entranceWidthCm} cm`);
-    if (venue.measurements.toiletDoorWidthCm) facts.push(`Toilet door ${venue.measurements.toiletDoorWidthCm} cm`);
-  } else if (measuredPhoto?.measurement) {
-    facts.push(measuredPhoto.measurement.replace(/^Door width measured:\s*/i, "Doorway "));
-  }
+  const { entranceWidthCm, toiletDoorWidthCm } = venue.measurements ?? {};
+  facts.push(entranceWidthCm ? "Entrance " + entranceWidthCm + " cm" : "Entrance width unknown");
+  facts.push(toiletDoorWidthCm ? "Toilet door " + toiletDoorWidthCm + " cm" : "Toilet door width unknown");
+  if (venue.features["Left-side transfer"] !== "yes" && venue.features["Right-side transfer"] !== "yes") facts.push("Transfer side unknown");
   const chips = getVenueFeatureChipItems(venue).slice(0, 4);
   for (const chip of chips) {
     if (facts.length >= 4) break;
@@ -73,7 +70,9 @@ export function VenueGridCard({ venue, userCenter, selected, onSelect }: Props) 
           alt={photo.alt}
           className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
           loading="lazy"
+          onError={(e) => { e.currentTarget.hidden=true; e.currentTarget.nextElementSibling?.removeAttribute("hidden"); }}
         />
+        <p hidden className="p-12 text-center text-heading">Photo unavailable. Check the listed access details below.</p>
 
         {isDemo ? (
           <span className="absolute left-3 top-3 rounded-full bg-[var(--color-information-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--color-information)]">
@@ -116,13 +115,12 @@ export function VenueGridCard({ venue, userCenter, selected, onSelect }: Props) 
             View access details
           </VenueReportLink>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <Link
-              href={venueNeedsCheckHref(venue.slug)}
+            <VenueReportLink slug={venue.slug} fit
               aria-label={`Check ${venue.name} against my needs`}
               className="inline-flex min-h-[44px] items-center text-sm font-semibold text-[var(--color-brand)] hover:underline"
             >
               Check against my needs
-            </Link>
+            </VenueReportLink>
             {onSelect ? (
               <button
                 type="button"

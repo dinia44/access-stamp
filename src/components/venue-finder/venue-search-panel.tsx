@@ -43,7 +43,7 @@ export function VenueSearchPanel({
               onChange={(e) => onQueryChange(e.target.value)}
               placeholder="e.g. Harbour Kitchen or café"
               autoComplete="off"
-              className="h-16 rounded-2xl border-border px-5 text-base focus:border-[var(--color-primary)] focus:ring-[var(--color-primary)]/15"
+              className="h-16 rounded-lg border-border px-5 text-base focus:border-[var(--color-primary)] focus:ring-[var(--color-primary)]/15"
             />
 
             <TextInput
@@ -54,7 +54,7 @@ export function VenueSearchPanel({
               placeholder="e.g. Liverpool or L1"
               autoComplete="postal-code"
               error={locationError ?? undefined}
-              className="h-16 rounded-2xl border-border px-5 text-base focus:border-[var(--color-primary)] focus:ring-[var(--color-primary)]/15"
+              className="h-16 rounded-lg border-border px-5 text-base focus:border-[var(--color-primary)] focus:ring-[var(--color-primary)]/15"
             />
 
             <button

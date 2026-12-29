@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+
 import { useCallback, useEffect, useRef, useState } from "react";
+import { SiteUtilityDock } from "@/components/site-utility-dock";
 import { SiteLogo } from "@/components/site-logo";
 import { Button } from "@/components/ui/Button";
 import { ButtonLink } from "@/components/ui/ButtonLink";
@@ -11,8 +12,6 @@ import { MobileNavigation } from "@/components/layout/MobileNavigation";
 import { PRIMARY_NAV_CTA } from "@/lib/navigation";
 
 export function SiteHeader() {
-  const pathname = usePathname();
-  const isHome = pathname === "/";
   const [mobileOpen, setMobileOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement | null>(null);
   const headerRef = useRef<HTMLElement | null>(null);
@@ -49,45 +48,29 @@ export function SiteHeader() {
   }, [mobileOpen, closeMobileMenu]);
 
   return (
-    <header
-      ref={headerRef}
-      className={`sticky top-0 z-50 border-b ${
-        isHome
-          ? "border-[var(--color-border)]/60 bg-[var(--color-canvas)]/95 backdrop-blur-sm"
-          : "border-[var(--color-border)] bg-[var(--color-canvas)]/97 backdrop-blur-sm"
-      }`}
-    >
-      <div className="mx-auto flex h-20 max-w-7xl items-center gap-3 px-4 sm:h-[5.5rem] sm:gap-4 sm:px-6 lg:h-24 lg:px-8">
+    <header ref={headerRef} className="field-header relative z-50 print:hidden">
+      <div className="field-wrap flex items-center justify-between gap-2">
         <Link
           href="/"
-          className="flex shrink-0 items-center rounded-md transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus-ring)]"
+          className="field-logo"
           aria-label="Access Stamp — home"
-          onClick={closeMobileMenu}
+          onClick={() => setMobileOpen(false)}
         >
-          <SiteLogo
-            priority
-            className="h-auto w-[4.25rem] object-contain sm:w-[4.75rem] lg:w-[5.25rem]"
-          />
+          <SiteLogo priority />
         </Link>
-
         <MainNavigation onNavigate={closeMobileMenu} />
 
         <div className="hidden shrink-0 lg:block">
           <ButtonLink
             href={PRIMARY_NAV_CTA.href}
-            className="rounded-full px-4 text-sm"
+            className="font-semibold"
             onClick={closeMobileMenu}
           >
             {PRIMARY_NAV_CTA.label}
           </ButtonLink>
         </div>
 
-        <Link
-          href="/venue-finder"
-          className="ml-auto inline-flex min-h-11 items-center rounded-full border border-border px-3 text-sm font-semibold lg:hidden"
-        >
-          Find a venue
-        </Link>
+        <SiteUtilityDock />
         <Button
           ref={menuButtonRef}
           type="button"

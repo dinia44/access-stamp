@@ -37,11 +37,11 @@ export function HelpCardsHowItWorks() {
       <ol className="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         {STEPS.map((step) => (
           <li key={step.number} className={`${HC_STEP_CARD} flex h-full flex-col`}>
-            <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-[#fff0e8] text-sm font-black text-[#ef5b2a]">
+            <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-[#fff0e8] text-sm font-black text-[#07483c]">
               {step.number}
             </span>
-            <h3 className="text-base font-black text-[#17212b]">{step.title}</h3>
-            <p className="mt-2 flex-1 text-sm leading-6 text-[#5f6b76]">{step.body}</p>
+            <h3 className="text-base font-black text-[#092e28]">{step.title}</h3>
+            <p className="mt-2 flex-1 text-sm leading-6 text-[#435e54]">{step.body}</p>
           </li>
         ))}
       </ol>

@@ -18,8 +18,8 @@ export const AI_TOOLKIT_TOOLS: ToolkitToolMeta[] = [
   {
     id: "access-needs-profiler",
     href: "/ai-toolkit/access-needs-profiler",
-    title: "Build my access profile",
-    shortTitle: "Build my access profile",
+    title: "Plan my next steps",
+    shortTitle: "Plan my next steps",
     description:
       "Answer a few simple questions and get a personalised action plan with next steps, evidence to gather, useful wording, and related Access Stamp guides.",
     badge: "Action plan",
@@ -65,11 +65,11 @@ export const AI_TOOLKIT_TOOLS: ToolkitToolMeta[] = [
   },
   {
     id: "venue-fit-planner",
-    href: "/ai-toolkit/venue-fit-planner",
+    href: "/venue-finder",
     title: "Check a venue against my needs",
     shortTitle: "Check a venue against my needs",
     description:
-      "For a specific venue, generate a practical fit summary, red flags, and a short call script based on your access needs and known listing details.",
+      "Open a sample venue, compare the doorway measurements and see which details need to be checked.",
     badge: "Venue fit",
   },
   {

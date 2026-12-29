@@ -107,7 +107,7 @@ export function HeroSearchConsole() {
         </div>
 
         <div className="flex items-stretch min-[880px]:items-end">
-          <Button type="submit" className="h-14 w-full min-h-[44px] rounded-xl min-[880px]:min-w-[132px] min-[880px]:rounded-2xl">
+          <Button type="submit" className="h-14 w-full min-h-[44px] rounded-xl min-[880px]:min-w-[132px] min-[880px]:rounded-lg">
             Search
           </Button>
         </div>

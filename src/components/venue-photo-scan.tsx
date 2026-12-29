@@ -140,10 +140,10 @@ export function VenuePhotoScan({ onScanComplete, disabled }: Props) {
   const uploadDisabled = disabled || status === "scanning" || !uploadConsent;
 
   return (
-    <div className="rounded-2xl border border-[#EFE5DA] bg-[#FDFBF8] p-5">
+    <div className="rounded-lg border border-[#9abab0] bg-[#f1f7f3] p-5">
       <div className="flex flex-wrap items-center gap-2">
         <h3 className="text-sm font-semibold text-heading">Quick Feature Scan</h3>
-        <span className="rounded-full bg-[#FDE9DD] px-2.5 py-0.5 text-xs font-semibold text-[#C8430F]">Beta</span>
+        <span className="rounded-full bg-[#FDE9DD] px-2.5 py-0.5 text-xs font-semibold text-[#07483c]">Beta</span>
       </div>
       <p className="mt-2 text-sm leading-6 text-muted">
         Scan entrances, routes, toilets, parking, or signage. Upload photos and we&apos;ll show what already looks
@@ -159,7 +159,7 @@ export function VenuePhotoScan({ onScanComplete, disabled }: Props) {
           type="checkbox"
           checked={uploadConsent}
           onChange={(event) => setUploadConsent(event.target.checked)}
-          className="mt-1 h-4 w-4 accent-[#F04A16]"
+          className="mt-1 h-4 w-4 accent-[#07483c]"
         />
         <span>I confirm my photos follow these rules and do not contain unnecessary personal information.</span>
       </label>

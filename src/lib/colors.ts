@@ -1,21 +1,21 @@
 /** Access Stamp semantic colour system — see globals.css for CSS variables. */
 
 export const ADVICE_CATEGORY_TINT: Record<string, string> = {
-  "/advice/rights": "#FFF3E8",
-  "/advice/care": "#EDF7ED",
+  "/advice/rights": "#e2f1e9",
+  "/advice/care": "#e2f1e9",
   "/advice/transport": "#FFFBEB",
-  "/advice/equipment": "#FFF8F1",
+  "/advice/equipment": "#f1f7f3",
   "/advice/workplace": "#FFF0E4",
-  "/advice/education": "#FFE2D3",
+  "/advice/education": "#cff6e1",
   "/advice/emergency": "#FFFBEB",
-  "/advice/new-to-disability": "#FFF8F1",
+  "/advice/new-to-disability": "#f1f7f3",
   "/advice/cars": "#FFFBEB",
-  "/advice/sport": "#EDF7ED",
-  "/advice/travel": "#FFF3E8",
+  "/advice/sport": "#e2f1e9",
+  "/advice/travel": "#e2f1e9",
 };
 
 export function adviceCategoryTint(href: string) {
-  return ADVICE_CATEGORY_TINT[href] ?? "#FFF8F1";
+  return ADVICE_CATEGORY_TINT[href] ?? "#f1f7f3";
 }
 
 import { toVerificationLabel, toVerificationType, type VerificationLabel } from "@/lib/venue-verification";

@@ -8,16 +8,16 @@ import { SAMPLE_VENUE_PHOTOS } from "@/lib/venue-finder-images";
 const CHECKLIST = ["Step-free access", "Accessible toilet", "Blue Badge parking"] as const;
 
 const HOME_BTN_PRIMARY =
-  "inline-flex min-h-12 items-center justify-center rounded-xl bg-[#D93E10] px-6 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#45521F] hover:shadow-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FFE2D3] focus-visible:ring-offset-2 focus-visible:ring-offset-[#102120]";
+  "inline-flex min-h-12 items-center justify-center rounded-xl bg-[#07483c] px-6 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#07483c] hover:shadow-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#cff6e1] focus-visible:ring-offset-2 focus-visible:ring-offset-[#102120]";
 
 function HomeHeroFloatCards() {
   const venuePhoto = SAMPLE_VENUE_PHOTOS["harbour-kitchen-liverpool"];
 
   return (
     <div className="relative mx-auto hidden h-[340px] w-full max-w-[420px] lg:block" aria-hidden="true">
-      <div className="absolute inset-0 rounded-[28px] bg-[#F04A16]/10 blur-2xl" />
+      <div className="absolute inset-0 rounded-[28px] bg-[#07483c]/10 blur-2xl" />
 
-      <div className="absolute left-0 top-2 w-[210px] rotate-[-4deg] overflow-hidden rounded-2xl border border-white/15 bg-[#13201F] shadow-2xl">
+      <div className="absolute left-0 top-2 w-[210px] rotate-[-4deg] overflow-hidden rounded-lg border border-white/15 bg-[#092e28] shadow-2xl">
         <div className="relative h-28">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={venuePhoto.src} alt="" className="h-full w-full object-cover" />
@@ -31,24 +31,24 @@ function HomeHeroFloatCards() {
         </div>
       </div>
 
-      <div className="absolute right-0 top-10 w-[188px] rotate-[3deg] rounded-2xl border border-white/15 bg-white p-4 shadow-2xl">
+      <div className="absolute right-0 top-10 w-[188px] rotate-[3deg] rounded-lg border border-white/15 bg-white p-4 shadow-2xl">
         <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-muted">Access report</p>
         <div className="mt-2 flex items-end gap-2">
           <span className="text-4xl font-bold leading-none text-heading">92</span>
           <span className="pb-1 text-sm font-semibold text-[#2F7D32]">Access score</span>
         </div>
         <div className="mt-3 h-2 overflow-hidden rounded-full bg-background-2">
-          <div className="h-full w-[92%] rounded-full bg-[#59682A]" />
+          <div className="h-full w-[92%] rounded-full bg-[#07483c]" />
         </div>
         <p className="mt-2 text-xs leading-5 text-muted">Verified features from a real visit report.</p>
       </div>
 
-      <div className="absolute bottom-0 left-8 w-[196px] rotate-[-1deg] rounded-2xl border border-white/15 bg-[#13201F] p-4 shadow-2xl">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#FFE2D3]">Quick checklist</p>
+      <div className="absolute bottom-0 left-8 w-[196px] rotate-[-1deg] rounded-lg border border-white/15 bg-[#092e28] p-4 shadow-2xl">
+        <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#cff6e1]">Quick checklist</p>
         <ul className="mt-2 space-y-1.5">
           {CHECKLIST.map((item) => (
             <li key={item} className="flex items-center gap-2 text-xs text-[#c8d4d0]">
-              <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-[#59682A]/30 text-[10px] text-[#FFE2D3]">
+              <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-[#07483c]/30 text-[10px] text-[#cff6e1]">
                 ✓
               </span>
               {item}
@@ -79,7 +79,7 @@ export function PremiumHomeHero() {
         aria-hidden="true"
         style={{
           background:
-            "radial-gradient(720px 420px at 15% 20%, rgba(240,74,22,0.12), transparent 60%), radial-gradient(640px 380px at 85% 10%, rgba(89,104,42,0.18), transparent 55%)",
+            "radial-gradient(720px 420px at 15% 20%, rgba(7,72,60,0.12), transparent 60%), radial-gradient(640px 380px at 85% 10%, rgba(89,104,42,0.18), transparent 55%)",
         }}
       />
 
@@ -91,7 +91,7 @@ export function PremiumHomeHero() {
             </p>
             <h1 className="mt-4 max-w-xl text-4xl font-bold tracking-[-0.035em] leading-[1.05] text-white sm:text-5xl lg:text-[3.25rem]">
               Find accessible places.{" "}
-              <span className="text-[#FFE2D3]">Travel with confidence.</span>
+              <span className="text-[#cff6e1]">Travel with confidence.</span>
             </h1>
             <p className="mt-4 max-w-xl text-base leading-7 text-[#c8d4d0] sm:text-lg">
               Real access reports, practical accessibility scores, and UK guidance — so you know what to expect before
@@ -107,7 +107,7 @@ export function PremiumHomeHero() {
         </div>
 
         <div className="relative z-10 mx-auto mt-10 max-w-5xl translate-y-6 sm:translate-y-8">
-          <div className="rounded-3xl border border-white/10 bg-[#13201F]/95 p-4 shadow-2xl backdrop-blur sm:p-5">
+          <div className="rounded-lg border border-white/10 bg-[#092e28]/95 p-4 shadow-2xl backdrop-blur sm:p-5">
             <form
               className="grid gap-3 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.9fr)_auto] lg:items-end"
               onSubmit={(e) => {
@@ -124,7 +124,7 @@ export function PremiumHomeHero() {
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Venue, place, or access need"
-                  className="h-14 w-full rounded-2xl border border-[#E8C4A8] bg-white px-4 text-base text-heading placeholder:text-muted focus:border-[#F04A16] focus:outline-none focus:ring-4 focus:ring-[#FFE2D3]"
+                  className="h-14 w-full rounded-lg border border-[#627d71] bg-white px-4 text-base text-heading placeholder:text-muted focus:border-[#07483c] focus:outline-none focus:ring-4 focus:ring-[#cff6e1]"
                 />
               </label>
               <label className="block">
@@ -136,7 +136,7 @@ export function PremiumHomeHero() {
                   value={location}
                   onChange={(e) => setLocation(e.target.value)}
                   placeholder="City, town or postcode"
-                  className="h-14 w-full rounded-2xl border border-[#E8C4A8] bg-white px-4 text-base text-heading placeholder:text-muted focus:border-[#F04A16] focus:outline-none focus:ring-4 focus:ring-[#FFE2D3]"
+                  className="h-14 w-full rounded-lg border border-[#627d71] bg-white px-4 text-base text-heading placeholder:text-muted focus:border-[#07483c] focus:outline-none focus:ring-4 focus:ring-[#cff6e1]"
                 />
               </label>
               <button type="submit" className={`${HOME_BTN_PRIMARY} w-full lg:min-w-[180px]`}>

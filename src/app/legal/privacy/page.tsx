@@ -6,6 +6,7 @@ import { PRIVACY_LAST_UPDATED, PRIVACY_PROCESSING, SENSITIVE_DATA_NOTICE } from 
 import { SITE_CONFIG } from "@/lib/site-config";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/legal/privacy" },
   title: "Privacy policy",
   description: "How Access Stamp collects, uses, stores, and protects your personal data.",
 };
@@ -38,9 +39,8 @@ export default function PrivacyPage() {
               <h2 className="mb-2 text-lg font-semibold text-heading">Sensitive information in AI tools</h2>
               <p>{SENSITIVE_DATA_NOTICE}</p>
               <p className="mt-2">
-                If you enter disability, health, or benefits information into our tools, you do so at your own choice.
-                Avoid unnecessary personal data. We do not ask for special-category data unless you choose to include it
-                in a form or tool input.
+                Use placeholders and describe the practical barrier. Leave out personal health details and case references.
+                For a venue message you can <Link className="underline" href="/ai-toolkit/venue-questions#questions">edit a draft on this device</Link> without submitting it to a generator.
               </p>
             </section>
 
@@ -52,7 +52,7 @@ export default function PrivacyPage() {
               </p>
               <div className="space-y-6">
                 {PRIVACY_PROCESSING.map((activity) => (
-                  <article key={activity.id} className="rounded-2xl border border-border bg-white p-5">
+                  <article key={activity.id} className="rounded-lg border border-border bg-white p-5">
                     <h3 className="text-base font-semibold text-heading">{activity.title}</h3>
                     {activity.legalReview ? (
                       <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-amber-700">

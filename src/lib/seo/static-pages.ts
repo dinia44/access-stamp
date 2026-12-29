@@ -3,15 +3,15 @@ import { buildPageMetadata } from "@/lib/seo/page-metadata";
 
 export const STATIC_PAGE_SEO = {
   home: {
-    title: "Access Stamp — practical venue access and disability guidance",
+    title: "Venue access and disability guides",
     description:
-      "Venue access information, plain-English advice on rights, benefits and equipment, and practical tools — built by disabled people.",
+      "Explore sample venue reports, draft questions for a visit and read disability guides. We’re building our first local pilot in Uckfield.",
     path: "/",
   },
   venueFinder: {
-    title: "Venue Finder — practical access information across the UK",
+    title: "Venue finder and sample reports",
     description:
-      "Search UK venues by step-free access, toilets, parking, hearing support and more. Confidence labels, known unknowns, and evidence where available.",
+      "Try the finder with example venues while the Uckfield pilot is in progress. Confirm access with a venue before travelling.",
     path: "/venue-finder",
   },
   advice: {
@@ -23,13 +23,13 @@ export const STATIC_PAGE_SEO = {
   ai: {
     title: "AI assistant for accessibility planning",
     description:
-      "Ask Access Stamp about venues, rights, equipment funding and travel — grounded in UK-specific guidance and audited venue data.",
+      "Ask Access Stamp about venues, rights, equipment funding and travel — with links to guidance and sample reports.",
     path: "/ai",
   },
   aiToolkit: {
     title: "AI toolkit — practical accessibility tools",
     description:
-      "Letter builders, evidence checklists, venue-fit planners and more — AI tools designed for disabled people navigating UK systems.",
+      "Letter builders, evidence checklists, venue questions and more — AI tools designed for disabled people navigating UK systems.",
     path: "/ai-toolkit",
   },
   blog: {
@@ -39,7 +39,7 @@ export const STATIC_PAGE_SEO = {
     path: "/blog",
   },
   about: {
-    title: "About Access Stamp | Disability-led access guides, venue finder and practical accessibility tools",
+    title: "About our disability-led team",
     description:
       "Access Stamp is a disability-led platform helping disabled people, wheelchair users, carers, families, and venues make better access decisions through practical guides, venue information, verification labels, and AI tools.",
     path: "/about",

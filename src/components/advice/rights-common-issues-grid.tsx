@@ -16,7 +16,7 @@ function accentStyles(accent: (typeof RIGHTS_COMMON_ISSUES)[number]["accent"]) {
     case "amber":
       return "border-t-[var(--amber)] bg-amber-pale/50";
     case "violet":
-      return "border-t-[var(--color-secondary)] bg-[#EDF7ED]/80";
+      return "border-t-[var(--color-secondary)] bg-[#e2f1e9]/80";
     default:
       return "border-t-border bg-background-2";
   }

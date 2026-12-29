@@ -25,8 +25,8 @@ export function AccessibilityPromise() {
 
         <ul className={`grid gap-3 sm:grid-cols-2 ${ABOUT_PANEL} p-6 sm:p-8`}>
           {CHECKLIST.map((item) => (
-            <li key={item} className="flex items-start gap-3 text-sm leading-6 text-[#13201F]">
-              <span className="mt-1.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#EDF7ED] text-[#2F7D32]" aria-hidden>
+            <li key={item} className="flex items-start gap-3 text-sm leading-6 text-[#092e28]">
+              <span className="mt-1.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#e2f1e9] text-[#2F7D32]" aria-hidden>
                 ✓
               </span>
               {item}
@@ -37,7 +37,7 @@ export function AccessibilityPromise() {
 
       <Link
         href="/accessibility"
-        className="mt-8 inline-flex items-center gap-1 font-semibold text-[#F04A16] underline decoration-[#F04A16]/30 underline-offset-4 transition hover:decoration-[#F04A16] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#F04A16]/25 focus-visible:ring-offset-2"
+        className="mt-8 inline-flex items-center gap-1 font-semibold text-[#07483c] underline decoration-[#07483c]/30 underline-offset-4 transition hover:decoration-[#07483c] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#07483c]/25 focus-visible:ring-offset-2"
       >
         Read our accessibility statement <span aria-hidden>→</span>
       </Link>

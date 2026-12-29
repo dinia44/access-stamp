@@ -42,7 +42,7 @@ export function GuideSupportColumn({ workflow, article, resources, onAskAi }: Gu
       ) : null}
 
       {downloads.length || unavailableTemplates.length ? (
-        <section id="guide-templates" className="overflow-hidden rounded-2xl border border-[var(--color-border)] bg-white p-5 shadow-[var(--shadow-soft)]">
+        <section id="guide-templates" className="overflow-hidden rounded-lg border border-[var(--color-border)] bg-white p-5 shadow-[var(--shadow-soft)]">
           <h2 className="text-sm font-bold text-heading">Helpful templates</h2>
           {downloads.length ? (
             <div className="mt-3 space-y-2">
@@ -82,7 +82,7 @@ export function GuideSupportColumn({ workflow, article, resources, onAskAi }: Gu
           ) : null}
         </section>
       ) : (
-        <section id="guide-templates" className="overflow-hidden rounded-2xl border border-[var(--color-border)] bg-white p-5 shadow-[var(--shadow-soft)]">
+        <section id="guide-templates" className="overflow-hidden rounded-lg border border-[var(--color-border)] bg-white p-5 shadow-[var(--shadow-soft)]">
           <h2 className="text-sm font-bold text-heading">Helpful templates</h2>
           <p className="mt-2 text-sm leading-6 text-muted">
             Use the step checklists in this guide, or ask the AI to draft wording for your situation.

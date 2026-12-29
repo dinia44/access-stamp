@@ -19,7 +19,7 @@ test.describe("Venue Finder search intent", () => {
     await page.goto("/venue-finder?q=zzzz-no-venue");
 
     await expect(page.getByRole("heading", { name: /No venues match/i })).toBeVisible();
-    await expect(page.getByText(/browse all demonstration venues/i)).toBeVisible();
+    await expect(page.getByRole("button",{name:"Clear search", exact:true}).first()).toBeVisible();
     await expect(page.getByRole("heading", { name: "Harbour Kitchen" })).toHaveCount(0);
   });
 

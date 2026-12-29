@@ -32,7 +32,7 @@ export function GuideSummaryCard({
   return (
     <section
       className={cn(
-        "overflow-hidden rounded-2xl border border-[#F1D8C7] bg-white p-5 shadow-[var(--shadow-soft)]",
+        "overflow-hidden rounded-lg border border-[#9abab0] bg-white p-5 shadow-[var(--shadow-soft)]",
         isHelp && "border-[#C8E6C9] bg-[#F6FBF6]",
         className,
       )}
@@ -47,7 +47,7 @@ export function GuideSummaryCard({
                 <span
                   className={cn(
                     "mt-1.5 h-2 w-2 shrink-0 rounded-full",
-                    variant === "glance" ? "bg-[#59682A]" : "bg-[#F04A16]/70",
+                    variant === "glance" ? "bg-[#07483c]" : "bg-[#07483c]/70",
                   )}
                   aria-hidden
                 />
@@ -58,7 +58,7 @@ export function GuideSummaryCard({
           {linkLabel && linkHref ? (
             <Link
               href={linkHref}
-              className="mt-4 inline-flex min-h-[44px] items-center text-sm font-semibold text-[#59682A] hover:text-[#F04A16] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#F04A16] focus-visible:outline-offset-2"
+              className="mt-4 inline-flex min-h-[44px] items-center text-sm font-semibold text-[#07483c] hover:text-[#07483c] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#07483c] focus-visible:outline-offset-2"
             >
               {linkLabel} →
             </Link>
@@ -67,7 +67,7 @@ export function GuideSummaryCard({
             <button
               type="button"
               onClick={onAction}
-              className="mt-4 inline-flex min-h-[44px] items-center justify-center rounded-xl border border-[#C8E6C9] bg-white px-4 text-sm font-semibold text-[#59682A] transition-colors hover:bg-[#EDF7ED] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#F04A16] focus-visible:outline-offset-2"
+              className="mt-4 inline-flex min-h-[44px] items-center justify-center rounded-xl border border-[#C8E6C9] bg-white px-4 text-sm font-semibold text-[#07483c] transition-colors hover:bg-[#e2f1e9] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#07483c] focus-visible:outline-offset-2"
             >
               {actionLabel} →
             </button>

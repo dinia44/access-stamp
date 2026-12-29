@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
+import { useCallback, useMemo, useState, type FormEvent } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import type { AdviceArticle, AdviceCategorySlug } from "@/lib/content/types";
 import { ADVICE_TOPICS, PRIORITY_TOPIC_SLUGS, adviceTopicLabel } from "@/lib/advice-topics";
@@ -69,7 +69,9 @@ export function AdviceHubSearch({ articles }: AdviceHubSearchProps) {
     [nation, pathname, query, router, searchParams, topicSlug],
   );
 
-  useEffect(() => {
+  const [previousSearch, setPreviousSearch] = useState(searchParams.toString());
+  if (previousSearch !== searchParams.toString()) {
+    setPreviousSearch(searchParams.toString());
     const q = searchParams.get("q") ?? "";
     const topic = searchParams.get("topic");
     const nationValue = searchParams.get("nation");
@@ -79,7 +81,7 @@ export function AdviceHubSearch({ articles }: AdviceHubSearchProps) {
     if (isTopicSlug(topic) && !PRIORITY_TOPIC_SLUGS.includes(topic)) {
       setMoreFiltersOpen(true);
     }
-  }, [searchParams]);
+  }
 
   const results = useMemo(
     () => searchAdviceGuides(articles, { query, topicSlug, nation }),
@@ -270,7 +272,11 @@ export function AdviceHubSearch({ articles }: AdviceHubSearchProps) {
             </ul>
           ) : (
             <p className="text-sm leading-6 text-[var(--color-text-muted)]">
-              No guides match yet — try a benefit name or topic, or clear filters and browse below.
+              No matching guides for this search. We leave out guides with unconfirmed coverage when you choose a nation.
+              {nation === "Scotland" && /ehc|education|school|send/i.test(query) && <a className="block py-3 underline" href="https://www.mygov.scot/school-dispute-additional-needs">Scotland • Additional support for learning</a>}
+              {nation === "Wales" && /ehc|education|school|send/i.test(query) && <a className="block py-3 underline" href="https://www.gov.wales/additional-learning-needs-aln-decision-making-and-communication-html">Wales • Additional learning needs</a>}
+              {nation === "Northern Ireland" && /ehc|education|school|send/i.test(query) && <a className="block py-3 underline" href="https://send.eani.org.uk/sites/default/files/2024-09/What%20Questions%20can%20a%20parent%20ask%20when%20their%20child%20or%20young%20person%20has%20SEN.PDF">Northern Ireland • Questions for parents about SEN (PDF)</a>}
+              {nation === "Scotland" && /pip|personal independence/i.test(query) && <a className="block py-3 underline" href="https://www.mygov.scot/adult-disability-payment/how-to-apply">Scotland • Adult Disability Payment</a>}
             </p>
           )}
 

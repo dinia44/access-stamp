@@ -93,13 +93,9 @@ export function SiteUtilityDock() {
 
   return (
     <div
-      className="site-utility-dock fixed z-[55] flex flex-col items-end gap-2 print:hidden"
-      style={{
-        right: "max(1rem, env(safe-area-inset-right))",
-        bottom: "max(1rem, env(safe-area-inset-bottom))",
-      }}
+      className="site-utility-dock print:hidden"
       data-testid="site-utility-dock"
-      aria-label="Site utilities dock"
+      role="group" aria-label="Site utilities dock"
     >
       {a11yOpen ? (
         <div
@@ -114,7 +110,7 @@ export function SiteUtilityDock() {
           <div className="relative">
             <button
               type="button"
-              className="absolute right-2 top-2 z-10 inline-flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-md text-lg text-[var(--color-text-muted)] hover:text-[var(--color-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus-ring)]"
+              className="absolute right-2 top-2 z-10 inline-flex h-12 w-12 min-h-[48px] min-w-[48px] items-center justify-center rounded-md text-lg text-[var(--color-text-muted)] hover:text-[var(--color-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus-ring)]"
               aria-label="Close accessibility options"
               onClick={() => closePanel(true)}
             >
@@ -136,7 +132,7 @@ export function SiteUtilityDock() {
           aria-label="Open accessibility options"
           onClick={() => setA11yOpen((open) => !open)}
         >
-          Accessibility
+          <span className="hidden min-[480px]:inline">Accessibility</span><span className="min-[480px]:hidden" aria-hidden="true">Aa</span>
         </button>
       </div>
 

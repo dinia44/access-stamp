@@ -44,7 +44,7 @@ export function VenueTrustStrip() {
           {TRUST_ITEMS.map((item) => (
             <li key={item.title} className="relative">
               <div className="flex items-start gap-3">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-card text-[var(--color-secondary)] shadow-sm">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-card text-[var(--color-secondary)] shadow-sm">
                   {item.icon}
                 </span>
                 <div>

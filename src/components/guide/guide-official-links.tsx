@@ -11,7 +11,7 @@ export function GuideOfficialLinks({ links, className }: GuideOfficialLinksProps
     <section
       id="guide-official-links"
       className={cn(
-        "scroll-mt-28 rounded-2xl border border-[#F1D8C7] bg-white p-5 shadow-[var(--shadow-soft)]",
+        "scroll-mt-28 rounded-lg border border-[#9abab0] bg-white p-5 shadow-[var(--shadow-soft)]",
         className,
       )}
       aria-labelledby="official-guidance-heading"
@@ -26,7 +26,7 @@ export function GuideOfficialLinks({ links, className }: GuideOfficialLinksProps
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center text-sm font-semibold text-[#59682A] underline-offset-2 hover:text-[#F04A16] hover:underline focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#F04A16] focus-visible:outline-offset-4"
+              className="inline-flex min-h-[44px] items-center text-sm font-semibold text-[#07483c] underline-offset-2 hover:text-[#07483c] hover:underline focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#07483c] focus-visible:outline-offset-4"
             >
               {link.label} ↗
             </a>

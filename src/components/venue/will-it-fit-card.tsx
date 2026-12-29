@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import {track} from "@/lib/analytics";
 import type { Venue } from "@/lib/mock-data";
 import { assessChairAgainstVenue, DOOR_CLEARANCE_CM } from "@/lib/venue-fit";
 import {
@@ -28,9 +29,10 @@ function InlineBold({ text }: { text: string }) {
 }
 
 export function WillItFitCard({ venue }: { venue: Venue }) {
+  const [feedback,respond] = useState(false);
   const [widthCm, setWidthCm] = useState("");
 
-  const widthNum = parseFloat(widthCm.replace(",", "."));
+  const widthNum = Number(widthCm.replace(",", "."));
   const assessment = useMemo(() => {
     if (!Number.isFinite(widthNum) || widthNum < 40 || widthNum > 130)
       return null;
@@ -71,9 +73,9 @@ export function WillItFitCard({ venue }: { venue: Venue }) {
         inputMode="decimal"
         min={40}
         max={130}
-        step={1}
+        step="any"
         value={widthCm}
-        onChange={(e) => setWidthCm(e.target.value)}
+        onChange={(e) => { setWidthCm(e.target.value); respond(false); }}
         className="mt-2 w-full max-w-xs rounded-[var(--radius-ui)] border border-border bg-card px-3 py-2 text-sm text-heading outline-none ring-blue focus:ring-2"
         placeholder="e.g. 68"
       />
@@ -102,6 +104,17 @@ export function WillItFitCard({ venue }: { venue: Venue }) {
           Enter a width between 40 and 130 cm.
         </p>
       ) : null}
+      {assessment && <div className="mt-4 border-t border-border pt-3 text-sm">
+        {feedback ? <p role="status">Thank you for the feedback.</p> : <>
+          <p className="font-semibold">Could you make a decision from these widths?</p>
+          <div className="flex flex-wrap gap-x-6">
+            {["Yes", "I still need details"].map((label,i)=><button key={label} className="min-h-11 underline" type="button" onClick={()=>{
+              track("venue_decision_feedback",{category:i?"needs_details":"decision_possible"});respond(true);
+            }}>{label}</button>)}
+          </div>
+        </>}
+        <a href="/ai-toolkit/venue-questions#questions" className="inline-block py-3 underline">Write a question for the venue</a>
+      </div>}
     </div>
   );
 }

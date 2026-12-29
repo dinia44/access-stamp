@@ -45,7 +45,7 @@ const JOURNEYS = [
 
 export function HomeJourneys() {
   return (
-    <section className="border-t border-[#EFE5DA] bg-[#FDFBF8] py-16 sm:py-20" aria-labelledby="journeys-heading">
+    <section className="border-t border-[#9abab0] bg-[#f1f7f3] py-16 sm:py-20" aria-labelledby="journeys-heading">
       <PageContainer>
         <h2 id="journeys-heading" className="sr-only">
           Three ways to use Access Stamp
@@ -53,15 +53,15 @@ export function HomeJourneys() {
         <ul className="grid gap-5 md:grid-cols-3">
           {JOURNEYS.map((journey) => (
             <li key={journey.id}>
-              <article className="flex h-full flex-col rounded-[24px] border border-[#EFE5DA] bg-white p-6 shadow-[0_12px_32px_-20px_rgba(122,80,48,0.12)]">
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FDE9DD] text-[#C8430F]">
+              <article className="flex h-full flex-col rounded-[24px] border border-[#9abab0] bg-white p-6 shadow-[0_12px_32px_-20px_rgba(122,80,48,0.12)]">
+                <span className="inline-flex h-12 w-12 items-center justify-center rounded-lg bg-[#FDE9DD] text-[#07483c]">
                   {journey.icon}
                 </span>
-                <h3 className="mt-5 text-lg font-semibold text-[#20242E]">{journey.title}</h3>
-                <p className="mt-2 flex-1 text-sm leading-6 text-[#4A5263]">{journey.body}</p>
+                <h3 className="mt-5 text-lg font-semibold text-[#092e28]">{journey.title}</h3>
+                <p className="mt-2 flex-1 text-sm leading-6 text-[#435e54]">{journey.body}</p>
                 <Link
                   href={journey.href}
-                  className={`mt-5 inline-flex min-h-[44px] items-center text-sm font-semibold text-[#C8430F] hover:underline ${HOME_FOCUS}`}
+                  className={`mt-5 inline-flex min-h-[44px] items-center text-sm font-semibold text-[#07483c] hover:underline ${HOME_FOCUS}`}
                 >
                   {journey.cta}
                 </Link>

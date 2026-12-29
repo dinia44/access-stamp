@@ -63,7 +63,7 @@ for (const route of routes) {
 
 try {
   const home = await fetchHtml("/");
-  if (!/search venues/i.test(home))
+  if (!/try an example/i.test(home))
     failures.push("/ → missing primary search CTA copy");
   if (!/find a venue/i.test(home))
     failures.push("/ → missing primary nav CTA copy");

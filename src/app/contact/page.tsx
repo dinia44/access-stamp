@@ -7,7 +7,7 @@ import { CONTACT_EMAIL } from "@/lib/contact";
 import { buildPageMetadata } from "@/lib/seo/page-metadata";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Contact Access Stamp",
+  title: "Contact",
   description:
     "Contact Access Stamp about venue access information, guides, partnerships, venue support, or general enquiries.",
   path: "/contact",
@@ -39,14 +39,14 @@ const CONTACT_CARDS = [
 
 export default function ContactPage() {
   return (
-    <div className="bg-[#FDFBF8] text-[#20242E]">
+    <div className="bg-[#f1f7f3] text-[#092e28]">
       <Container className="py-12 md:py-16 lg:py-20">
         <div className="max-w-3xl space-y-4">
-          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#C8430F]">Contact</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#07483c]">Contact</p>
           <h1 className="font-[family-name:var(--font-heading)] text-4xl font-medium tracking-[-0.03em] sm:text-5xl">
             Contact Access Stamp
           </h1>
-          <p className="text-base leading-7 text-[#4A5263] sm:text-lg">
+          <p className="text-base leading-7 text-[#435e54] sm:text-lg">
             Contact Access Stamp about venue access information, guides, partnerships, venue support, or general
             enquiries.
           </p>
@@ -56,14 +56,14 @@ export default function ContactPage() {
           {CONTACT_CARDS.map((card) => (
             <li
               key={card.title}
-              className="flex h-full flex-col rounded-[24px] border border-[#EFE5DA] bg-white p-6 shadow-[0_8px_24px_-16px_rgba(122,80,48,0.1)]"
+              className="flex h-full flex-col rounded-[24px] border border-[#9abab0] bg-white p-6 shadow-[0_8px_24px_-16px_rgba(122,80,48,0.1)]"
             >
-              <h2 className="text-lg font-semibold text-[#20242E]">{card.title}</h2>
-              <p className="mt-2 flex-1 text-sm leading-6 text-[#4A5263]">{card.body}</p>
+              <h2 className="text-lg font-semibold text-[#092e28]">{card.title}</h2>
+              <p className="mt-2 flex-1 text-sm leading-6 text-[#435e54]">{card.body}</p>
               {card.email ? (
                 <a
                   href={`mailto:${card.email}`}
-                  className="mt-4 text-sm font-semibold text-[#C8430F] underline-offset-2 hover:underline"
+                  className="mt-4 text-sm font-semibold text-[#07483c] underline-offset-2 hover:underline"
                 >
                   {card.email}
                 </a>
@@ -73,7 +73,7 @@ export default function ContactPage() {
                   {card.href.startsWith("mailto:") ? (
                     <a
                       href={card.href}
-                      className="inline-flex min-h-[44px] items-center text-sm font-semibold text-[#C8430F] hover:underline"
+                      className="inline-flex min-h-[44px] items-center text-sm font-semibold text-[#07483c] hover:underline"
                     >
                       {card.cta}
                     </a>
@@ -90,29 +90,29 @@ export default function ContactPage() {
 
         <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_1.1fr]">
           <div className="space-y-4">
-            <h2 className="text-2xl font-semibold text-[#20242E]">Send a message</h2>
-            <p className="text-sm leading-6 text-[#4A5263]">
+            <h2 className="text-2xl font-semibold text-[#092e28]">Send a message</h2>
+            <p className="text-sm leading-6 text-[#435e54]">
               Access Stamp is currently growing, so response times may vary.
             </p>
             <ContactForm />
           </div>
 
-          <aside className="rounded-[24px] border border-[#EFE5DA] bg-[#FAF4ED] p-6">
-            <h2 className="text-base font-semibold text-[#20242E]">Important</h2>
-            <p className="mt-3 text-sm leading-7 text-[#4A5263]">
+          <aside className="rounded-[24px] border border-[#9abab0] bg-[#e2f1e9] p-6">
+            <h2 className="text-base font-semibold text-[#092e28]">Important</h2>
+            <p className="mt-3 text-sm leading-7 text-[#435e54]">
               Access Stamp cannot provide emergency, legal, medical, safeguarding, or crisis advice. If something is
               urgent, contact the relevant emergency service, official organisation, or qualified adviser.
             </p>
-            <p className="mt-4 text-sm leading-7 text-[#4A5263]">
+            <p className="mt-4 text-sm leading-7 text-[#435e54]">
               Prefer email? Write to{" "}
-              <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-[#C8430F] hover:underline">
+              <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-[#07483c] hover:underline">
                 {CONTACT_EMAIL}
               </a>
               .
             </p>
-            <p className="mt-4 text-sm text-[#76808F]">
+            <p className="mt-4 text-sm text-[#435e54]">
               See also{" "}
-              <Link href="/accessibility" className="font-semibold text-[#C8430F] hover:underline">
+              <Link href="/accessibility" className="font-semibold text-[#07483c] hover:underline">
                 accessibility statement
               </Link>
               .

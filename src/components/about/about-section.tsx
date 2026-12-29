@@ -57,17 +57,17 @@ export function AboutSectionHeader({
   return (
     <div className={cn("max-w-3xl space-y-4", className)}>
       {eyebrow ? (
-        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#59682A]">{eyebrow}</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#07483c]">{eyebrow}</p>
       ) : null}
       <h2
         id={id}
-        className="text-[1.875rem] font-bold leading-[1.12] tracking-[-0.025em] text-[#13201F] sm:text-4xl"
+        className="text-[1.875rem] font-bold leading-[1.12] tracking-[-0.025em] text-[#092e28] sm:text-4xl"
       >
         {title}
       </h2>
       {description ? (
         typeof description === "string" ? (
-          <p className="text-[1.0625rem] leading-[1.65] text-[#5E6A66]">{description}</p>
+          <p className="text-[1.0625rem] leading-[1.65] text-[#435e54]">{description}</p>
         ) : (
           description
         )
@@ -89,8 +89,8 @@ export function AboutTextLink({
     <a
       href={href}
       className={cn(
-        "inline-flex items-center gap-1 font-semibold text-[#F04A16] underline decoration-[#F04A16]/30 underline-offset-4 transition hover:decoration-[#F04A16]",
-        "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#F04A16]/25 focus-visible:ring-offset-2",
+        "inline-flex items-center gap-1 font-semibold text-[#07483c] underline decoration-[#07483c]/30 underline-offset-4 transition hover:decoration-[#07483c]",
+        "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#07483c]/25 focus-visible:ring-offset-2",
         className,
       )}
     >

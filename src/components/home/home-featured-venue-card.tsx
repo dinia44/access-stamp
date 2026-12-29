@@ -31,8 +31,8 @@ export function HomeFeaturedVenueCard({ venue, distance }: Props) {
 
   return (
     <li className="h-full">
-      <article className="venue-card group flex h-full flex-col overflow-hidden rounded-[24px] border border-[#EFE5DA] bg-white shadow-[0_12px_32px_-20px_rgba(122,80,48,0.14)] transition-shadow hover:shadow-[0_16px_40px_-16px_rgba(122,80,48,0.2)]">
-        <div className="relative aspect-[16/9] overflow-hidden bg-[#FAF4ED]">
+      <article className="venue-card group flex h-full flex-col overflow-hidden rounded-[24px] border border-[#9abab0] bg-white shadow-[0_12px_32px_-20px_rgba(122,80,48,0.14)] transition-shadow hover:shadow-[0_16px_40px_-16px_rgba(122,80,48,0.2)]">
+        <div className="relative aspect-[16/9] overflow-hidden bg-[#e2f1e9]">
           <Image
             src={imageSrc}
             alt={photo.alt}
@@ -52,16 +52,16 @@ export function HomeFeaturedVenueCard({ venue, distance }: Props) {
         </div>
 
         <div className="flex flex-1 flex-col p-5">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#C8430F]">{venue.type}</p>
-          <h3 className="mt-1 text-base font-semibold text-[#20242E]">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#07483c]">{venue.type}</p>
+          <h3 className="mt-1 text-base font-semibold text-[#092e28]">
             <Link
               href={href}
-              className={`venue-link text-[#20242E] hover:text-[#C8430F] ${HOME_FOCUS}`}
+              className={`venue-link text-[#092e28] hover:text-[#07483c] ${HOME_FOCUS}`}
             >
               {venue.name}
             </Link>
           </h3>
-          <p className="mt-0.5 text-sm text-[#4A5263]">{town}</p>
+          <p className="mt-0.5 text-sm text-[#435e54]">{town}</p>
 
           <div className="mt-3">
             {!isDemo ? (
@@ -78,19 +78,19 @@ export function HomeFeaturedVenueCard({ venue, distance }: Props) {
           </ul>
 
           {unknownCount > 0 ? (
-            <KnownUnknowns count={unknownCount} className="mt-3 text-xs text-[#76808F]" />
+            <KnownUnknowns count={unknownCount} className="mt-3 text-xs text-[#435e54]" />
           ) : null}
 
-          <p className="mt-auto pt-4 text-xs text-[#76808F]">
+          <p className="mt-auto pt-4 text-xs text-[#435e54]">
             {venue.confidence} confidence
             {distance ? ` · ${distance}` : null}
           </p>
         </div>
 
-        <div className="border-t border-[#EFE5DA] p-4">
+        <div className="border-t border-[#9abab0] p-4">
           <Link
             href={venueNeedsCheckHref(venue.slug)}
-            className={`venue-secondary inline-flex min-h-[44px] w-full items-center justify-center rounded-full border border-[#EFE5DA] bg-white px-4 text-sm font-semibold text-[#20242E] hover:bg-[#FAF4ED] ${HOME_FOCUS}`}
+            className={`venue-secondary inline-flex min-h-[44px] w-full items-center justify-center rounded-full border border-[#9abab0] bg-white px-4 text-sm font-semibold text-[#092e28] hover:bg-[#e2f1e9] ${HOME_FOCUS}`}
           >
             Check with my needs
             <span className="sr-only"> for {venue.name}</span>

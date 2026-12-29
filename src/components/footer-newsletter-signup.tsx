@@ -102,16 +102,16 @@ export function FooterNewsletterSignup() {
 
   return (
     <div
-      className="mb-12 rounded-[20px] border border-[#EFE5DA] bg-white p-6 text-[#20242E] shadow-[0_12px_32px_-20px_rgba(122,80,48,0.16)] sm:p-8"
+      className="mb-12 rounded-[20px] border border-[#9abab0] bg-white p-6 text-[#092e28] shadow-[0_12px_32px_-20px_rgba(122,80,48,0.16)] sm:p-8"
       aria-labelledby="footer-newsletter-heading"
     >
       <h2
         id="footer-newsletter-heading"
-        className="font-[family-name:var(--font-heading)] text-2xl font-medium tracking-[-0.02em] text-[#20242E]"
+        className="font-[family-name:var(--font-heading)] text-2xl font-medium tracking-[-0.02em] text-[#092e28]"
       >
         Stay in the loop
       </h2>
-      <p className="mt-3 max-w-2xl text-sm leading-7 text-[#4A5263]">
+      <p className="mt-3 max-w-2xl text-sm leading-7 text-[#435e54]">
         Benefits and accessibility rules change often. Get an occasional email when we add venues, publish guides, or
         update what&apos;s changed — no spam, unsubscribe anytime.
       </p>
@@ -133,7 +133,7 @@ export function FooterNewsletterSignup() {
 
       <form className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-end" onSubmit={(e) => void onSubscribe(e)} noValidate>
         <div className="flex-1">
-          <label htmlFor="footer-newsletter-email" className="block text-sm font-medium text-[#20242E]">
+          <label htmlFor="footer-newsletter-email" className="block text-sm font-medium text-[#092e28]">
             Email address
           </label>
           <input
@@ -147,7 +147,7 @@ export function FooterNewsletterSignup() {
               if (status.kind !== "idle" && status.kind !== "loading") setStatus({ kind: "idle" });
             }}
             disabled={isBusy}
-            className="mt-2 h-11 w-full rounded-full border border-[#EFE5DA] bg-[#FDFBF8] px-4 text-sm text-[#20242E] focus:border-[var(--color-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/20 disabled:opacity-70"
+            className="mt-2 h-11 w-full rounded-full border border-[#9abab0] bg-[#f1f7f3] px-4 text-sm text-[#092e28] focus:border-[var(--color-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/20 disabled:opacity-70"
             placeholder="you@example.com"
             required
             aria-invalid={invalid ? true : undefined}
@@ -176,14 +176,14 @@ export function FooterNewsletterSignup() {
 
       <p id="footer-newsletter-helper" className="mt-4 text-xs leading-5 text-[#596474]">
         We only use this to send the newsletter. See our{" "}
-        <Link href="/legal/privacy" className="underline underline-offset-2 hover:text-[#4A5263]">
+        <Link href="/legal/privacy" className="underline underline-offset-2 hover:text-[#435e54]">
           Privacy Policy
         </Link>
         .
       </p>
 
       {statusMessage ? (
-        <p className="mt-3 text-sm text-[#5F7444]" role="status">
+        <p className="mt-3 text-sm text-[#07483c]" role="status">
           {statusMessage}
         </p>
       ) : null}

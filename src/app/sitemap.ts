@@ -7,7 +7,7 @@ import { getSiteUrl } from "@/lib/seo/site-url";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = getSiteUrl();
-  const now = new Date();
+
 
   const [articles, posts] = await Promise.all([
     getAdviceArticles(),
@@ -36,15 +36,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/advice/cars",
     "/advice/new-to-disability",
     "/advice/reasonable-adjustments-at-work/full-guide",
-    "/ai",
     "/ai-toolkit",
     "/ai-toolkit/access-needs-profiler",
     "/ai-toolkit/letter-builder",
     "/ai-toolkit/evidence-checklist",
     "/ai-toolkit/article-companion",
     "/ai-toolkit/venue-questions",
-    "/ai-toolkit/venue-fit-planner",
-    "/ai-toolkit/tribunal-bundle-helper",
+    "/contact",
+    "/corrections",
+    "/complaints",
+    "/methodology",
     "/about",
     "/blog",
     "/glossary",
@@ -55,27 +56,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/legal/terms",
   ].map((path) => ({
     url: `${base}${path}`,
-    lastModified: now,
   }));
 
   const blogRoutes = posts.map((post) => ({
     url: `${base}/blog/${post.slug}`,
-    lastModified: now,
   }));
 
   const adviceRoutes = articles.map((article) => ({
     url: `${base}/advice/${article.slug}`,
-    lastModified: article.updated ? new Date(article.updated) : now,
+    lastModified: Number.isFinite(Date.parse(article.updated)) ? new Date(article.updated) : undefined,
   }));
 
-  const venueRoutes = VENUES.map((venue) => ({
+  const venueRoutes = VENUES.filter(v => v.verification !== "demo").map((venue) => ({
     url: `${base}/venue/${venue.slug}`,
-    lastModified: new Date(venue.lastUpdated),
+    lastModified: Number.isFinite(Date.parse(venue.lastUpdated)) ? new Date(venue.lastUpdated) : undefined,
   }));
 
   const helpCardRoutes = getPublishedHelpCards().map((card) => ({
     url: `${base}/help-cards/${card.slug}`,
-    lastModified: now,
   }));
 
   return [

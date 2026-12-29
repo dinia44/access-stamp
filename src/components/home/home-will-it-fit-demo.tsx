@@ -35,7 +35,7 @@ function fitMessage(
 const STATE_STYLE: Record<FitState, { title: string; panel: string; text: string }> = {
   fits: {
     title: "Within the two listed doorway widths",
-    panel: "border-[#5F7444]/30 bg-[#EFF3E7]",
+    panel: "border-[#07483c]/30 bg-[#e2f1e9]",
     text: "text-[#465832]",
   },
   tight: {
@@ -60,24 +60,24 @@ export function HomeWillItFitDemo() {
   const style = STATE_STYLE[fitState];
 
   return (
-    <section className="border-t border-[#EFE5DA] bg-[#FAF4ED] py-16 sm:py-20" aria-labelledby="will-it-fit-heading">
+    <section className="border-t border-[#9abab0] bg-[#e2f1e9] py-16 sm:py-20" aria-labelledby="will-it-fit-heading">
       <PageContainer>
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#C8430F]">Try it</p>
-            <h2 id="will-it-fit-heading" className="mt-3 font-[family-name:var(--font-heading)] text-3xl font-medium tracking-[-0.03em] text-[#20242E] sm:text-4xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#07483c]">Try it</p>
+            <h2 id="will-it-fit-heading" className="mt-3 font-[family-name:var(--font-heading)] text-3xl font-medium tracking-[-0.03em] text-[#092e28] sm:text-4xl">
               Will it fit?
             </h2>
-            <p className="mt-4 max-w-lg text-base leading-7 text-[#4A5263]">
+            <p className="mt-4 max-w-lg text-base leading-7 text-[#435e54]">
               Drag the slider to compare your chair width against example doorway widths at{" "}
-              <strong className="font-semibold text-[#20242E]">{venue.name}</strong>. This uses illustrative figures from
+              <strong className="font-semibold text-[#092e28]">{venue.name}</strong>. This uses illustrative figures from
               the demonstration report — entrance {entranceCm} cm, toilet door {toiletCm} cm, with {CLEARANCE_CM} cm
               clearance allowed.
             </p>
           </div>
 
-          <div className="rounded-[24px] border border-[#EFE5DA] bg-white p-6 shadow-[0_16px_40px_-20px_rgba(122,80,48,0.18)] sm:p-8">
-            <label htmlFor="chair-width-slider" className="block text-sm font-semibold text-[#20242E]">
+          <div className="rounded-[24px] border border-[#9abab0] bg-white p-6 shadow-[0_16px_40px_-20px_rgba(122,80,48,0.18)] sm:p-8">
+            <label htmlFor="chair-width-slider" className="block text-sm font-semibold text-[#092e28]">
               Chair width (outer, cm)
             </label>
             <div className="mt-4 flex items-center gap-4">
@@ -89,13 +89,13 @@ export function HomeWillItFitDemo() {
                 step={1}
                 value={chairWidth}
                 onChange={(e) => setChairWidth(Number(e.target.value))}
-                className="h-2 w-full cursor-pointer accent-[#EF5B25]"
+                className="h-2 w-full cursor-pointer accent-[#07483c]"
                 aria-valuemin={55}
                 aria-valuemax={95}
                 aria-valuenow={chairWidth}
                 aria-valuetext={`${chairWidth} centimetres`}
               />
-              <span className="w-14 shrink-0 text-right text-lg font-semibold tabular-nums text-[#20242E]">
+              <span className="w-14 shrink-0 text-right text-lg font-semibold tabular-nums text-[#092e28]">
                 {chairWidth}
               </span>
             </div>
@@ -103,10 +103,10 @@ export function HomeWillItFitDemo() {
             <div
               role="status"
               aria-live="polite"
-              className={`mt-6 rounded-2xl border p-5 ${style.panel}`}
+              className={`mt-6 rounded-lg border p-5 ${style.panel}`}
             >
               <p className={`text-sm font-semibold ${style.text}`}>{style.title}</p>
-              <p className="mt-2 text-sm leading-6 text-[#4A5263]">
+              <p className="mt-2 text-sm leading-6 text-[#435e54]">
                 {fitMessage(fitState, chairWidth, entranceCm, toiletCm, venue.name)}
               </p>
             </div>

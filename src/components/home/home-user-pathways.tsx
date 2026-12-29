@@ -31,10 +31,10 @@ const PATHWAYS = [
 
 export function HomeUserPathways() {
   return (
-    <section className="border-t border-[#EFE5DA] bg-[#FDFBF8] py-16 sm:py-20" aria-labelledby="pathways-heading">
+    <section className="border-t border-[#9abab0] bg-[#f1f7f3] py-16 sm:py-20" aria-labelledby="pathways-heading">
       <PageContainer>
         <div className="max-w-2xl">
-          <h2 id="pathways-heading" className="font-[family-name:var(--font-heading)] text-3xl font-medium tracking-[-0.03em] text-[#20242E] sm:text-4xl">
+          <h2 id="pathways-heading" className="font-[family-name:var(--font-heading)] text-3xl font-medium tracking-[-0.03em] text-[#092e28] sm:text-4xl">
             What do you need help with today?
           </h2>
         </div>
@@ -42,12 +42,12 @@ export function HomeUserPathways() {
         <ul className="mt-10 grid gap-5 sm:grid-cols-2">
           {PATHWAYS.map((pathway) => (
             <li key={pathway.title}>
-              <article className="flex h-full flex-col rounded-[24px] border border-[#EFE5DA] bg-white p-6 shadow-[0_8px_24px_-16px_rgba(122,80,48,0.1)]">
-                <h3 className="text-lg font-semibold text-[#20242E]">{pathway.title}</h3>
-                <p className="mt-2 flex-1 text-sm leading-6 text-[#4A5263]">{pathway.body}</p>
+              <article className="flex h-full flex-col rounded-[24px] border border-[#9abab0] bg-white p-6 shadow-[0_8px_24px_-16px_rgba(122,80,48,0.1)]">
+                <h3 className="text-lg font-semibold text-[#092e28]">{pathway.title}</h3>
+                <p className="mt-2 flex-1 text-sm leading-6 text-[#435e54]">{pathway.body}</p>
                 <Link
                   href={pathway.href}
-                  className={`mt-5 inline-flex min-h-[44px] items-center text-sm font-semibold text-[#C8430F] hover:underline ${HOME_FOCUS}`}
+                  className={`mt-5 inline-flex min-h-[44px] items-center text-sm font-semibold text-[#07483c] hover:underline ${HOME_FOCUS}`}
                 >
                   {pathway.cta}
                 </Link>

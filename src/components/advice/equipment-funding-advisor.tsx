@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { Button, Card } from "@/components/ui";
 import { useChat } from "@/components/chat/provider";
 import type { AdvisorAnswer, EquipmentCategory, FundingRoute } from "@/lib/equipment-funding-routes";

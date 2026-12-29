@@ -3,6 +3,7 @@ import { Container } from "@/components/container";
 import { Badge, Card } from "@/components/ui";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/legal/terms" },
   title: "Terms of use",
   description: "Terms and conditions for using the Access Stamp platform.",
 };

@@ -33,7 +33,7 @@ function fitMessage(
 const STATE_STYLE: Record<FitState, { title: string; panel: string; text: string }> = {
   fits: {
     title: "Within the two listed doorway widths",
-    panel: "border-[#5F7444]/30 bg-[#EFF3E7]",
+    panel: "border-[#07483c]/30 bg-[#e2f1e9]",
     text: "text-[#465832]",
   },
   tight: {
@@ -67,38 +67,38 @@ export function HeroWillItFitChecker({
   const doorwayLabel = `Doorway opening ${entranceCm} centimetres wide, chair set to ${chairWidth} centimetres`;
 
   return (
-    <div className="rounded-[24px] border border-[#EFE5DA] bg-white p-5 sm:p-6">
-      <p className="text-sm leading-6 text-[#4A5263]">
+    <div className="rounded-[24px] border border-[#9abab0] bg-white p-5 sm:p-6">
+      <p className="text-sm leading-6 text-[#435e54]">
         Compare your chair width against example doorway widths at{" "}
-        <strong className="font-semibold text-[#20242E]">{venueName}</strong>. This is a planning aid — doorway width
+        <strong className="font-semibold text-[#092e28]">{venueName}</strong>. This is a planning aid — doorway width
         alone does not prove a venue is accessible. Always confirm changeable details before you travel.
       </p>
 
       <div
-        className="mt-5 flex items-end justify-center gap-3 rounded-2xl border border-[#EFE5DA] bg-[#FAF4ED] px-4 py-5"
+        className="mt-5 flex items-end justify-center gap-3 rounded-lg border border-[#9abab0] bg-[#e2f1e9] px-4 py-5"
         role="img"
         aria-label={doorwayLabel}
       >
-        <div className="relative flex h-24 w-16 items-end justify-center border-x-4 border-t-4 border-[#20242E] bg-[#FDFBF8]">
+        <div className="relative flex h-24 w-16 items-end justify-center border-x-4 border-t-4 border-[#092e28] bg-[#f1f7f3]">
           <div
-            className="absolute bottom-0 left-0 right-0 bg-[#EF5B25]/25 motion-safe:transition-all motion-safe:duration-200"
+            className="absolute bottom-0 left-0 right-0 bg-[#07483c]/25 motion-safe:transition-all motion-safe:duration-200"
             style={{ height: `${Math.min(100, (chairWidth / entranceCm) * 100)}%` }}
             aria-hidden="true"
           />
-          <span className="absolute -bottom-6 text-xs font-medium tabular-nums text-[#4A5263]" aria-hidden="true">
+          <span className="absolute -bottom-6 text-xs font-medium tabular-nums text-[#435e54]" aria-hidden="true">
             {entranceCm} cm
           </span>
         </div>
         <div className="flex flex-col items-center gap-1" aria-hidden="true">
           <div
-            className="rounded-sm bg-[#EF5B25] motion-safe:transition-all motion-safe:duration-200"
+            className="rounded-sm bg-[#07483c] motion-safe:transition-all motion-safe:duration-200"
             style={{ width: `${Math.min(72, chairWidth * 0.7)}px`, height: "28px" }}
           />
-          <span className="text-xs font-semibold tabular-nums text-[#20242E]">{chairWidth} cm</span>
+          <span className="text-xs font-semibold tabular-nums text-[#092e28]">{chairWidth} cm</span>
         </div>
       </div>
 
-      <label htmlFor="hero-chair-width-slider" className="mt-5 block text-sm font-semibold text-[#20242E]">
+      <label htmlFor="hero-chair-width-slider" className="mt-5 block text-sm font-semibold text-[#092e28]">
         Chair width (outer, cm)
       </label>
       <div className="mt-3 flex items-center gap-4">
@@ -110,20 +110,20 @@ export function HeroWillItFitChecker({
           step={1}
           value={chairWidth}
           onChange={(e) => setChairWidth(Number(e.target.value))}
-          className="h-2 w-full cursor-pointer accent-[#EF5B25]"
+          className="h-2 w-full cursor-pointer accent-[#07483c]"
           aria-valuemin={55}
           aria-valuemax={95}
           aria-valuenow={chairWidth}
           aria-valuetext={`${chairWidth} centimetres`}
         />
-        <span className="w-14 shrink-0 text-right text-lg font-semibold tabular-nums text-[#20242E]">
+        <span className="w-14 shrink-0 text-right text-lg font-semibold tabular-nums text-[#092e28]">
           {chairWidth}
         </span>
       </div>
 
-      <div role="status" aria-live="polite" className={`mt-5 rounded-2xl border p-4 ${style.panel}`}>
+      <div role="status" aria-live="polite" className={`mt-5 rounded-lg border p-4 ${style.panel}`}>
         <p className={`text-sm font-semibold ${style.text}`}>{style.title}</p>
-        <p className="mt-1.5 text-sm leading-6 text-[#4A5263]">
+        <p className="mt-1.5 text-sm leading-6 text-[#435e54]">
           {fitMessage(fitState, chairWidth, entranceCm, toiletCm, venueName)}
         </p>
       </div>

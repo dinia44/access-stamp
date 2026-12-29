@@ -36,7 +36,7 @@ export function HomeGuidesPlanning() {
           </div>
           <Link
             href="/advice"
-            className="inline-flex min-h-11 shrink-0 items-center text-sm font-bold text-[#D93E10] hover:text-[#45521F] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FFE2D3] focus-visible:ring-offset-2"
+            className="inline-flex min-h-11 shrink-0 items-center text-sm font-bold text-[#07483c] hover:text-[#07483c] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#cff6e1] focus-visible:ring-offset-2"
           >
             Browse all guides →
           </Link>
@@ -47,7 +47,7 @@ export function HomeGuidesPlanning() {
             <Link
               key={tool.href}
               href={tool.href}
-              className="rounded-2xl border border-border bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-[#E8C4A8] hover:shadow-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FFE2D3] focus-visible:ring-offset-2"
+              className="rounded-lg border border-border bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-[#627d71] hover:shadow-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#cff6e1] focus-visible:ring-offset-2"
             >
               <h3 className="text-sm font-bold text-heading">{tool.title}</h3>
               <p className="mt-2 text-sm leading-6 text-muted">{tool.description}</p>

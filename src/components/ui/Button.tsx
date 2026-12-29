@@ -27,7 +27,7 @@ const variantClasses: Record<ButtonVariant, string> = {
   danger:
     "bg-[var(--color-error)] text-white hover:brightness-105",
   chip:
-    "border border-[var(--color-border)] bg-[var(--background-2)] text-[var(--color-ink)] hover:bg-white data-[selected=true]:border-[var(--color-secondary)] data-[selected=true]:bg-[#EDF7ED] data-[selected=true]:text-[var(--color-secondary)]",
+    "border border-[var(--color-border)] bg-[var(--background-2)] text-[var(--color-ink)] hover:bg-white data-[selected=true]:border-[var(--color-secondary)] data-[selected=true]:bg-[#e2f1e9] data-[selected=true]:text-[var(--color-secondary)]",
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
@@ -62,7 +62,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         disabled={isDisabled}
         aria-busy={isLoading || undefined}
         className={cn(
-          "as-transition inline-flex items-center justify-center gap-2 rounded-2xl font-semibold",
+          "as-transition inline-flex items-center justify-center gap-2 rounded-lg font-semibold",
           "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--as-focus)]/30 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--as-bg)]",
           "disabled:cursor-not-allowed disabled:opacity-55",
           "active:scale-[0.98]",

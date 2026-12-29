@@ -66,7 +66,7 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
     category: "Mobility & equipment",
     area: "UK (local)",
     website:
-      "https://www.nhs.uk/service-search/other-health-services/wheelchair-services/",
+      "https://www.nhs.uk/social-care-and-support/care-services-equipment-and-care-homes/walking-aids-wheelchairs-and-mobility-scooters/",
     notes:
       "Find your local wheelchair service via NHS service search — provision varies by area.",
   },

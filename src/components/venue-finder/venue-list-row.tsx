@@ -1,5 +1,6 @@
 "use client";
 
+import { DecisionFacts } from "./venue-grid-card";
 import { VenueReportLink } from "./venue-search-context";
 import { VenueConfidenceBadge } from "@/components/design-system/venue-confidence-badge";
 import type { Venue } from "@/lib/mock-data";
@@ -24,7 +25,7 @@ export function VenueListRow({ venue, userCenter, selected, onSelect }: Props) {
   return (
     <article
       id={`venue-${venue.slug}`}
-      className={`flex flex-col gap-3 rounded-2xl border border-border bg-card p-4 shadow-sm transition hover:border-[var(--color-border-mid)] sm:flex-row sm:items-center sm:justify-between ${
+      className={`flex flex-col gap-3 rounded-lg border border-border bg-card p-4 shadow-sm transition hover:border-[var(--color-border-mid)] sm:flex-row sm:items-center sm:justify-between ${
         selected ? "ring-2 ring-[var(--color-primary)]" : ""
       }`}
     >
@@ -42,6 +43,7 @@ export function VenueListRow({ venue, userCenter, selected, onSelect }: Props) {
           {formatVenueLocation(venue.location)}
           {userCenter ? ` · ${distance}` : ""}
         </p>
+        <DecisionFacts venue={venue}/>
         <div className="mt-2">
           <VenueConfidenceBadge status={confidenceStatus} showHint={false} />
         </div>
@@ -49,12 +51,12 @@ export function VenueListRow({ venue, userCenter, selected, onSelect }: Props) {
 
       <div className="flex shrink-0 flex-wrap gap-2">
         {onSelect ? (
-          <button type="button" className="min-h-11 rounded-2xl border border-border px-4 text-sm font-semibold" onClick={onSelect}>
+          <button type="button" className="min-h-11 rounded-lg border border-border px-4 text-sm font-semibold" onClick={onSelect}>
             Show on map
           </button>
         ) : null}
-        <VenueReportLink slug={venue.slug} aria-label={`View report for ${venue.name}`} className={`${VF_BTN_PRIMARY} min-h-11 px-4 text-sm`}>
-          View report
+        <VenueReportLink slug={venue.slug} aria-label={`View access details for ${venue.name}`} className={`${VF_BTN_PRIMARY} min-h-11 px-4 text-sm`}>
+          View access details
         </VenueReportLink>
       </div>
     </article>

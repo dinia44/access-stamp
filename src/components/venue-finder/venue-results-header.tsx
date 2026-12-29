@@ -121,7 +121,7 @@ export function VenueResultsHeader({
           </p>
           <p className="mt-2 text-sm text-muted">
             {demoCount === resultCount
-              ? `${demoCount} demonstration listings showing how venue access information works.`
+              ? `${demoCount} demonstration listing${demoCount === 1 ? "" : "s"} showing how venue access information works.`
               : `${resultCount - demoCount} reviewed or submitted venues · ${demoCount} product examples.`}
           </p>
           <VenueFinderActiveFiltersSummary
@@ -131,7 +131,7 @@ export function VenueResultsHeader({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <label className="inline-flex min-h-[44px] items-center gap-2 rounded-2xl border border-border bg-card px-3 text-sm font-semibold text-heading shadow-sm">
+          <label className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-border bg-card px-3 text-sm font-semibold text-heading shadow-sm">
             <span className="sr-only">Sort venues</span>
             <select
               value={sortBy}
@@ -149,7 +149,7 @@ export function VenueResultsHeader({
           </label>
 
           <div
-            className="inline-flex rounded-2xl border border-border bg-card p-1 shadow-sm"
+            className="inline-flex rounded-lg border border-border bg-card p-1 shadow-sm"
             role="group"
             aria-label="View mode"
           >

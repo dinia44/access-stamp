@@ -32,7 +32,7 @@ export function GuideArticleIntro({ article }: { article: AdviceArticle }) {
           <ul className="mt-3 space-y-2">
             {useIf.map((item) => (
               <li key={item} className="flex items-start gap-2 text-sm leading-6 text-text">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#F04A16]" aria-hidden />
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#07483c]" aria-hidden />
                 {item}
               </li>
             ))}
@@ -74,7 +74,7 @@ export function GuideArticleStructuredSections({ article }: { article: AdviceArt
           <InteractiveChecklist
             items={evidence}
             labelledBy="guide-evidence-heading"
-            className="mt-3 space-y-2 rounded-2xl border border-border bg-background-2 p-4"
+            className="mt-3 space-y-2 rounded-lg border border-border bg-background-2 p-4"
           />
         </section>
       ) : null}

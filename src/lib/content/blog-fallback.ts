@@ -43,37 +43,12 @@ export const FALLBACK_BLOG_POSTS: BlogPost[] = [
     slug: "wheelchair-basics-daily-transfers",
     title: "Wheelchair basics: daily transfers",
     date: "February 2026",
-    excerpt: "A practical walkthrough of transfer techniques, positioning, and building confidence.",
-    readTime: "5 min read",
-    sections: [
-      {
-        body: "A transfer is any movement from one seated position to another \u2014 wheelchair to car, wheelchair to toilet, wheelchair to bed. The principles are the same even though every person\u2019s technique is different.",
-      },
-      {
-        heading: "Before anything else",
-        body: "Lock your brakes. Move your footplates. Position the surfaces as close together as possible. Remove armrests if they\u2019re in the way and your chair allows it. These steps are non-negotiable.",
-      },
-      {
-        heading: "Sliding board transfers",
-        body: "A transfer board bridges the gap between two surfaces. Place it under your thigh on the wheelchair side and across to the target surface. Lean away from the direction of travel, shift your weight, and slide in small movements. The board should be long enough that you never have to reach the edge.",
-      },
-      {
-        heading: "Standing transfers",
-        body: "If you can weight-bear, standing transfers involve moving to the edge of the seat, positioning your feet, pushing up, pivoting, and lowering down. The key risk is losing balance mid-pivot. Practice with someone spotting you until you\u2019re confident, and always check the destination surface is stable.",
-      },
-      {
-        heading: "Hoist transfers",
-        body: "If you use a hoist, the sling fit matters enormously. A badly fitted sling causes pressure, sliding, and anxiety. Ask your OT to check your sling every time your weight or posture changes. Know how to attach, check, and release the sling \u2014 even if someone else operates the hoist.",
-      },
-      {
-        heading: "Car transfers",
-        body: "Car transfers depend on car height, door opening, parking space width, and whether you\u2019re transferring from a manual or powered chair. A transfer from a high SUV seat is very different from a low sports car. If you\u2019re choosing a new vehicle, try transfers in the showroom before committing.",
-      },
-      {
-        heading: "When transfers go wrong",
-        body: "Falls happen. Skin tears happen. If a transfer method stops working \u2014 because of pain, fatigue, or a change in condition \u2014 go back to your OT or physio before it becomes a crisis. A small technique adjustment can prevent a hospital admission.",
-      },
-    ],
+    excerpt: "This article is paused for clinical review.",
+    readTime: "1 min read",
+    sections: [{
+      heading: "Ask for an individual assessment",
+      body: "We have withdrawn the instructions while they await clinical review. Ask your occupational therapist or physiotherapist about the specific transfer, equipment and assistance you need.",
+    }],
   },
   {
     slug: "why-accessible-means-nothing",

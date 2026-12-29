@@ -24,7 +24,7 @@ const NHS_WHEELCHAIR: FundingRoute = {
     "Wait times vary widely by area — chase after 6 weeks if you haven't heard back.",
   ],
   links: [
-    { label: "NHS wheelchair services overview", href: "https://www.nhs.uk/conditions/social-care-and-support-guide/care-services-equipment-and-care-homes/wheelchair-services/" },
+    { label: "NHS wheelchair services overview", href: "https://www.nhs.uk/social-care-and-support/care-services-equipment-and-care-homes/walking-aids-wheelchairs-and-mobility-scooters/" },
   ],
   caveats:
     "The NHS typically supplies basic models. You can often top up (personal wheelchair budget) for a higher-spec chair, but availability and rules vary by trust.",

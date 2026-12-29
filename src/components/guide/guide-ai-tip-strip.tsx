@@ -12,7 +12,7 @@ export function GuideAiTipStrip({ text, onAskAi, className }: GuideAiTipStripPro
   return (
     <div
       className={cn(
-        "flex flex-col gap-3 rounded-2xl border border-[#F5E6B8] bg-[#FFFBEB] px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5",
+        "flex flex-col gap-3 rounded-lg border border-[#F5E6B8] bg-[#FFFBEB] px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5",
         className,
       )}
     >
@@ -28,7 +28,7 @@ export function GuideAiTipStrip({ text, onAskAi, className }: GuideAiTipStripPro
       <button
         type="button"
         onClick={onAskAi}
-        className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-xl border border-[#E8C4A8] bg-white px-4 text-sm font-semibold text-[#59682A] transition-colors hover:border-[#59682A]/40 hover:bg-[#EDF7ED] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#F04A16] focus-visible:outline-offset-2"
+        className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-xl border border-[#627d71] bg-white px-4 text-sm font-semibold text-[#07483c] transition-colors hover:border-[#07483c]/40 hover:bg-[#e2f1e9] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#07483c] focus-visible:outline-offset-2"
       >
         Ask the AI for ideas →
       </button>

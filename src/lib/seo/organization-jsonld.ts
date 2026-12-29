@@ -1,4 +1,4 @@
-import { CLOUDINARY_MEDIA } from "@/lib/cloudinary-media";
+import { SITE_LOGO_ICON } from "@/lib/site";
 import { absoluteUrl } from "@/lib/seo/site-url";
 
 export function buildOrganizationJsonLd() {
@@ -7,7 +7,7 @@ export function buildOrganizationJsonLd() {
     "@type": "Organization",
     name: "Access Stamp",
     url: absoluteUrl("/"),
-    logo: CLOUDINARY_MEDIA.siteLogo,
+    logo: absoluteUrl(SITE_LOGO_ICON),
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer support",

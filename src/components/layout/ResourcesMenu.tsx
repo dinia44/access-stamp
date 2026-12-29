@@ -9,9 +9,9 @@ import { SITE_FOCUS } from "@/lib/site-design";
 import { cn } from "@/lib/utils";
 
 const TRIGGER =
-  `relative px-1 py-2 text-sm font-medium text-[#4A5263] transition-colors hover:text-[#20242E] ${SITE_FOCUS}`;
+  `relative px-1 py-2 text-sm font-medium text-[#435e54] transition-colors hover:text-[#092e28] ${SITE_FOCUS}`;
 const TRIGGER_ACTIVE =
-  "font-semibold text-[#20242E] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:rounded-full after:bg-[#EF5B25]/75";
+  "font-semibold text-[#092e28] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:rounded-full after:bg-[#07483c]/75";
 
 export function ResourcesMenu() {
   const path = usePathname() || "/";
@@ -74,7 +74,7 @@ export function ResourcesMenu() {
           id={panelId}
           role="region"
           aria-label="Resources"
-          className="absolute left-1/2 top-full z-50 mt-3 w-[min(22rem,calc(100vw-2rem))] -translate-x-1/2 rounded-2xl border border-[#EFE5DA] bg-[var(--color-canvas)] p-4 shadow-[0_16px_40px_-24px_rgba(19,32,31,0.35)]"
+          className="absolute left-1/2 top-full z-50 mt-3 w-[min(22rem,calc(100vw-2rem))] -translate-x-1/2 rounded-lg border border-[#9abab0] bg-[var(--color-canvas)] p-4 shadow-[0_16px_40px_-24px_rgba(19,32,31,0.35)]"
         >
           <div className="grid gap-5">
             {RESOURCE_NAV_GROUPS.map((group) => (
@@ -83,7 +83,7 @@ export function ResourcesMenu() {
                   {group.label}
                 </p>
                 {group.description ? (
-                  <p className="mt-1 text-xs leading-5 text-[#5E6A66]">{group.description}</p>
+                  <p className="mt-1 text-xs leading-5 text-[#435e54]">{group.description}</p>
                 ) : null}
                 <ul className="mt-2 grid gap-1">
                   {group.items.map((item) => {
@@ -102,14 +102,14 @@ export function ResourcesMenu() {
                             setOpen(false);
                           }}
                           className={cn(
-                            "block rounded-xl px-3 py-2.5 text-sm text-[#20242E] transition hover:bg-[#FAF4ED]",
-                            itemActive && "bg-[#FAF4ED] font-semibold",
+                            "block rounded-xl px-3 py-2.5 text-sm text-[#092e28] transition hover:bg-[#e2f1e9]",
+                            itemActive && "bg-[#e2f1e9] font-semibold",
                             SITE_FOCUS,
                           )}
                         >
                           <span className="font-medium">{item.label}</span>
                           {item.description ? (
-                            <span className="mt-0.5 block text-xs font-normal leading-5 text-[#5E6A66]">
+                            <span className="mt-0.5 block text-xs font-normal leading-5 text-[#435e54]">
                               {item.description}
                             </span>
                           ) : null}

@@ -18,48 +18,48 @@ const FEATURED_SLUG = "job-interview-adjustments-card";
 function StackedCardsGraphic() {
   return (
     <div className="relative mx-auto h-[360px] w-full max-w-md px-4 sm:h-[400px] sm:max-w-lg" aria-hidden>
-      <span className="absolute left-[4%] top-[8%] rounded-full bg-white/90 px-4 py-2 text-xs font-bold text-[#17212b] shadow-[0_8px_24px_rgba(53,30,12,0.08)]">
+      <span className="absolute left-[4%] top-[8%] rounded-full bg-white/90 px-4 py-2 text-xs font-bold text-[#092e28] shadow-[0_8px_24px_rgba(53,30,12,0.08)]">
         Save
       </span>
-      <span className="absolute right-[6%] top-[14%] rounded-full bg-white/90 px-4 py-2 text-xs font-bold text-[#17212b] shadow-[0_8px_24px_rgba(53,30,12,0.08)]">
+      <span className="absolute right-[6%] top-[14%] rounded-full bg-white/90 px-4 py-2 text-xs font-bold text-[#092e28] shadow-[0_8px_24px_rgba(53,30,12,0.08)]">
         Print
       </span>
-      <span className="absolute bottom-[12%] right-[8%] rounded-full bg-white/90 px-4 py-2 text-xs font-bold text-[#17212b] shadow-[0_8px_24px_rgba(53,30,12,0.08)]">
+      <span className="absolute bottom-[12%] right-[8%] rounded-full bg-white/90 px-4 py-2 text-xs font-bold text-[#092e28] shadow-[0_8px_24px_rgba(53,30,12,0.08)]">
         Tailor
       </span>
 
-      <div className="absolute left-[2%] top-[24%] w-[54%] rotate-[-7deg] rounded-[1.35rem] border border-[#ead2bf]/60 bg-[#fffaf4] p-5 shadow-[0_24px_60px_rgba(53,30,12,0.08)]">
-        <div className="h-1.5 w-14 rounded-full bg-[#ead2bf]" />
+      <div className="absolute left-[2%] top-[24%] w-[54%] rotate-[-7deg] rounded-[1.35rem] border border-[#9abab0]/60 bg-[#f1f7f3] p-5 shadow-[0_24px_60px_rgba(53,30,12,0.08)]">
+        <div className="h-1.5 w-14 rounded-full bg-[#9abab0]" />
         <div className="mt-5 space-y-2.5">
-          <div className="h-2.5 w-4/5 rounded bg-[#17212b]/10" />
-          <div className="h-2.5 w-3/5 rounded bg-[#17212b]/8" />
+          <div className="h-2.5 w-4/5 rounded bg-[#092e28]/10" />
+          <div className="h-2.5 w-3/5 rounded bg-[#092e28]/8" />
         </div>
       </div>
 
       <div className="absolute right-0 top-[34%] w-[50%] rotate-[5deg] rounded-[1.35rem] border border-[#efc8b2]/80 bg-white p-5 shadow-[0_28px_70px_rgba(53,30,12,0.10)]">
-        <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#ef5b2a]">Access Stamp</p>
-        <p className="mt-1 text-sm font-bold text-[#17212b]">Care review card</p>
+        <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#07483c]">Access Stamp</p>
+        <p className="mt-1 text-sm font-bold text-[#092e28]">Care review card</p>
       </div>
 
       <div className="absolute left-[14%] top-[4%] w-[72%] rotate-[-1.5deg] rounded-[1.75rem] border border-[#efc8b2] bg-white p-5 shadow-[0_32px_80px_rgba(53,30,12,0.12)] sm:p-6">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#ef5b2a]">Access Stamp</p>
-            <p className="mt-0.5 text-[11px] font-semibold text-[#5f6b76]">Work / Interview</p>
+            <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#07483c]">Access Stamp</p>
+            <p className="mt-0.5 text-[11px] font-semibold text-[#435e54]">Work / Interview</p>
           </div>
-          <span className="rounded-full bg-[#fffaf4] px-2.5 py-0.5 text-[10px] font-bold uppercase text-[#5f6b76]">
+          <span className="rounded-full bg-[#f1f7f3] px-2.5 py-0.5 text-[10px] font-bold uppercase text-[#435e54]">
             Help Card
           </span>
         </div>
-        <p className="mt-4 text-lg font-extrabold leading-tight text-[#17212b]">Job interview access card</p>
+        <p className="mt-4 text-lg font-extrabold leading-tight text-[#092e28]">Job interview access card</p>
         <div className="mt-4 grid grid-cols-2 gap-2.5">
-          <div className="rounded-2xl bg-[#fffaf7] p-3">
-            <p className="text-[9px] font-bold uppercase text-[#ef5b2a]">Check once</p>
-            <p className="mt-1.5 text-[10px] leading-5 text-[#5f6b76]">Step-free route confirmed</p>
+          <div className="rounded-lg bg-[#fffaf7] p-3">
+            <p className="text-[9px] font-bold uppercase text-[#07483c]">Check once</p>
+            <p className="mt-1.5 text-[10px] leading-5 text-[#435e54]">Step-free route confirmed</p>
           </div>
-          <div className="rounded-2xl bg-[#fffaf7] p-3">
-            <p className="text-[9px] font-bold uppercase text-[#ef5b2a]">Key line</p>
-            <p className="mt-1.5 text-[10px] leading-5 text-[#5f6b76]">Reasonable adjustments…</p>
+          <div className="rounded-lg bg-[#fffaf7] p-3">
+            <p className="text-[9px] font-bold uppercase text-[#07483c]">Key line</p>
+            <p className="mt-1.5 text-[10px] leading-5 text-[#435e54]">Reasonable adjustments…</p>
           </div>
         </div>
       </div>
@@ -102,8 +102,8 @@ export function HelpCardsHero() {
             </button>
           </div>
 
-          <p className={`${HC_BODY} mt-6 flex items-center gap-2 text-sm font-semibold text-[#17212b]`}>
-            <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#ef5b2a]/15 text-[#ef5b2a]" aria-hidden>
+          <p className={`${HC_BODY} mt-6 flex items-center gap-2 text-sm font-semibold text-[#092e28]`}>
+            <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#07483c]/15 text-[#07483c]" aria-hidden>
               ✓
             </span>
             Built for real conversations, not legal jargon.

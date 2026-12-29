@@ -15,9 +15,9 @@ const STATS = [
 
 export function HomeForVenuesBand() {
   return (
-    <section className="border-t border-[#EFE5DA] bg-[#20242E] py-16 text-white sm:py-20" aria-labelledby="for-venues-band-heading">
+    <section className="border-t border-[#9abab0] bg-[#092e28] py-16 text-white sm:py-20" aria-labelledby="for-venues-band-heading">
       <PageContainer>
-        <div className="relative overflow-hidden rounded-[28px] border border-white/10 bg-[#20242E] px-6 py-10 sm:px-10 sm:py-12">
+        <div className="relative overflow-hidden rounded-[28px] border border-white/10 bg-[#092e28] px-6 py-10 sm:px-10 sm:py-12">
           <RouteDecoration className="right-0 top-0 h-24 w-64 opacity-40" />
           <RouteDecoration className="bottom-0 left-0 h-20 w-56 opacity-25" flip />
 
@@ -35,7 +35,7 @@ export function HomeForVenuesBand() {
                 <Link
                   href="/for-venues"
                   onClick={() => track("for_venues_cta_selected", { source: "homepage", category: "for_venues" })}
-                  className={`inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#EF5B25] px-6 text-sm font-semibold text-white shadow-[0_8px_24px_-8px_rgba(239,91,37,0.5)] transition hover:bg-[#D93E10] ${HOME_FOCUS}`}
+                  className={`inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#07483c] px-6 text-sm font-semibold text-white shadow-[0_8px_24px_-8px_rgba(239,91,37,0.5)] transition hover:bg-[#07483c] ${HOME_FOCUS}`}
                 >
                   For venues
                 </Link>
@@ -51,7 +51,7 @@ export function HomeForVenuesBand() {
 
             <ul className="grid grid-cols-2 gap-3">
               {STATS.map((stat) => (
-                <li key={stat.label} className="rounded-2xl border border-white/10 bg-white/5 p-4">
+                <li key={stat.label} className="rounded-lg border border-white/10 bg-white/5 p-4">
                   <p className="text-xl font-semibold tracking-tight text-white sm:text-2xl">{stat.value}</p>
                   <p className="mt-1 text-xs leading-5 text-[#94a3b8]">{stat.label}</p>
                 </li>

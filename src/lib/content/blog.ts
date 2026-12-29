@@ -3,7 +3,7 @@ import type { BlogPost } from "@/lib/content/types";
 import { getSanityClient } from "@/lib/sanity/client";
 import { isSanityConfigured } from "@/lib/sanity/env";
 import { mapSanityBlogDoc } from "@/lib/sanity/map-blog";
-import { BLOG_POST_BY_SLUG_QUERY, BLOG_POSTS_QUERY } from "@/lib/sanity/queries";
+import { BLOG_POSTS_QUERY } from "@/lib/sanity/queries";
 
 let cachedPosts: BlogPost[] | null = null;
 
@@ -28,27 +28,14 @@ export async function getBlogPosts(): Promise<BlogPost[]> {
   if (cachedPosts) return cachedPosts;
 
   const remote = await fetchBlogFromSanity();
-  cachedPosts = remote.length > 0 ? remote : FALLBACK_BLOG_POSTS;
+  const notice = FALLBACK_BLOG_POSTS.find(p=>p.slug==="wheelchair-basics-daily-transfers")!;
+  if (!remote.length) return FALLBACK_BLOG_POSTS;
+  cachedPosts = remote.map(p=>p.slug===notice.slug ? notice : p);
   return cachedPosts;
 }
 
-export async function getBlogPostBySlug(slug: string): Promise<BlogPost | undefined> {
-  if (!isSanityConfigured()) {
-    return FALLBACK_BLOG_POSTS.find((p) => p.slug === slug);
-  }
-
-  const client = getSanityClient();
-  if (!client) return FALLBACK_BLOG_POSTS.find((p) => p.slug === slug);
-
-  try {
-    const doc = await client.fetch<unknown | null>(BLOG_POST_BY_SLUG_QUERY, { slug });
-    const mapped = doc ? mapSanityBlogDoc(doc as Parameters<typeof mapSanityBlogDoc>[0]) : null;
-    if (mapped) return mapped;
-  } catch (err) {
-    console.error("[content] Sanity blog by slug failed", err);
-  }
-
-  return FALLBACK_BLOG_POSTS.find((p) => p.slug === slug);
+export async function getBlogPostBySlug(slug:string) {
+  return (await getBlogPosts()).find(p=>p.slug===slug);
 }
 
 export { FALLBACK_BLOG_POSTS as BLOG_POSTS_STATIC };

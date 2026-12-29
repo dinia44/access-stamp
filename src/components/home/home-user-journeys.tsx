@@ -34,7 +34,7 @@ const JOURNEYS = [
 
 export function HomeUserJourneys() {
   return (
-    <section className={`${HOME_SECTION} bg-[#13201F] py-12 sm:py-14`} aria-labelledby="user-journeys-heading">
+    <section className={`${HOME_SECTION} bg-[#092e28] py-12 sm:py-14`} aria-labelledby="user-journeys-heading">
       <PageContainer>
         <div className="max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#22D3EE]">Start here</p>
@@ -49,7 +49,7 @@ export function HomeUserJourneys() {
         <ul className="mt-8 grid gap-4 lg:grid-cols-3">
           {JOURNEYS.map((journey) => (
             <li key={journey.id} className="h-full">
-              <article className="flex h-full flex-col rounded-2xl border border-white/10 bg-[#1A2E2D]/80 p-6 shadow-xl shadow-black/20 backdrop-blur-sm">
+              <article className="flex h-full flex-col rounded-lg border border-white/10 bg-[#1A2E2D]/80 p-6 shadow-xl shadow-black/20 backdrop-blur-sm">
                 <h3 className="text-lg font-bold text-white">{journey.title}</h3>
                 <p className="mt-2 text-sm leading-6 text-[#CBD5E1]">{journey.summary}</p>
                 <ul className="mt-4 space-y-2">

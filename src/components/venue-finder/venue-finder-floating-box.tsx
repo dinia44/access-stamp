@@ -85,13 +85,13 @@ export function VenueFinderFloatingBox({
           </div>
         </div>
 
-        <div className="mt-5 border-t border-[#F1D8C7] pt-5">
+        <div className="mt-5 border-t border-[#9abab0] pt-5">
           <div className="flex items-center justify-between gap-2">
-            <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#5E6A66]">Access filters</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#435e54]">Access filters</p>
             {onOpenMobileFilters ? (
               <button
                 type="button"
-                className="text-xs font-semibold text-[#F04A16] hover:text-[#D93E10] lg:hidden"
+                className="text-xs font-semibold text-[#07483c] hover:text-[#07483c] lg:hidden"
                 onClick={onOpenMobileFilters}
               >
                 All filters
@@ -122,9 +122,9 @@ export function VenueFinderFloatingBox({
 
         </div>
 
-        <div className="mt-5 flex flex-col gap-3 border-t border-[#F1D8C7] pt-5 sm:flex-row sm:flex-wrap sm:items-center">
+        <div className="mt-5 flex flex-col gap-3 border-t border-[#9abab0] pt-5 sm:flex-row sm:flex-wrap sm:items-center">
           <AskAccessStampAiButton prefill={aiPrefill} />
-          <p className="text-sm leading-6 text-[#5E6A66]">
+          <p className="text-sm leading-6 text-[#435e54]">
             Or describe your access needs in plain language and get help planning your visit.
           </p>
           <Button

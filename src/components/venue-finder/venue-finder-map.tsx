@@ -52,7 +52,7 @@ function AccessStampPin({
       <button
         type="button"
         onClick={onClick}
-        className="inline-flex h-11 min-w-11 items-center justify-center rounded-full border-2 border-white bg-[#F04A16] px-2 text-sm font-bold text-white shadow-lg transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#F1D8C7]"
+        className="inline-flex h-11 min-w-11 items-center justify-center rounded-full border-2 border-white bg-[#07483c] px-2 text-sm font-bold text-white shadow-lg transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#9abab0]"
         aria-label={`${clusterCount} venues in this area`}
       >
         {clusterCount}
@@ -64,13 +64,13 @@ function AccessStampPin({
     <button
       type="button"
       onClick={onClick}
-      className={`relative inline-flex h-11 w-11 items-center justify-center transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#F1D8C7] ${
+      className={`relative inline-flex h-11 w-11 items-center justify-center transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#9abab0] ${
         selected ? "scale-110" : ""
       }`}
       aria-label="Venue marker"
     >
       <span
-        className={`absolute inset-0 rounded-full ${selected ? "bg-[#F04A16]/35 animate-ping" : ""}`}
+        className={`absolute inset-0 rounded-full ${selected ? "bg-[#07483c]/35 animate-ping" : ""}`}
         aria-hidden="true"
       />
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -150,7 +150,7 @@ export function VenueFinderMap({
         if (center) points.push(center);
         const nextBounds = boundsFromCoordinates(points, items.length === 1 ? 0.04 : 0.12);
         if (nextBounds) {
-          map.fitBounds(nextBounds, { padding: 48, duration: 700, maxZoom: 14 });
+          map.fitBounds(nextBounds, { padding: 48, duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 700, maxZoom: 14 });
           return;
         }
       } catch {
@@ -159,7 +159,7 @@ export function VenueFinderMap({
 
       if (center) {
         try {
-          map.flyTo({ center: [center.lng, center.lat], zoom: 12, duration: 700 });
+          map.flyTo({ center: [center.lng, center.lat], zoom: 12, duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 700 });
         } catch {
           // Ignore flyTo failures during teardown.
         }
@@ -179,7 +179,7 @@ export function VenueFinderMap({
     if (!mapCenter) return;
 
     try {
-      mapRef.current?.flyTo({ center: [mapCenter.lng, mapCenter.lat], zoom: 12, duration: 700 });
+      mapRef.current?.flyTo({ center: [mapCenter.lng, mapCenter.lat], zoom: 12, duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 700 });
     } catch {
       // Ignore flyTo failures during teardown.
     }
@@ -202,7 +202,7 @@ export function VenueFinderMap({
   }, []);
 
   return (
-    <div className={`relative overflow-hidden rounded-2xl border border-border bg-background-2 ${className}`}>
+    <div className={`relative overflow-hidden rounded-lg border border-border bg-background-2 ${className}`}>
       <Map
         ref={mapRef}
         mapLib={maplibregl}
@@ -225,7 +225,7 @@ export function VenueFinderMap({
         {mapCenter ? (
           <Marker longitude={mapCenter.lng} latitude={mapCenter.lat} anchor="center">
             <span
-              className="inline-flex h-4 w-4 rounded-full border-2 border-white bg-[#F04A16] shadow-md"
+              className="inline-flex h-4 w-4 rounded-full border-2 border-white bg-[#07483c] shadow-md"
               aria-label="Search centre"
             />
           </Marker>
@@ -255,10 +255,10 @@ export function VenueFinderMap({
                           mapRef.current?.flyTo({
                             center: [lng, lat],
                             zoom: expansionZoom,
-                            duration: 500,
+                            duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 500,
                           });
                         } catch {
-                          mapRef.current?.flyTo({ center: [lng, lat], zoom: 12, duration: 500 });
+                          mapRef.current?.flyTo({ center: [lng, lat], zoom: 12, duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 500 });
                         }
                       }}
                     />

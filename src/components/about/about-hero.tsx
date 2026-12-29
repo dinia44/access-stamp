@@ -24,8 +24,8 @@ function HeroAccessCard() {
       <div className={`${ABOUT_PANEL} overflow-hidden p-6 sm:p-7`}>
         <div className="flex items-start justify-between gap-3">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#59682A]">Access snapshot</p>
-            <p className="mt-1 text-lg font-bold text-[#13201F]">Riverside Café</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#07483c]">Access snapshot</p>
+            <p className="mt-1 text-lg font-bold text-[#092e28]">Riverside Café</p>
           </div>
           <VerificationBadge status="Demo listing" />
         </div>
@@ -34,36 +34,36 @@ function HeroAccessCard() {
           {rows.map((row) => (
             <div
               key={row.label}
-              className="flex items-start justify-between gap-4 border-b border-[#F1D8C7]/80 pb-3 last:border-0 last:pb-0"
+              className="flex items-start justify-between gap-4 border-b border-[#9abab0]/80 pb-3 last:border-0 last:pb-0"
             >
-              <dt className="text-sm font-medium text-[#5E6A66]">{row.label}</dt>
-              <dd className="text-right text-sm font-semibold text-[#13201F]">{row.value}</dd>
+              <dt className="text-sm font-medium text-[#435e54]">{row.label}</dt>
+              <dd className="text-right text-sm font-semibold text-[#092e28]">{row.value}</dd>
             </div>
           ))}
         </dl>
 
-        <div className="mt-5 rounded-2xl border border-[#EDF7ED] bg-[#EDF7ED]/60 px-4 py-3">
+        <div className="mt-5 rounded-lg border border-[#e2f1e9] bg-[#e2f1e9]/60 px-4 py-3">
           <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#2F7D32]">Status</p>
-          <p className="mt-1 text-sm font-semibold text-[#13201F]">Sample report layout</p>
+          <p className="mt-1 text-sm font-semibold text-[#092e28]">Sample report layout</p>
         </div>
       </div>
 
       <div
-        className="absolute -bottom-4 -left-2 hidden max-w-[220px] rounded-2xl border border-[#F1D8C7] bg-white p-4 shadow-[0_12px_32px_-16px_rgba(240,74,22,0.18)] sm:block lg:-left-6"
+        className="absolute -bottom-4 -left-2 hidden max-w-[220px] rounded-lg border border-[#9abab0] bg-white p-4 shadow-[0_12px_32px_-16px_rgba(7,72,60,0.18)] sm:block lg:-left-6"
         aria-hidden
       >
-        <p className="text-sm font-bold text-[#13201F]">Will it fit?</p>
-        <p className="mt-1 text-xs leading-5 text-[#5E6A66]">
+        <p className="text-sm font-bold text-[#092e28]">Will it fit?</p>
+        <p className="mt-1 text-xs leading-5 text-[#435e54]">
           Use measurements to judge whether a venue may work for your chair, transfer needs, or support setup.
         </p>
       </div>
 
       <div
-        className="absolute -right-2 -top-4 hidden max-w-[210px] rounded-2xl border border-[#F1D8C7] bg-[#FFF3E8] p-4 shadow-[0_12px_32px_-16px_rgba(240,74,22,0.14)] md:block lg:-right-4"
+        className="absolute -right-2 -top-4 hidden max-w-[210px] rounded-lg border border-[#9abab0] bg-[#e2f1e9] p-4 shadow-[0_12px_32px_-16px_rgba(7,72,60,0.14)] md:block lg:-right-4"
         aria-hidden
       >
-        <p className="text-sm font-bold text-[#13201F]">Ask before you go</p>
-        <p className="mt-1 text-xs leading-5 text-[#5E6A66]">
+        <p className="text-sm font-bold text-[#092e28]">Ask before you go</p>
+        <p className="mt-1 text-xs leading-5 text-[#435e54]">
           Generate clear questions before visiting a venue.
         </p>
       </div>
@@ -73,7 +73,7 @@ function HeroAccessCard() {
 
 export function AboutHero() {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-[#FFF3E8] via-[#FFF8F1] to-[#FFF8F1] pb-16 pt-12 sm:pb-20 sm:pt-16 lg:pb-24 lg:pt-20">
+    <section className="relative overflow-hidden bg-gradient-to-b from-[#e2f1e9] via-[#f1f7f3] to-[#f1f7f3] pb-16 pt-12 sm:pb-20 sm:pt-16 lg:pb-24 lg:pt-20">
       <div className={ABOUT_CONTAINER}>
         <FadeIn>
           <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14">
@@ -103,7 +103,7 @@ export function AboutHero() {
                 </ButtonLink>
               </div>
 
-              <p className="mt-6 max-w-[58ch] text-sm leading-6 text-[#5E6A66]">
+              <p className="mt-6 max-w-[58ch] text-sm leading-6 text-[#435e54]">
                 Built from lived experience, practical detail, and the belief that access information should be clear
                 before someone risks the journey.
               </p>

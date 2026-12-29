@@ -2,6 +2,113 @@ import type { GuideOfficialLink } from "@/lib/guide-content/types";
 
 /** Official links for guides that do not embed them in article sections. */
 export const GUIDE_OFFICIAL_LINKS_BY_SLUG: Record<string, GuideOfficialLink[]> = {
+  "access-to-work-application-walkthrough": [{label:"GOV.UK • Apply for Access to Work",href:"https://www.gov.uk/access-to-work/apply"}],
+  "access-to-work-what-employer-pays-vs-grant":[{label:"GOV.UK • Access to Work",href:"https://www.gov.uk/access-to-work"},{label:"GOV.UK • Workplace adjustments",href:"https://www.gov.uk/reasonable-adjustments-for-disabled-workers"}],
+  "first-30-days-disabled": [{label:"NHS England • Introduction to care and support",href:"https://www.nhs.uk/social-care-and-support/introduction-to-care-and-support/"}],
+  "newly-disabled-paperwork": [{label:"GOV.UK • Financial help",href:"https://www.gov.uk/financial-help-disabled"}],
+  "uc-lcwra":[{label:"GOV.UK • Health conditions and Universal Credit",href:"https://www.gov.uk/health-conditions-disability-universal-credit"}],
+  "driving-parking-enforcement-basics": [
+    {
+      "label": "GOV.UK • Challenge a parking fine",
+      "href": "https://www.gov.uk/appeal-parking-fine"
+    }
+  ],
+  "assistive-tech-at-home": [
+    {
+      "label": "NHS England • Home adaptations",
+      "href": "https://www.nhs.uk/social-care-and-support/care-services-equipment-and-care-homes/home-adaptations/"
+    }
+  ],
+  "home-access-quick-check": [
+    {
+      "label": "NHS England • Home adaptations",
+      "href": "https://www.nhs.uk/social-care-and-support/care-services-equipment-and-care-homes/home-adaptations/"
+    }
+  ],
+  "smart-home": [
+    {
+      "label": "NHS England • Home adaptations",
+      "href": "https://www.nhs.uk/social-care-and-support/care-services-equipment-and-care-homes/home-adaptations/"
+    }
+  ],
+  "childcare": [
+    {
+      "label": "GOV.UK • Help for families with a disabled child",
+      "href": "https://www.gov.uk/help-for-disabled-child"
+    }
+  ],
+  "childrens-benefits": [
+    {
+      "label": "GOV.UK • Help for families with a disabled child",
+      "href": "https://www.gov.uk/help-for-disabled-child"
+    }
+  ],
+  "family-activities": [
+    {
+      "label": "GOV.UK • Help for families with a disabled child",
+      "href": "https://www.gov.uk/help-for-disabled-child"
+    }
+  ],
+  "respite": [
+    {
+      "label": "GOV.UK • Help for families with a disabled child",
+      "href": "https://www.gov.uk/help-for-disabled-child"
+    }
+  ],
+  "disabled-parents": [
+    {
+      "label": "NHS England • Social care and support",
+      "href": "https://www.nhs.uk/social-care-and-support/introduction-to-care-and-support/"
+    }
+  ],
+  "family-support-after-disability": [
+    {
+      "label": "NHS England • Social care and support",
+      "href": "https://www.nhs.uk/social-care-and-support/introduction-to-care-and-support/"
+    }
+  ],
+  "talking-to-services": [
+    {
+      "label": "NHS England • Social care and support",
+      "href": "https://www.nhs.uk/social-care-and-support/introduction-to-care-and-support/"
+    }
+  ],
+  "housing-register": [
+    {
+      "label": "GOV.UK • Apply for council housing",
+      "href": "https://www.gov.uk/apply-for-council-housing"
+    }
+  ],
+  "mobility-aids-before-you-buy": [
+    {
+      "label": "NHS England • Choosing mobility equipment",
+      "href": "https://www.nhs.uk/social-care-and-support/care-services-equipment-and-care-homes/walking-aids-wheelchairs-and-mobility-scooters/"
+    }
+  ],
+  "confidence-outside-home": [
+    {
+      "label": "NHS England • Choosing mobility equipment",
+      "href": "https://www.nhs.uk/social-care-and-support/care-services-equipment-and-care-homes/walking-aids-wheelchairs-and-mobility-scooters/"
+    }
+  ],
+  "pregnancy": [
+    {
+      "label": "East Kent Hospitals • Pregnancy and disability",
+      "href": "https://www.ekhuft.nhs.uk/services/during-your-pregnancy/pregnancy-and-disability/"
+    }
+  ],
+  "traveling-with-care": [
+    {
+      "label": "National Rail • Arrange Passenger Assist",
+      "href": "https://www.nationalrail.co.uk/help-and-assistance/passenger-assist/"
+    }
+  ],
+  "wallet-card-and-emergency-contacts": [
+    {
+      "label": "Relay UK • Contacting 999",
+      "href": "https://www.relayuk.bt.com/how-to-use-relay-uk/contact-999-using-relay-uk.html"
+    }
+  ],
   "equality-act": [
     { label: "Equality Act 2010 section 20", href: "https://www.legislation.gov.uk/ukpga/2010/15/section/20" },
     { label: "EHRC — Your rights", href: "https://www.equalityhumanrights.com/guidance/your-rights" },
@@ -20,7 +127,7 @@ export const GUIDE_OFFICIAL_LINKS_BY_SLUG: Record<string, GuideOfficialLink[]> =
     { label: "EHRC — Contact us", href: "https://www.equalityhumanrights.com/contact-us" },
   ],
   advocacy: [
-    { label: "NHS — Advocacy services", href: "https://www.nhs.uk/nhs-services/advocacy-services/" },
+    { label: "NHS — Advocacy services", href: "https://www.nhs.uk/social-care-and-support/help-from-social-services-and-charities/someone-to-speak-up-for-you-advocate/" },
     { label: "Citizens Advice", href: "https://www.citizensadvice.org.uk/" },
   ],
   "public-services": [
@@ -28,15 +135,15 @@ export const GUIDE_OFFICIAL_LINKS_BY_SLUG: Record<string, GuideOfficialLink[]> =
     { label: "EHRC — Services and public functions", href: "https://www.equalityhumanrights.com/guidance/your-rights-services-public-functions" },
   ],
   "nhs-wheelchair-services": [
-    { label: "NHS — Wheelchair services", href: "https://www.nhs.uk/conditions/wheelchair-services/" },
+    { label: "NHS — Wheelchair services", href: "https://www.nhs.uk/social-care-and-support/care-services-equipment-and-care-homes/walking-aids-wheelchairs-and-mobility-scooters/" },
     { label: "NHS England — Wheelchair services", href: "https://www.england.nhs.uk/commissioning/spec-services/highly-spec-services/wheelchair-services/" },
   ],
   "nhs-wheelchair-services-equipment": [
-    { label: "NHS — Wheelchair services", href: "https://www.nhs.uk/conditions/wheelchair-services/" },
+    { label: "NHS — Wheelchair services", href: "https://www.nhs.uk/social-care-and-support/care-services-equipment-and-care-homes/walking-aids-wheelchairs-and-mobility-scooters/" },
     { label: "NHS England — Wheelchair services", href: "https://www.england.nhs.uk/commissioning/spec-services/highly-spec-services/wheelchair-services/" },
   ],
   "continuing-healthcare-chc": [
-    { label: "NHS — Continuing healthcare", href: "https://www.nhs.uk/nhs-services/healthcare-for-people-with-disabilities/nhs-continuing-healthcare/" },
+    { label: "NHS — Continuing healthcare", href: "https://www.nhs.uk/social-care-and-support/money-work-and-benefits/nhs-continuing-healthcare/" },
     { label: "NHS England — CHC", href: "https://www.england.nhs.uk/commissioning/health-just/continuing-healthcare/" },
   ],
   "gp-access": [
@@ -44,7 +151,7 @@ export const GUIDE_OFFICIAL_LINKS_BY_SLUG: Record<string, GuideOfficialLink[]> =
     { label: "GOV.UK — Disability rights in health", href: "https://www.gov.uk/rights-disabled-person/health-rights" },
   ],
   "nhs-complaints": [
-    { label: "NHS — How to complain", href: "https://www.nhs.uk/nhs-services/hospitals/how-to-complain/" },
+    { label: "NHS — How to complain", href: "https://www.england.nhs.uk/contact-us/feedback-and-complaints/complaint/" },
     { label: "Parliamentary and Health Service Ombudsman", href: "https://www.ombudsman.org.uk/" },
   ],
   "mental-health-crisis": [
@@ -95,7 +202,7 @@ export const GUIDE_OFFICIAL_LINKS_BY_SLUG: Record<string, GuideOfficialLink[]> =
     { label: "GOV.UK — Transport disabled (buses and coaches)", href: "https://www.gov.uk/transport-disabled/buses-and-coaches" },
   ],
   "choosing-a-wheelchair": [
-    { label: "NHS — Wheelchair services", href: "https://www.nhs.uk/conditions/wheelchair-services/" },
+    { label: "NHS — Wheelchair services", href: "https://www.nhs.uk/social-care-and-support/care-services-equipment-and-care-homes/walking-aids-wheelchairs-and-mobility-scooters/" },
   ],
   "home-equipment-and-adaptations": [
     { label: "GOV.UK — Equipment and home adaptations", href: "https://www.gov.uk/equipment-home-adaptations" },
@@ -249,7 +356,7 @@ export const GUIDE_OFFICIAL_LINKS_BY_SLUG: Record<string, GuideOfficialLink[]> =
     { label: "GOV.UK — How to claim PIP", href: "https://www.gov.uk/pip/how-to-claim" },
   ],
   "wheelchair-breakdown-what-to-do": [
-    { label: "NHS — Wheelchair services", href: "https://www.nhs.uk/conditions/wheelchair-services/" },
+    { label: "NHS — Wheelchair services", href: "https://www.nhs.uk/social-care-and-support/care-services-equipment-and-care-homes/walking-aids-wheelchairs-and-mobility-scooters/" },
   ],
   "urgent-mental-health-support-uk": [
     { label: "NHS — Urgent mental health help", href: "https://www.nhs.uk/nhs-services/mental-health-services/get-urgent-help-for-mental-health/" },

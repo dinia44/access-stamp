@@ -16,7 +16,7 @@ export function VenueFinderSidebar({ venues, location }: Props) {
 
   return (
     <aside className="space-y-4" aria-label="Area overview">
-      <section className="rounded-2xl border border-border bg-white p-4 shadow-sm">
+      <section className="rounded-lg border border-border bg-white p-4 shadow-sm">
         <p className="text-xs font-semibold uppercase tracking-[0.04em] text-muted">Selected area</p>
         <h2 className="mt-2 text-lg font-semibold text-heading">{areaLabel}</h2>
         <p className="mt-2 text-sm leading-6 text-muted">
@@ -25,7 +25,7 @@ export function VenueFinderSidebar({ venues, location }: Props) {
         </p>
       </section>
 
-      <section className="rounded-2xl border border-border bg-white p-4 shadow-sm">
+      <section className="rounded-lg border border-border bg-white p-4 shadow-sm">
         <p className="text-xs font-semibold uppercase tracking-[0.04em] text-muted">Latest reports</p>
         <ul className="mt-3 space-y-3">
           {latest.map((venue) => {
@@ -35,7 +35,7 @@ export function VenueFinderSidebar({ venues, location }: Props) {
               <li key={venue.slug}>
                 <Link
                   href={`/venue/${venue.slug}`}
-                  className="flex items-center gap-3 rounded-xl border border-border p-2 transition-colors hover:bg-background-2 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FFE2D3]"
+                  className="flex items-center gap-3 rounded-xl border border-border p-2 transition-colors hover:bg-background-2 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#cff6e1]"
                 >
                   <div className="h-12 w-12 shrink-0 overflow-hidden rounded-lg">
                     {/* eslint-disable-next-line @next/next/no-img-element */}

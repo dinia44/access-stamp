@@ -31,7 +31,7 @@ export type AdviceArticle = {
   tags: string[];
   /** Display date e.g. "May 2026" — falls back to formatted `updated` when omitted. */
   lastReviewed?: string;
-  /** Nations this guide applies to; omit or use UK-wide for all-nation content. */
+  /** Nations this guide applies to; omit for unconfirmed coverage. */
   nations?: AdviceNation[] | "UK-wide";
   excerpt?: string;
   readTimeMinutes?: number;

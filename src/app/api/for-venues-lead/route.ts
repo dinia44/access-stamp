@@ -73,7 +73,8 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: emailResult.error }, { status: 502 });
   }
 
-  console.info("[for-venues-lead]", JSON.stringify({ ...payload, receivedAt: new Date().toISOString(), emailed: !emailResult.skipped }));
-
-  return NextResponse.json({ ok: true, delivered: !emailResult.skipped });
+  if (emailResult.skipped) {
+    return NextResponse.json({error:"We couldn't send the enquiry. Your details are still here. Please email hello@accessstamp.co.uk."},{status:503});
+  }
+  return NextResponse.json({ok:true, delivered:true});
 }

@@ -1,3 +1,4 @@
+import { normalizeGuideQuery } from "./advice-guide-meta";
 import type { AdviceArticle, AdviceNation } from "@/lib/content/types";
 
 export type AskSource = {
@@ -18,7 +19,7 @@ export type AskPlan = {
 export type AskResult = {
   plan: AskPlan;
   sources: AskSource[];
-  mode: "personalised" | "guide-extracts";
+  mode: "personalised" | "guide-extracts" | "venue-message";
   tools: { label: string; href: string }[];
 };
 const STOP = new Set(
@@ -39,25 +40,21 @@ export function retrieveAskSources(
   nation: AdviceNation,
   guideSlug?: string,
 ): AskSource[] {
+  if (guideSlug && articles.some(a => a.slug===guideSlug && a.editorialStatus !== "draft" && a.nations !== "UK-wide" && !a.nations?.includes(nation))) return [];
   const tokens = [
-    ...new Set(situation.toLowerCase().match(/[a-z0-9]+/g) ?? []),
+    ...new Set(normalizeGuideQuery(situation).match(/[a-z0-9]+/g) ?? []),
   ].filter((t) => t.length > 2 && !STOP.has(t));
   return articles
     .filter(
       (a) =>
         (!a.editorialStatus || a.editorialStatus === "published") &&
         Boolean(a.lastReviewed || a.updated) &&
-        (!a.nations || a.nations === "UK-wide" || a.nations.includes(nation)),
+        (a.nations === "UK-wide" || a.nations?.includes(nation) === true),
     )
     .map((a) => {
-      const title =
-        `${a.title} ${a.tags.join(" ")} ${a.categorySlug}`.toLowerCase();
-      const body = JSON.stringify(a.sections).toLowerCase();
-      const score =
-        tokens.reduce(
-          (n, t) => n + (title.includes(t) ? 3 : body.includes(t) ? 1 : 0),
-          0,
-        ) + (a.slug === guideSlug ? 100 : 0);
+      const title = new Set(normalizeGuideQuery([a.title, ...a.tags, a.slug].join(" ")).split(" "));
+      const matches = tokens.filter(t=>title.has(t)).length;
+      const score = (a.slug === guideSlug ? 100 : 0) + (matches >= Math.min(2,tokens.length) ? matches * 3 : 0);
       return { a, score };
     })
     .filter((x) => x.score > 1)
@@ -114,9 +111,10 @@ export function validAskPlan(
 ): value is AskPlan {
   if (!value || typeof value !== "object") return false;
   const p = value as AskPlan;
+  const allowed = guideExtractPlan(sources);
   return (
     typeof p.summary === "string" &&
-    p.summary.trim().length > 0 &&
+    p.summary === allowed.summary &&
     p.summary.length < 3000 &&
     Array.isArray(p.steps) &&
     p.steps.length > 0 &&
@@ -127,10 +125,10 @@ export function validAskPlan(
         typeof s.text === "string" &&
         s.text.trim().length > 0 &&
         s.text.length < 3000 &&
-        sources.some((source) => source.slug === s.sourceSlug),
+        sources.some(source => source.slug === s.sourceSlug && [source.excerpt,...source.actions,...source.sections].includes(s.text)),
     ) &&
     Array.isArray(p.unknowns) &&
-    p.unknowns.length <= 8 &&
-    p.unknowns.every((x) => typeof x === "string" && x.length < 2000)
+    p.unknowns.length === allowed.unknowns.length &&
+    p.unknowns.every((x,i) => x === allowed.unknowns[i])
   );
 }

@@ -13,19 +13,19 @@ export type VenueCardTheme = {
 export const VENUE_CARD_THEMES: VenueCardTheme[] = [
   {
     id: "primary",
-    accent: "#F04A16",
-    accentSoft: "#FFF3E8",
-    accentRing: "#F1D8C7",
-    buttonSolid: "bg-[#F04A16] hover:bg-[#D93E10]",
-    buttonSolidHover: "#D93E10",
+    accent: "#07483c",
+    accentSoft: "#e2f1e9",
+    accentRing: "#9abab0",
+    buttonSolid: "bg-[#07483c] hover:bg-[#07483c]",
+    buttonSolidHover: "#07483c",
   },
   {
     id: "green",
-    accent: "#59682A",
-    accentSoft: "#EDF7ED",
+    accent: "#07483c",
+    accentSoft: "#e2f1e9",
     accentRing: "#C8E6C9",
-    buttonSolid: "bg-[#59682A] hover:bg-[#45521F]",
-    buttonSolidHover: "#45521F",
+    buttonSolid: "bg-[#07483c] hover:bg-[#07483c]",
+    buttonSolidHover: "#07483c",
   },
   {
     id: "purple",

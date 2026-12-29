@@ -25,7 +25,7 @@ export function GuideScrollProgress({ className }: GuideScrollProgressProps) {
 
   return (
     <div
-      className={cn("pointer-events-none fixed inset-x-0 top-16 z-40 h-0.5 bg-[#F1D8C7]/60 lg:top-[4.5rem]", className)}
+      className={cn("pointer-events-none fixed inset-x-0 top-16 z-40 h-0.5 bg-[#9abab0]/60 lg:top-[4.5rem]", className)}
       role="progressbar"
       aria-valuenow={Math.round(progress * 100)}
       aria-valuemin={0}
@@ -33,7 +33,7 @@ export function GuideScrollProgress({ className }: GuideScrollProgressProps) {
       aria-label="Guide reading progress"
     >
       <div
-        className="h-full origin-left bg-[#F04A16] transition-[width] duration-150 ease-out"
+        className="h-full origin-left bg-[#07483c] transition-[width] duration-150 ease-out"
         style={{ width: `${progress * 100}%` }}
       />
     </div>

@@ -16,7 +16,7 @@ export const NATION_FILTER_OPTIONS = [
 export type NationFilter = (typeof NATION_FILTER_OPTIONS)[number]["id"];
 
 export function getGuideNations(article: AdviceArticle): GuideNations {
-  return article.nations ?? "UK-wide";
+  return article.nations ?? [];
 }
 
 export function getGuideLastReviewed(article: AdviceArticle): string {
@@ -41,7 +41,8 @@ export function formatGuideMetaLine(article: AdviceArticle, categoryLabel?: stri
 export function getNationSuffix(article: AdviceArticle): string | null {
   const nations = getGuideNations(article);
   if (nations === "UK-wide") return null;
-  if (nations.length === 1 && nations[0] === "Scotland") return "· Differs in Scotland";
+  if (!nations.length) return "· General planning, local rules vary";
+  if (nations.length === 1 && nations[0] === "Scotland") return "· Scotland only";
   if (nations.length === 1 && nations[0] === "England") return "· England only";
   if (nations.length === 1 && nations[0] === "Wales") return "· Wales only";
   if (nations.length === 1 && nations[0] === "Northern Ireland") return "· Northern Ireland only";
@@ -53,6 +54,15 @@ function guideMatchesNation(article: AdviceArticle, nation: NationFilter): boole
   if (nation === "UK-wide") return guideNations === "UK-wide";
   if (guideNations === "UK-wide") return true;
   return guideNations.includes(nation);
+}
+
+export function normalizeGuideQuery(value:string) {
+  return value.toLowerCase().replace(/[^a-z0-9]+/g," ").trim()
+    .replace(/\b(?:e h c p?|education health and care plans?|ehcp|ehc plans?)\b/g, "ehc")
+    .replace(/\bpersonal independence payment\b/g,"pip")
+    .replace(/\b(?:atw|a2w)\b/g,"access to work")
+    .replace(/\bdisabled facilities grants?\b/g,"dfg")
+    .replace(/\buniversal credit\b/g,"uc");
 }
 
 function guideSearchHaystack(article: AdviceArticle): string {
@@ -85,9 +95,9 @@ export function searchAdviceGuides(
     results = results.filter((article) => guideMatchesNation(article, nation));
   }
 
-  const trimmed = query.trim().toLowerCase();
+  const trimmed = normalizeGuideQuery(query);
   if (trimmed) {
-    results = results.filter((article) => guideSearchHaystack(article).includes(trimmed));
+    results = results.filter((article) => normalizeGuideQuery(guideSearchHaystack(article)).includes(trimmed));
   }
 
   return results;

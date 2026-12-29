@@ -14,6 +14,7 @@ import {
 const SLUG = "reasonable-adjustments-at-work";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/advice/reasonable-adjustments-at-work/full-guide" },
   title: "Reasonable adjustments at work — full guide",
   description:
     "The complete Access Stamp guide to reasonable adjustments at work: examples, template wording, common mistakes, and next steps.",
@@ -29,7 +30,7 @@ export default function ReasonableAdjustmentsFullGuidePage() {
   const title = getGuideFullGuideTitle(markdown);
 
   return (
-    <div className="bg-[#FFF8F1] print:bg-white">
+    <div className="bg-[#f1f7f3] print:bg-white">
       <SetChatContext
         page={{
           kind: "advice-article",
